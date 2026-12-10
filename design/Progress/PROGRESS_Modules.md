@@ -2,6 +2,10 @@
 
 Tracks [SDD_Modules](../SDD/SDD_Modules.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
+- **2026-12-10 · Modules 1 · Decided** · #9
+  - Decision: Pick's theorem gets an interactive page: draw a lattice polygon by clicking points, see `I`, `B`, the area and the formula
+  - Reason: answer 16 A
+
 - **2026-12-10 · Modules 1 · Added** · #7
   - Changes: Pick's theorem stated in Lean: lattice points, simple closed lattice polygonal curves, lattice polygons (a compact region, the closure of its interior, whose frontier is the curve), `A`, `I`, `B`, and `PickTheorem` as a `Prop`
   - Reason: answer 12 A, its first step
