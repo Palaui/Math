@@ -3,8 +3,13 @@ import type { StateCore, Token } from 'markdown-it';
 const RESULT_PATTERN =
   /^\*\*(Definition|Lemma|Proposition|Theorem|Corollary|Conjecture)\s+(\d+(?:\.\d+)*)\b/;
 const PROOF_PATTERN = /^\*Proof\b/;
+const IDEA_PATTERN = /^\*Idea\b/;
+const COMPUTATION_PATTERN = /^\*Computation\b/;
 
-export type BlockStart = { kind: 'definition' | 'result'; id: string } | { kind: 'proof' } | null;
+export type BlockStart =
+  | { kind: 'definition' | 'result'; id: string }
+  | { kind: 'proof' | 'idea' | 'computation' }
+  | null;
 
 export function blockStart(inlineSource: string): BlockStart {
   const result = RESULT_PATTERN.exec(inlineSource);
@@ -15,7 +20,10 @@ export function blockStart(inlineSource: string): BlockStart {
       id: `${name}-${result[2].replaceAll('.', '-')}`,
     };
   }
-  return PROOF_PATTERN.test(inlineSource) ? { kind: 'proof' } : null;
+  if (PROOF_PATTERN.test(inlineSource)) return { kind: 'proof' };
+  if (IDEA_PATTERN.test(inlineSource)) return { kind: 'idea' };
+  if (COMPUTATION_PATTERN.test(inlineSource)) return { kind: 'computation' };
+  return null;
 }
 
 function htmlToken(state: StateCore, content: string): Token {
@@ -25,7 +33,7 @@ function htmlToken(state: StateCore, content: string): Token {
 }
 
 function openingHtml(start: NonNullable<BlockStart>): string {
-  if (start.kind === 'proof') return '<div class="proof">\n';
+  if (!('id' in start)) return `<div class="${start.kind}">\n`;
   return `<div class="box ${start.kind}" id="${start.id}"><a class="anchor" href="#${start.id}" aria-label="Link to this">#</a>\n`;
 }
 
