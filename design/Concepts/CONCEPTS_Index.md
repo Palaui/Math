@@ -6,6 +6,7 @@ Ideas being explored before they become part of the SDD. How to write them: [DES
 
 | Concept | Status | Summary |
 |---|---|---|
+| [A clearer website](CONCEPT_WebsiteLook.md) | Exploring | Light and dark themes, a reading style, navigation, how results are shown |
 
 ## Done
 
