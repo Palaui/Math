@@ -2,7 +2,7 @@
 
 Tracks [SDD_Modules](../SDD/SDD_Modules.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
-- **2026-12-10 · Modules 1 · Decided** · #PR
+- **2026-12-10 · Modules 1 · Decided** · #27
   - Decision: Pick's interactive page gets one button that draws a random simple polygon with the asked number of vertices, replacing the nearly regular polygon and the *Undo*, *Clear* and *Example* buttons; dragging stays. Stage 2 continues with the survey of the known generalizations
   - Reason: answer 24 A; Marc: «canviar el sistema interactiu per a que tingui un sol botó i faci una figura vàlida aleatòria amb els vertexs demanats per l'usuari»
 
