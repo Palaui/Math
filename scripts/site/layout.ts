@@ -38,7 +38,7 @@ const THEME_LABELS = { auto: 'Auto', light: 'Light', dark: 'Dark' } as const;
 export function themeSwitchHtml(): string {
   const buttons = (Object.keys(THEME_LABELS) as (keyof typeof THEME_LABELS)[]).map(
     (choice) =>
-      `<button type="button" data-theme-choice="${choice}" aria-pressed="${choice === 'auto'}" title="${THEME_LABELS[choice]} theme" aria-label="${THEME_LABELS[choice]} theme">${ICONS[choice]}</button>`,
+      `<button type="button" data-theme-choice="${choice}" aria-pressed="${choice === 'auto'}" title="${THEME_LABELS[choice]} theme" aria-label="${THEME_LABELS[choice]} theme">${ICONS[choice]}<span class="theme-label" aria-hidden="true">${THEME_LABELS[choice]}</span></button>`,
   );
   return `<div class="theme-switch" role="group" aria-label="Theme">${buttons.join('')}</div>`;
 }
