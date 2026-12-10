@@ -13,11 +13,7 @@ The website works but looks plain. It needs a light and a dark theme, and cleare
 The website's styles live in one stylesheet with every colour as a variable (#14), so a theme only changes the variables.
 
 ## Open questions
-
-**23. "Escollir número de polígons" on Pick's interactive page: what does it choose?**
-- A ⭐ The number of vertices: pick a number and the page draws a random simple lattice polygon with that many vertices, ready to drag.
-- B The number of polygons: several polygons on the lattice at once, each with its own counts (to see, for instance, that the formula adds up when two polygons share an edge).
-- C Both: a number of vertices for a random polygon, and a button to add another polygon.
+None.
 
 ## Answered
 - **17 A, the theme follows the device, with a switch**: *Auto*, *Light* or *Dark* in the header, remembered by the browser.
@@ -26,3 +22,4 @@ The website's styles live in one stylesheet with every colour as a variable (#14
 - **20 A, results in boxes**: definitions and results in tinted boxes, proofs with a thin rule at their left, each with its own link.
 - **21 A, a page per project, with its Lean** (Marc: «afegim el lean també a la web en cada projecte»): what it is, where it stands, links to its theory, interactive page and code, and its Lean files readable on the site.
 - **22 A, the interactive page follows the theme** (Marc: «crec que la interactivitat és molt específica per a cada projecte, hem de millorar-la lleugerament per al teorema de Pick (2D), estaria bé poder escollir número de polígons i arrossegar vertexs i prou»): it shares the header and keeps its layout; Pick's page lets the reader drag vertices; question 23 asks what "number" chooses.
+- **23 A, a number of vertices, not random** (Marc: «no cal que sigui aleatori, podem posar els vertex en el punt més proper a un cercle per exemple, fent una mena de poligon regular (QUe per motius obvis no serà 100% regular)»): the vertices sit on the lattice points nearest a circle.

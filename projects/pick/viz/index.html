@@ -13,12 +13,17 @@
     <header class="site-header"></header>
     <main class="page">
       <h1>Pick's theorem, interactive</h1>
-      <p class="intro">Click lattice points to add the vertices of a polygon, in order. For a simple polygon, the area is <i>A = I + B/2 − 1</i>.</p>
+      <p class="intro">Click lattice points to add the vertices of a polygon, in order, or draw one with a chosen number of vertices. Drag a vertex to move it. For a simple polygon, the area is <i>A = I + B/2 − 1</i>.</p>
       <div class="layout">
         <svg id="board" role="img" aria-label="Lattice and polygon"></svg>
         <div class="panel">
           <p class="headline" id="headline"></p>
           <ul class="lines" id="lines"></ul>
+          <form class="regular" id="regular">
+            <label for="vertex-count">Vertices</label>
+            <input id="vertex-count" type="number" min="3" max="12" value="6" inputmode="numeric" />
+            <button type="submit">Draw</button>
+          </form>
           <div class="buttons">
             <button id="undo" type="button">Undo</button>
             <button id="clear" type="button">Clear</button>

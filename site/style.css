@@ -434,20 +434,6 @@ a:hover {
   margin-bottom: 1rem;
 }
 
-.tool .buttons button {
-  padding: 0.4rem 0.95rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-small);
-  color: var(--text);
-  background: var(--surface);
-  font: inherit;
-  cursor: pointer;
-}
-
-.tool .buttons button:hover {
-  background: var(--surface-sunk);
-}
-
 .tool .legend {
   display: grid;
   gap: 0.3rem;
@@ -513,4 +499,46 @@ a:hover {
   .card {
     padding: 1rem 1.1rem;
   }
+}
+
+.tool svg#board.dragging {
+  cursor: grabbing;
+}
+
+.tool .regular {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.tool .regular label {
+  color: var(--muted);
+}
+
+.tool .regular input {
+  width: 4rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.tool .regular button,
+.tool .buttons button {
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tool .regular button:hover,
+.tool .buttons button:hover {
+  background: var(--surface-sunk);
 }
