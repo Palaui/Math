@@ -5,6 +5,7 @@ import { type ContentsLink, type Crumb, escapeHtml, headerHtml, pageHtml } from 
 import { highlightLean } from './site/lean.ts';
 import { RELEASE_BRANCH, REPOSITORY_URL, relativeRoot, sitePathOf } from './site/links.ts';
 import { createRenderer, firstHeading, firstParagraph, renderMarkdown } from './site/markdown.ts';
+import { type Action, actionsHtml, contentsAsCards } from './site/navigation.ts';
 import { inReadingOrder, pagerHtml } from './site/pager.ts';
 
 const OUTPUT = 'dist';
@@ -134,39 +135,60 @@ async function buildLeanPages(name: string, projectTitle: string): Promise<SiteL
   return pages;
 }
 
-function linkList(fromSitePath: string, links: SiteLink[], asCode = false): string {
-  return links
-    .map((link) => {
-      const label = asCode ? `<code>${escapeHtml(link.title)}</code>` : escapeHtml(link.title);
-      return `<li><a href="${linkFrom(fromSitePath, link.sitePath)}">${label}</a></li>`;
-    })
-    .join('');
+function mainLeanPage(project: ProjectEntry): SiteLink | undefined {
+  const length = (link: SiteLink) =>
+    readFileSync(link.sitePath.replace(/\.html$/, '.lean'), 'utf8').length;
+  return [...project.leanPages].sort((first, second) => length(second) - length(first))[0];
 }
 
-function projectLinksHtml(project: ProjectEntry): string {
-  const groups = [
-    project.theoryPages.length > 0
-      ? `<div><h3>Theory</h3><ul>${linkList(project.sitePath, project.theoryPages)}</ul></div>`
-      : '',
-    project.hasViz
-      ? `<div><h3>Interactive</h3><ul><li><a href="viz/">Interactive page</a></li></ul></div>`
-      : '',
-    project.leanPages.length > 0
-      ? `<div id="lean"><h3>Lean</h3><ul>${linkList(project.sitePath, project.leanPages, true)}</ul></div>`
-      : '',
-    `<div><h3>Code</h3><ul><li><a href="${REPOSITORY_URL}/tree/${RELEASE_BRANCH}/${PROJECTS}/${project.name}">Source on GitHub</a></li></ul></div>`,
-  ];
-  return `<nav class="project-links" aria-label="Project pages">${groups.join('')}</nav>`;
+function projectActions(project: ProjectEntry, fromSitePath: string, overview: boolean): Action[] {
+  const firstPage = project.theoryPages[0];
+  const leanPage = mainLeanPage(project);
+  const actions: Action[] = [];
+  if (overview) {
+    actions.push({
+      label: 'Read the project',
+      href: linkFrom(fromSitePath, project.sitePath),
+      primary: true,
+    });
+  } else if (firstPage) {
+    actions.push({
+      label: 'Start reading',
+      href: linkFrom(fromSitePath, firstPage.sitePath),
+      primary: true,
+    });
+  }
+  if (project.hasViz) {
+    actions.push({
+      label: 'Interactive page',
+      href: linkFrom(fromSitePath, `${PROJECTS}/${project.name}/viz/index.html`).replace(
+        /index\.html$/,
+        '',
+      ),
+    });
+  }
+  if (!overview && leanPage) {
+    actions.push({ label: 'Lean formalization', href: linkFrom(fromSitePath, leanPage.sitePath) });
+  }
+  if (!overview) {
+    actions.push({
+      label: 'Source on GitHub',
+      href: `${REPOSITORY_URL}/tree/${RELEASE_BRANCH}/${PROJECTS}/${project.name}`,
+      external: true,
+    });
+  }
+  return actions;
 }
 
 function buildProjectPage(project: ProjectEntry, readmePath: string): void {
   const page = renderMarkdown(readFileSync(readmePath, 'utf8'), readmePath);
-  const firstSection = page.html.indexOf('<h2');
-  const links = projectLinksHtml(project);
+  const body = contentsAsCards(page.html);
+  const firstSection = body.indexOf('<h2');
+  const actions = actionsHtml(projectActions(project, project.sitePath, false));
   const html =
     firstSection === -1
-      ? `${page.html}${links}`
-      : `${page.html.slice(0, firstSection)}${links}${page.html.slice(firstSection)}`;
+      ? `${body}${actions}`
+      : `${body.slice(0, firstSection)}${actions}${body.slice(firstSection)}`;
   writePage(
     project.sitePath,
     `${project.title} · Math`,
@@ -194,21 +216,10 @@ async function projectEntry(name: string): Promise<ProjectEntry> {
 }
 
 function projectCard(project: ProjectEntry): string {
-  const links = [
-    ...project.theoryPages.map(
-      (page) => `<li><a href="${page.sitePath}">${escapeHtml(page.title)}</a></li>`,
-    ),
-    ...(project.hasViz
-      ? [`<li><a href="${PROJECTS}/${project.name}/viz/">Interactive page</a></li>`]
-      : []),
-    ...(project.leanPages.length > 0
-      ? [`<li><a href="${project.sitePath}#lean">Lean</a></li>`]
-      : []),
-  ];
   return `<section class="card">
   <h2><a href="${project.sitePath}">${escapeHtml(project.title)}</a></h2>
   ${project.pitchHtml}
-  <ul class="card-links">${links.join('')}</ul>
+  ${actionsHtml(projectActions(project, 'index.html', true))}
 </section>`;
 }
 

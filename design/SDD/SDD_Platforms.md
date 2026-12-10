@@ -35,7 +35,12 @@ On every release: a merge into `main` builds the site and publishes it, so the s
 ### 3.4 Navigation
 - A header stays at the top of every page with the path (*Math › Pick's theorem › Pick's theorem in the plane*) and the theme switch (answer 19 A).
 - Theory pages have a table of contents: beside the text on wide screens, marking the section being read; behind a button on a phone (answer 19 A).
-- Each project has its own page: what it is, where it stands, and links to its theory pages, its interactive page, its Lean files and its code; the home page shows one card per project leading there (answer 21 A).
+- Each project has its own page: what it is, its contents, its main results and how they are verified; the home page shows one card per project leading there (answer 21 A).
+- **Navigation looks like a website, not a wiki** (Marc: «els links en les caixes de projectes queden molt estranys, preferiria que quedés més com una web, entenc que hi ha casos que necessitem fer links com a tal, però no sempre»):
+  - under a project's introduction, a row of buttons: *Start reading* (the first theory page, the primary one), *Interactive page*, *Lean formalization* and *Source on GitHub*, marked as leaving the site;
+  - the project's *Contents* are numbered cards, one per theory page in reading order, with its title and one line on what it holds; the whole card is the link;
+  - each card on the home page ends in two buttons, *Read the project* and *Interactive page*;
+  - underlined links stay inside the text, where a sentence refers to another page or a source.
 - Each Lean file of a project is a page of the site, highlighted, with a link to the file on GitHub; written results link to these pages (answer 21 A, Marc: «afegim el lean també a la web en cada projecte»).
 - **Back**: every page but the home page has a back button at the top left of the header that names the level above and leads there (*‹ Pick's theorem*, *‹ Math*). On wide screens the path stays beside it; on a phone the back button takes the path's place (answer 27 A, Marc: «un sistema per anar enrere (Back) més clar»).
 - **Previous and next**: each theory page ends with links to the previous and the next theory page of its project, in the order the project page lists them (answer 28 A).
