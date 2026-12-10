@@ -2,7 +2,7 @@
 
 Tracks [SDD_Modules](../SDD/SDD_Modules.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
-- **2026-12-10 · Modules 1 · Changed** · #PR
+- **2026-12-10 · Modules 1 · Changed** · #41
   - Changes: the published pages keep only the essentials and no longer report computer checks:
     - every *Verification* section, `npm run` command and count of random examples is gone;
     - the finite case analyses (Propositions 7 of *Unit cubes* and 11 of the Ehrhart page) are named as such;
