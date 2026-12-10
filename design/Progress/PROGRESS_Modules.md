@@ -2,6 +2,11 @@
 
 Tracks [SDD_Modules](../SDD/SDD_Modules.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
+- **2026-12-10 · Modules 1 · Added** · #7
+  - Changes: Pick's theorem stated in Lean: lattice points, simple closed lattice polygonal curves, lattice polygons (a compact region, the closure of its interior, whose frontier is the curve), `A`, `I`, `B`, and `PickTheorem` as a `Prop`
+  - Reason: answer 12 A, its first step
+  - Observations: the region is asked for, not built, so the statement doesn't need the Jordan curve theorem; the mapping to the written definitions is in `theory/pick-2d.md`
+
 - **2026-12-10 · Modules 1 · Decided** · #5
   - Decision: in the 2D stage, Lean goes step by step: definitions and statement, then primitive triangles, additivity, rectangles and triangles; the full theorem for simple polygons is a later stage
   - Reason: answer 12 A, Marc: «La demostració de pick en 2D és extremadament senzilla, A és suficient»

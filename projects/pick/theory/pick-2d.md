@@ -77,3 +77,20 @@ $$A(P) = \sum_{i=1}^{t} A(T_i) = \frac{t}{2} = \frac{2I + B - 2}{2} = I + \frac{
 ## Checked by computation
 
 `projects/pick/src/pick/` computes $A$, $I$ and $B$ independently of the theorem: the shoelace formula, a count of lattice points by exact point-in-polygon tests, and $\gcd$ along each edge. It checks $2A = 2I + B - 2$ on many random lattice polygons: `npm run pick:check -- --count 3000` (options `--max-vertices`, `--size`, `--seed`), and the tests in `projects/pick/tests/`.
+
+## In Lean
+
+The definitions and the statement are in `projects/pick/lean/Pick/Basic.lean`. The proof comes in steps (answer 12 A).
+
+| Here | In Lean |
+|---|---|
+| Definition 1, lattice points | `Pick.latticePoints`, the image of `Pick.toPlane : ℤ × ℤ → ℝ × ℝ` |
+| Definition 2, lattice polygon | `Pick.LatticePolygon` |
+| Definition 3, $A$, $I$, $B$ | `LatticePolygon.area`, `LatticePolygon.interiorCount`, `LatticePolygon.boundaryCount` |
+| Theorem 5, the statement | `Pick.PickTheorem` (a `Prop`, not yet proved) |
+
+How Definition 2 is written in Lean, since Mathlib has no simple polygons:
+- The vertices are `vertex : Fin n → ℤ × ℤ` with $n \ge 3$; edge $i$ is the segment from `vertex i` to the next vertex, `vertex (finRotate n i)`.
+- `IsSimpleClosed`: the vertices are distinct, and two different edges meet only at the vertex they share when they are consecutive, and nowhere otherwise.
+- The polygon itself is a set `region` that is compact, equal to the closure of its interior, and whose frontier is exactly the union of the edges. By the Jordan curve theorem, that set exists and is unique: the closure of the bounded region the curve encloses. The definition asks for it rather than building it, so the statement needs no Jordan curve theorem.
+- $I$ and $B$ count the lattice points in the interior and in the frontier of `region`, and $A$ is its Lebesgue measure.
