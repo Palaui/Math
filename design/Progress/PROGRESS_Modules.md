@@ -2,7 +2,7 @@
 
 Tracks [SDD_Modules](../SDD/SDD_Modules.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
-- **2026-12-10 · Modules 1 · Changed** · #PR
+- **2026-12-10 · Modules 1 · Changed** · #40
   - Changes: links between theory pages read as the page's title instead of a file name (*Unit cubes*, not `cubes.md`), and references to one result link straight to its box (`cubes.html#theorem-4`); 140 internal links and anchors checked. Links to code keep their file names
   - Reason: Marc: «preferiria que quedés més com una web, entenc que hi ha casos que necessitem fer links com a tal, però no sempre»
 
