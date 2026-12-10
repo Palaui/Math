@@ -1,3 +1,4 @@
+import { setUpContents } from './contents.ts';
 import {
   applyThemeChoice,
   parseThemeChoice,
@@ -27,3 +28,4 @@ function setUpThemeSwitch(): void {
 }
 
 setUpThemeSwitch();
+setUpContents();

@@ -3,11 +3,18 @@ export interface Crumb {
   href?: string;
 }
 
+export interface ContentsLink {
+  id: string;
+  level: 2 | 3;
+  html: string;
+}
+
 export interface PageFrame {
   title: string;
   root: string;
   crumbs: Crumb[];
   body: string;
+  contents?: ContentsLink[];
   version: string;
 }
 
@@ -48,6 +55,23 @@ export function crumbsHtml(crumbs: Crumb[]): string {
   return `<nav class="crumbs" aria-label="Path"><ol>${items.join('')}</ol></nav>`;
 }
 
+export function contentsHtml(contents: ContentsLink[]): string {
+  const items = contents.map(
+    (entry) => `<li class="level-${entry.level}"><a href="#${entry.id}">${entry.html}</a></li>`,
+  );
+  return `<nav class="contents" aria-label="Contents"><details class="contents-fold"><summary><span class="contents-title">Contents</span><span class="contents-current"></span></summary><ol>${items.join('')}</ol></details></nav>`;
+}
+
+export function bodyHtml(body: string, contents: ContentsLink[] = []): string {
+  if (contents.length < 2) return body;
+  const titleEnd = body.indexOf('</h1>');
+  const title = titleEnd >= 0 ? body.slice(0, titleEnd + 5) : '';
+  const rest = titleEnd >= 0 ? body.slice(titleEnd + 5) : body;
+  return `${title}<div class="with-contents">${contentsHtml(contents)}<article class="article">
+${rest}
+</article></div>`;
+}
+
 export function headerHtml(crumbs: Crumb[]): string {
   return `<header class="site-header"><div class="site-header-inner">${crumbsHtml(crumbs)}${themeSwitchHtml()}</div></header>`;
 }
@@ -68,7 +92,7 @@ export function pageHtml(frame: PageFrame): string {
   <body class="reading">
     ${headerHtml(frame.crumbs)}
     <main class="page">
-${frame.body}
+${bodyHtml(frame.body, frame.contents)}
     </main>
     <footer class="site-footer">${escapeHtml(frame.version)}</footer>
   </body>

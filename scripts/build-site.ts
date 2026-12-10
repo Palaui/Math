@@ -1,7 +1,7 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { build } from 'vite';
-import { type Crumb, escapeHtml, headerHtml, pageHtml } from './site/layout.ts';
+import { type ContentsLink, type Crumb, escapeHtml, headerHtml, pageHtml } from './site/layout.ts';
 import { REPOSITORY_URL, relativeRoot, sitePathOf } from './site/links.ts';
 import { createRenderer, firstHeading, firstParagraph, renderMarkdown } from './site/markdown.ts';
 
@@ -44,7 +44,13 @@ function crumbsFor(sitePath: string, trail: Crumb[]): Crumb[] {
   return [{ label: 'Math', href: `${relativeRoot(sitePath)}index.html` }, ...trail];
 }
 
-function writePage(sitePath: string, title: string, trail: Crumb[], body: string): void {
+function writePage(
+  sitePath: string,
+  title: string,
+  trail: Crumb[],
+  body: string,
+  contents: ContentsLink[] = [],
+): void {
   const outputPath = join(OUTPUT, sitePath);
   mkdirSync(dirname(outputPath), { recursive: true });
   writeFileSync(
@@ -54,6 +60,7 @@ function writePage(sitePath: string, title: string, trail: Crumb[], body: string
       root: relativeRoot(sitePath),
       crumbs: crumbsFor(sitePath, trail),
       body,
+      contents,
       version,
     }),
   );
@@ -74,6 +81,7 @@ function buildTheoryPages(name: string, projectTitle: string): ProjectEntry['the
         `${page.title} · Math`,
         [{ label: projectTitle }, { label: page.title }],
         page.html,
+        page.contents,
       );
       return { title: page.title, sitePath };
     });

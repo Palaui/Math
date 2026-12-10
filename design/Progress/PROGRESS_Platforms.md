@@ -2,6 +2,10 @@
 
 Tracks [SDD_Platforms](../SDD/SDD_Platforms.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
+- **2026-12-10 · Platforms 3.4 · Done** · #20
+  - Changes: theory pages have a table of contents of their sections and steps. On wide screens it sits beside the text and marks the section being read; on a phone it is a bar under the header showing *Contents* and the current section, which unfolds the list and folds again once a section is chosen. Every section heading has its own link
+  - Reason: answer 19 A; Marc: «pensem que ha de funcionar en mòbil també!!»
+
 - **2026-12-10 · Platforms 3.5 · Done** · #19
   - Changes: on the site, each definition sits in a tinted box and each lemma, proposition and theorem in another, with its own link (`#lemma-7`) shown on hover and highlighted when followed; each proof has a thin rule at its left
   - Reason: answer 20 A
