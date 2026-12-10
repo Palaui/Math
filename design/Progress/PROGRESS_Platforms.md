@@ -2,7 +2,7 @@
 
 Tracks [SDD_Platforms](../SDD/SDD_Platforms.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
-- **2026-12-10 · Platforms 3.3 · Changed** · #PR
+- **2026-12-10 · Platforms 3.3 · Changed** · #37
   - Changes: the page grows from 64rem to 74rem, the reading column from 42rem to 53rem (it now fills the space beside the table of contents), the Lean pages to 66rem, and the interactive lattice scales up to 50rem with its panel beside it
   - Reason: Marc: «La web en PC és massa estreta, no cal anar a sang horitzontalment, però clàrament no estem usant prou»
 
