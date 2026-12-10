@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pick's theorem, interactive · Math</title>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; color: #1d1d1f; background: #fbfbfd; }
+      header, main { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+      header { padding-top: 1rem; font-size: 0.95rem; }
+      header a { color: #555; text-decoration: none; }
+      h1 { margin: 0.75rem 0 0.25rem; }
+      .intro { margin: 0 0 1rem; color: #444; }
+      .layout { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: flex-start; }
+      svg { background: #fff; border: 1px solid #e3e3e8; border-radius: 10px; max-width: 100%; height: auto; touch-action: manipulation; }
+      .panel { min-width: 16rem; flex: 1; }
+      .headline { font-weight: 600; font-size: 1.1rem; margin: 0 0 0.5rem; }
+      .lines { margin: 0 0 1rem; padding: 0; list-style: none; line-height: 1.8; font-variant-numeric: tabular-nums; }
+      .buttons { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+      button { font: inherit; padding: 0.35rem 0.9rem; border: 1px solid #c9c9d1; border-radius: 6px; background: #fff; cursor: pointer; }
+      button:hover { background: #f0f0f5; }
+      .legend { display: grid; gap: 0.3rem; font-size: 0.9rem; color: #444; }
+      .legend span::before { content: ''; display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.4rem; vertical-align: middle; }
+      .legend .inside::before { background: #2e9b4f; }
+      .legend .boundary::before { background: #1f6fd1; }
+      .legend .vertex::before { background: #0d2d5c; }
+      .legend .outside::before { background: #c5c5cc; }
+      .version { position: fixed; left: 6px; bottom: 2px; font-size: 9px; opacity: 0.5; }
+    </style>
+  </head>
+  <body>
+    <header><a href="../../../index.html">Math</a> · <a href="../theory/pick-2d.html">Pick's theorem in the plane</a></header>
+    <main>
+      <h1>Pick's theorem, interactive</h1>
+      <p class="intro">Click lattice points to add the vertices of a polygon, in order. For a simple polygon, the area is <i>A = I + B/2 − 1</i>.</p>
+      <div class="layout">
+        <svg id="board" role="img" aria-label="Lattice and polygon"></svg>
+        <div class="panel">
+          <p class="headline" id="headline"></p>
+          <ul class="lines" id="lines"></ul>
+          <div class="buttons">
+            <button id="undo" type="button">Undo</button>
+            <button id="clear" type="button">Clear</button>
+            <button id="example" type="button">Example</button>
+          </div>
+          <div class="legend">
+            <span class="inside">Interior point (I)</span>
+            <span class="boundary">Boundary point (B)</span>
+            <span class="vertex">Vertex (also counted in B)</span>
+            <span class="outside">Outside</span>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div class="version" id="version"></div>
+    <script type="module" src="./view/main.ts"></script>
+  </body>
+</html>

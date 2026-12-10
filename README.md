@@ -9,41 +9,51 @@ A home for mathematical projects, each one exploring a theorem with its proofs, 
 | Tool | What it's for |
 |---|---|
 | [Node.js](https://nodejs.org) (LTS) | Runs the development tools; ships with `npm` |
-| [TypeScript](https://www.typescriptlang.org) | JavaScript with types; the only language in the repo |
+| [TypeScript](https://www.typescriptlang.org) | JavaScript with types; used instead of JavaScript everywhere |
 | [Vite](https://vite.dev) | Dev server and production build |
 | [Biome](https://biomejs.dev) | Linter and formatter |
 | [Vitest](https://vitest.dev) | Tests |
+| [Python](https://www.python.org) 3.12+ with [uv](https://docs.astral.sh/uv/) | The computational code of the projects; `uv` installs Python and its packages |
+| [Ruff](https://docs.astral.sh/ruff/) | Python linter and formatter |
+| [Pyright](https://github.com/microsoft/pyright) | Python type checking, strict |
+| [pytest](https://pytest.org) | Python tests |
+| [Lean 4](https://lean-lang.org) with [elan](https://github.com/leanprover/elan) | The formal proofs; `elan` installs the Lean version in `lean-toolchain` |
+| [Mathlib](https://leanprover-community.github.io) | The Lean mathematics library, pinned in `lakefile.toml` |
 | [oxc-parser](https://oxc.rs) | Parses TypeScript to detect code comments (not allowed) |
 | [lint-staged](https://github.com/lint-staged/lint-staged) + [simple-git-hooks](https://github.com/toplenboren/simple-git-hooks) | Run checks before each commit and push, and keep `dev` and `main` PR-only |
 
-Exact versions are pinned in `package-lock.json`.
+Exact versions are pinned in `package-lock.json`, `uv.lock`, `lean-toolchain` and `lake-manifest.json`. Lean is installed once per computer with [elan](https://github.com/leanprover/elan#installation) (about 3 GB per Lean version; `elan toolchain gc` removes the unused ones).
 
 ## Getting started
 
 ```bash
 npm install        # dependencies and git hooks (first time, or when they change)
-npm run dev        # the project at http://localhost:5173 with live reload
+uv sync            # Python and its packages, in .venv/
+lake exe cache get # Mathlib, already compiled, in .lake/ (about 7 GB; needs elan installed)
+npm run dev        # interactive pages at http://localhost:5173/Math/projects/<name>/viz/ with live reload
 ```
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Dev server with instant reload |
-| `npm run build` | Type-checks and builds into `dist/` |
-| `npm run preview` | Serves `dist/` locally to test the build |
-| `npm test` | Runs all tests once |
+| `npm run dev` | Dev server for the interactive pages, with instant reload |
+| `npm run build` | Type-checks everything, then builds the website into `dist/` |
+| `npm run build:site` | Builds the website only (what the Pages workflow runs) |
+| `npm run preview` | Serves the built website at http://localhost:4173/Math/ |
+| `npm test` | Runs all tests once (Vitest and pytest) |
 | `npm run test:watch` | Reruns tests on every change |
-| `npm run typecheck` | Type-checks the app, the tests and the scripts |
-| `npm run lint` | Checks lint and formatting with Biome, and that there are no code comments |
-| `npm run lint:fix` | Fixes what Biome can fix automatically |
+| `npm run typecheck` | Type-checks the TypeScript (tsc) and the Python (Pyright), and builds the Lean proofs (`lake build`) |
+| `npm run lint` | Checks lint and formatting with Biome and Ruff, and that there are no code comments in TypeScript, Python or Lean |
+| `npm run lint:fix` | Fixes what Biome and Ruff can fix automatically |
 | `npm run next-question` | Prints the next free design question number |
 | `npm run check:workflow` | Checks that the workflow is fully installed in this clone |
 
 ## Project structure
 
 ```
-src/              The code, by layers (see ARCHITECTURE.md)
+projects/         The mathematical projects: theory, Lean, Python, interactive pages
+scripts/site/     The website generator (Markdown with KaTeX to HTML)
 tests/            Vitest tests (see tests/README.md)
 design/           Concepts (ideas), SDD (what the project is), Progress (what's done and decided), Playtests
 scripts/          Development scripts and git hook checks, run directly by Node

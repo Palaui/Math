@@ -6,7 +6,6 @@ Ideas being explored before they become part of the SDD. How to write them: [DES
 
 | Concept | Status | Summary |
 |---|---|---|
-| [Pick's theorem](CONCEPT_PickTheorem.md) | Exploring | The first project, Pick's theorem in 2D, and how every project is organized |
 
 ## Done
 
@@ -14,3 +13,5 @@ Accepted concepts, kept in [`done/`](done/) for the reasons behind them. What th
 
 | Concept | Status | Summary |
 |---|---|---|
+| [Pick's theorem](done/CONCEPT_PickTheorem.md) | Accepted | The first project, Pick's theorem in 2D, and how every project is organized |
+| [Website](done/CONCEPT_Website.md) | Accepted | A site on GitHub Pages: the proofs typeset, the visualizations, updated on every release |

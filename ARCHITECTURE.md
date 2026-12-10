@@ -2,7 +2,7 @@
 
 How the code is organized and why. Design lives in [design/](design/DESIGN_GUIDELINES.md); code conventions in [CODE_GUIDELINES.md](CODE_GUIDELINES.md).
 
-The layout of the mathematical projects themselves (where statements, proofs and each project's code live) is still open: question 4 in [CONCEPT_PickTheorem](design/Concepts/CONCEPT_PickTheorem.md). The layers below are the starting point for code and are adjusted once it is answered.
+The mathematical projects live in `projects/<name>/`, each with its written proofs, Lean and Python ([Adoption 1](design/SDD/SDD_Adoption.md#1-project-layout)). This page is about the TypeScript code: the repository's tooling and the interactive pages of projects that have one.
 
 Goal: **easy to extend and change.** The project's logic doesn't depend on the view or the device, so it can be tested in Node in milliseconds, and new systems are new modules instead of edits to existing ones.
 
@@ -67,13 +67,10 @@ Code is organized by **systems** (accounts, inventory, travel…), each in its o
 ## Folders
 
 ```
-src/
-  core/        pure logic, one folder or file per system
-  content/     data and texts
-  view/        rendering
-  ui/          HTML/CSS
-  platform/    storage, audio, network, lifecycle
-  app/         wiring
-  main.ts
-tests/         Vitest, mirroring src/ (see tests/README.md)
+projects/<name>/viz/   an interactive page: index.html, core/ (pure logic), view/ (rendering)
+projects/<name>/tests/ its Vitest tests, next to the project's pytest tests
+scripts/               tooling, the git hook checks, the website generator (scripts/site/)
+tests/                 Vitest tests of the tooling and of the documents (see tests/README.md)
 ```
+
+The website ([Platforms 3](design/SDD/SDD_Platforms.md#3-website)) is built by `scripts/build-site.ts`: Vite bundles every `projects/*/viz/index.html`, and the theory Markdown is rendered with markdown-it and KaTeX. `.github/workflows/pages.yml` publishes it on every push to `main`.
