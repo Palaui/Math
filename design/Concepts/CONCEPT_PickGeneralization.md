@@ -22,30 +22,28 @@ Written up in [theory/generalizations.md](../../projects/pick/theory/generalizat
 - Macdonald's solid angle sum gives the volume of every lattice polytope from weights at lattice points, but the weights are solid angles, which vary continuously. For unit cubes they are $\frac{k}{2^n}$, and the cube formula is exactly that sum with the Euler characteristic shared out among the points.
 - On polycubes (checked, not proved): the Ehrhart polynomial is $V t^3 + \frac{S}{2} t^2 + b t + \chi$; Reeve's formula always holds; reciprocity holds exactly for manifolds. The coefficient $b$ has no local description yet.
 
+### The Ehrhart polynomial of a cube set (answer 29 A)
+Written up with proofs in [theory/cube-ehrhart.md](../../projects/pick/theory/cube-ehrhart.md), checked by `npm run pick:ehrhart`:
+- The lattice points of $tP$ sort by the open cell of $P$ they fall in, so $L_P(t) = \sum_d f_d (t-1)^d$ in every dimension: Ehrhart's polynomial for cube sets, with constant term $\chi$, proved directly.
+- Every coefficient is a sum of weights over the boundary cells of one dimension, each depending only on the cubes around the cell; the two ends are Theorem 4 of the cubes page.
+- In space $L_P(t) = V t^3 + \frac{S}{2} t^2 + b t + \chi$ with $b = \frac{E_{\text{convex}} - E_{\text{concave}}}{4} - \frac{E_{\text{pinched}}}{2}$.
+- Reciprocity holds whenever a local alternating sum vanishes on the boundary; in space that includes every manifold polycube (the point case by a computer enumeration of 254 arrangements).
+
 ## Risks
 - Theorem 4 is close to a restatement of two counting identities; its interest is in what the weights look like, dimension by dimension.
 - A web search found nothing specific on polycubes; a proper look at the literature may find these results already known.
 
 ## Open questions
 
-**24. What comes next in the generalization?**
-- A ⭐ The survey of the known generalizations (Reeve's formula, Ehrhart polynomials, Macdonald's reciprocity), placing the cube results in it; the direction is then chosen from it (answer 11 A).
-- B Go deeper into cubes first: the weights in dimension 4 and beyond, and exactly which polycubes satisfy the three-count formula.
-- C Prove Theorem 4 in Lean before going further.
-
-**25. What theme does the season starting now have?** (P 0.3.0 closed season 2, *A clearer website*, so this one is season 3 in the numbering.)
-- A ⭐ *Beyond the plane*: the generalizations of Pick's theorem, with the website's polish alongside.
-- B *Generalizations*.
-- C Call it season 2 in the texts and leave the numbering as it is.
-
-**29. Which direction after the survey?**
-- A ⭐ The whole Ehrhart polynomial of a cube set from local weights: describe the coefficient $b$ (and in dimension $n$ every coefficient) as a sum over lattice points of weights that depend only on the cubes around them, as Theorem 4 does for the volume. First by computation, then with proofs.
-- B Reeve's formula: prove it for cube sets from the weights, then look for a proof for every lattice polyhedron through solid angles.
-- C Back to Lean first: the steps of the proof of Pick's theorem in the plane (answer 12 A), before generalizing further.
-- D Stay in the plane: polygons that cross themselves (winding numbers) and other weighted versions of Pick's theorem.
+**30. What comes after the Ehrhart polynomial of cube sets?**
+- A ⭐ Reeve's formula for cube sets, from the cell count and reciprocity: the volume from the counts in $P$ and $2P$, with its local corrections, then its form in dimension 4 (Macdonald's formula).
+- B Finish reciprocity: prove it for manifolds in every dimension, and settle whether a polycube that is not a manifold can still satisfy it.
+- C Lean: formalize the cell count of $tP$, a finite counting statement well suited to Lean, together with the pending steps of the 2D proof (answer 12 A).
+- D Close season 3 here and release it.
 
 ## Answered
 
 - **24 A**: the survey of the known generalizations comes next, with the cube results placed in it. Done: [theory/generalizations.md](../../projects/pick/theory/generalizations.md).
 - **25 A**: season 3 is *Beyond the plane*: the generalizations of Pick's theorem, with the website's polish alongside.
 - Marc also asked for proofs that are easier to read: «crec que podem fer les demostracions més fàcils de llegir, separar la part computacional de la part estrictament de demostració i coses així» ([Interfaces 1](../SDD/SDD_Interfaces.md#1-written-proofs)).
+- **29 A**: the whole Ehrhart polynomial of a cube set from local weights. Done: [theory/cube-ehrhart.md](../../projects/pick/theory/cube-ehrhart.md).

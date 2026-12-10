@@ -97,7 +97,9 @@ $$\sum_p \omega_P(p) = V(P) \qquad \text{and} \qquad \sum_p e(p) = \chi(P).$$
 
 *Proof.* Computer-assisted, on 100 random polycubes of up to 7 cubes, connected or not (77 of them manifolds), and on the examples of [`test_ehrhart.py`](../tests/test_ehrhart.py): `npm run pick:survey`. Parts 1 and 2 are what Theorems 3 and 7 and Macdonald's extension predict; part 4 follows from parts 1 and 3 as Proposition 8 does. $\square$
 
-*Remark.* The coefficient $b$ is not yet described: for a box $a_1 \times a_2 \times a_3$ it is $a_1 + a_2 + a_3$, a quarter of the total length of its edges.
+*Remark.* Part 1 and the "if" half of part 3 are now proved, in [cube-ehrhart.md](cube-ehrhart.md): Corollary 8 there, and Theorem 10 with Proposition 11.
+
+*Remark.* The coefficient $b$ counts edges: $+\frac14$ for each convex unit edge, $-\frac14$ for each concave one, $-\frac12$ for each pinched one ([cube-ehrhart.md](cube-ehrhart.md), Corollary 8); for a box $a_1 \times a_2 \times a_3$ it is $a_1 + a_2 + a_3$.
 
 ## Checked by computation
 

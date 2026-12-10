@@ -1,6 +1,8 @@
+from collections import Counter
 from collections.abc import Sequence
 from fractions import Fraction
 from itertools import product
+from math import comb
 
 from pick.cubes import CubeSet, Point, euler_characteristic, lattice_points, point_kind
 from pick.polygon import Polygon, boundary_point_count, doubled_area, interior_point_count
@@ -93,16 +95,15 @@ def pinched_edge(point: Point, cubes: CubeSet) -> bool:
     return False
 
 
+def is_manifold_at(point: Point, cubes: CubeSet) -> bool:
+    around = octants(point)
+    inside = [cube for cube in around if cube in cubes]
+    outside = [cube for cube in around if cube not in cubes]
+    return face_connected(inside) and face_connected(outside) and not pinched_edge(point, cubes)
+
+
 def is_manifold(cubes: CubeSet) -> bool:
-    for point in lattice_points(cubes):
-        around = octants(point)
-        inside = [cube for cube in around if cube in cubes]
-        outside = [cube for cube in around if cube not in cubes]
-        if not (face_connected(inside) and face_connected(outside)):
-            return False
-        if pinched_edge(point, cubes):
-            return False
-    return True
+    return all(is_manifold_at(point, cubes) for point in lattice_points(cubes))
 
 
 def interpolate(samples: Sequence[tuple[int, int]], at: int) -> Fraction:
@@ -232,3 +233,138 @@ def polygon_ehrhart_holds(polygon: Polygon, factors: Sequence[int]) -> bool:
         == area * factor * factor + Fraction(boundary, 2) * factor + 1
         for factor in factors
     )
+
+
+def cell_dimension(cell: Point) -> int:
+    return sum(coordinate % 2 for coordinate in cell)
+
+
+def cells(cubes: CubeSet) -> set[Point]:
+    return {
+        tuple(2 * coordinate + step for coordinate, step in zip(cube, steps, strict=True))
+        for cube in cubes
+        for steps in product((0, 1, 2), repeat=len(cube))
+    }
+
+
+def face_vector(cubes: CubeSet) -> list[int]:
+    dimension = len(next(iter(cubes)))
+    counts = [0] * (dimension + 1)
+    for cell in cells(cubes):
+        counts[cell_dimension(cell)] += 1
+    return counts
+
+
+def count_from_cells(cubes: CubeSet, factor: int) -> int:
+    return sum(
+        count * (factor - 1) ** dimension for dimension, count in enumerate(face_vector(cubes))
+    )
+
+
+def cofaces(cell: Point, cubes: CubeSet) -> list[Point]:
+    choices = [
+        (coordinate,) if coordinate % 2 else (coordinate - 1, coordinate, coordinate + 1)
+        for coordinate in cell
+    ]
+    return [
+        candidate
+        for candidate in (tuple(choice) for choice in product(*choices))
+        if any(cube in cubes for cube in cubes_around_cell(candidate))
+    ]
+
+
+def is_boundary_cell(cell: Point, cubes: CubeSet) -> bool:
+    return not all(cube in cubes for cube in cubes_around_cell(cell))
+
+
+def coefficient_weight(cell: Point, cubes: CubeSet) -> Fraction:
+    own = cell_dimension(cell)
+    return sum(
+        (Fraction(-1, 2) ** (cell_dimension(other) - own) for other in cofaces(cell, cubes)),
+        Fraction(0),
+    )
+
+
+def local_coefficients(cubes: CubeSet) -> list[Fraction]:
+    dimension = len(next(iter(cubes)))
+    totals = [Fraction(0)] * (dimension + 1)
+    for cell in cells(cubes):
+        totals[cell_dimension(cell)] += coefficient_weight(cell, cubes)
+    return totals
+
+
+def local_alternating_sum(cell: Point, cubes: CubeSet) -> int:
+    own = cell_dimension(cell)
+    return sum((-1) ** (cell_dimension(other) - own) for other in cofaces(cell, cubes))
+
+
+def ehrhart_coefficients_from_cells(cubes: CubeSet) -> list[int]:
+    counts = face_vector(cubes)
+    return [
+        sum(
+            counts[dimension] * comb(dimension, power) * (-1) ** (dimension - power)
+            for dimension in range(power, len(counts))
+        )
+        for power in range(len(counts))
+    ]
+
+
+def is_locally_flat(cubes: CubeSet) -> bool:
+    return all(
+        local_alternating_sum(cell, cubes) == 0
+        for cell in cells(cubes)
+        if is_boundary_cell(cell, cubes)
+    )
+
+
+def interior_count_from_cells(cubes: CubeSet, factor: int) -> int:
+    return sum(
+        (factor - 1) ** cell_dimension(cell)
+        for cell in cells(cubes)
+        if not is_boundary_cell(cell, cubes)
+    )
+
+
+EDGE_CYCLE = ((-1, -1, 0), (0, -1, 0), (0, 0, 0), (-1, 0, 0))
+VERTICAL_EDGE = (0, 0, 1)
+
+
+def edge_kind(cell: Point, cubes: CubeSet) -> str:
+    around = [cube in cubes for cube in cubes_around_cell(cell)]
+    present = sum(around)
+    if present == 2 and around in ([True, False, False, True], [False, True, True, False]):
+        return "pinched"
+    return {1: "convex", 2: "flat", 3: "concave", 4: "interior"}[present]
+
+
+def edge_counts(cubes: CubeSet) -> Counter[str]:
+    return Counter(edge_kind(cell, cubes) for cell in cells(cubes) if cell_dimension(cell) == 1)
+
+
+def linear_coefficient_from_edges(cubes: CubeSet) -> Fraction:
+    counts = edge_counts(cubes)
+    return Fraction(counts["convex"] - counts["concave"], 4) - Fraction(counts["pinched"], 2)
+
+
+def edge_weight_census() -> dict[tuple[bool, ...], tuple[Fraction, int]]:
+    census: dict[tuple[bool, ...], tuple[Fraction, int]] = {}
+    for choice in product((False, True), repeat=4):
+        cubes = frozenset(cube for cube, present in zip(EDGE_CYCLE, choice, strict=True) if present)
+        if cubes:
+            census[choice] = (
+                coefficient_weight(VERTICAL_EDGE, cubes),
+                local_alternating_sum(VERTICAL_EDGE, cubes),
+            )
+    return census
+
+
+def point_alternating_census() -> Counter[tuple[bool, int]]:
+    origin = (0, 0, 0)
+    census: Counter[tuple[bool, int]] = Counter()
+    for choice in product((False, True), repeat=8):
+        cubes = frozenset(
+            cube for cube, present in zip(octants(origin), choice, strict=True) if present
+        )
+        if 0 < len(cubes) < 8:
+            census[(is_manifold_at(origin, cubes), local_alternating_sum(origin, cubes))] += 1
+    return census
