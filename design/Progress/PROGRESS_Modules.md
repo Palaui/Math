@@ -2,7 +2,7 @@
 
 Tracks [SDD_Modules](../SDD/SDD_Modules.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
-- **2026-12-10 · Modules 1 · Added** · #PR
+- **2026-12-10 · Modules 1 · Added** · #35
   - Changes: `theory/cube-ehrhart.md`: the lattice points of $tP$ sorted by the open cells of $P$ give $L_P(t) = \sum_d f_d (t-1)^d$ in every dimension; every coefficient is a sum of local weights over boundary cells; in space the linear coefficient counts convex, concave and pinched edges; reciprocity holds for locally flat cube sets, which in space includes every manifold. `src/pick/ehrhart.py` extended with tests, `npm run pick:ehrhart`; question 30 asks what comes next
   - Reason: answer 29 A
   - Observations: the point case of reciprocity in space rests on a computer enumeration of 254 arrangements; that non-manifold polycubes always fail reciprocity is still only observed
