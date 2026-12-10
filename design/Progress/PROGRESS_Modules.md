@@ -2,7 +2,7 @@
 
 Tracks [SDD_Modules](../SDD/SDD_Modules.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
-- **2026-12-10 · Modules 1 · Added** · #PR
+- **2026-12-10 · Modules 1 · Added** · #36
   - Changes: `theory/cube-reeve.md`: reciprocity with a local defect for every cube set; the volume from $2I_t + B_t$ for $t = 1, \dots, \lceil n/2 \rceil$ in every dimension; Pick with corner contacts in the plane; Reeve's formula proved for polycubes with its Euler term as a local sum; the formula with one dilate in space; the dimension-4 formula. `src/pick/ehrhart.py` extended with tests, `npm run pick:reeve`; question 31 asks how to extend
   - Reason: answer 30 A; Marc: «primer acabem el que ja se sap, després intentarem ampliar»
   - Observations: random cube sets in dimension 5 have no defects at the sizes tried, so the 5D correction is checked only on two cubes meeting at a corner; whether this is Macdonald's own formula restricted to cube sets is not checked, his paper was not read
