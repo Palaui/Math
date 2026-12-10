@@ -46,7 +46,7 @@ export function renderBoard(
     svg.append(
       element(shape, {
         points,
-        style: `fill: ${shape === 'polygon' ? 'var(--polygon-fill)' : 'none'}; stroke: var(--boundary)`,
+        style: `fill: ${shape === 'polygon' ? 'var(--polygon-fill)' : 'none'}; stroke: var(--polygon-stroke)`,
         'stroke-width': 2.5,
         'stroke-linejoin': 'round',
       }),

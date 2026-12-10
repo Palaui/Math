@@ -3,12 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>Pick's theorem, interactive · Math</title>
+    <script src="../../../theme.js"></script>
     <link rel="stylesheet" href="../../../site/style.css" />
+    <script type="module" src="../../../site/site.ts"></script>
   </head>
   <body class="tool">
-    <header><a href="../../../index.html">Math</a> · <a href="../theory/pick-2d.html">Pick's theorem in the plane</a></header>
-    <main>
+    <header class="site-header"></header>
+    <main class="page">
       <h1>Pick's theorem, interactive</h1>
       <p class="intro">Click lattice points to add the vertices of a polygon, in order. For a simple polygon, the area is <i>A = I + B/2 − 1</i>.</p>
       <div class="layout">
@@ -30,7 +33,7 @@
         </div>
       </div>
     </main>
-    <div class="version" id="version"></div>
+    <footer class="site-footer" id="version"></footer>
     <script type="module" src="./view/main.ts"></script>
   </body>
 </html>
