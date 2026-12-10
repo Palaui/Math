@@ -2,6 +2,10 @@
 
 Tracks [SDD_Platforms](../SDD/SDD_Platforms.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
+- **2026-12-10 · Platforms 3.4 · Added** · #PR
+  - Changes: every page but the home page has a back button at the top left of the header, with a chevron and the name of the level above (*Pick's theorem*, *Math*); on wide screens the path follows it, on a phone it replaces the path
+  - Reason: answer 27 A; Marc: «un sistema per anar enrere (Back) més clar»
+
 - **2026-12-10 · Platforms 3.6 · Completed** · #29
   - Changes: one button style for the whole site, 44 pixels tall with an icon and a label: outlined by default, filled with the accent colour for the main action (*New polygon*), with clear hover, pressed, focus and disabled states. The theme switch shows *Auto*, *Light* and *Dark* beside their icons; on a phone, where the header has no room, it shows the icons only and keeps the labels for screen readers
   - Reason: answer 26 A

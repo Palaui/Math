@@ -72,8 +72,25 @@ ${rest}
 </article></div>`;
 }
 
+const BACK_ICON =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>';
+
+export function parentCrumb(crumbs: Crumb[]): Crumb | undefined {
+  return crumbs
+    .slice(0, -1)
+    .reverse()
+    .find((crumb) => crumb.href);
+}
+
+export function backHtml(crumbs: Crumb[]): string {
+  const parent = parentCrumb(crumbs);
+  if (!parent?.href) return '';
+  const label = escapeHtml(parent.label);
+  return `<a class="button back" href="${parent.href}" aria-label="Back to ${label}">${BACK_ICON}<span class="back-label">${label}</span></a>`;
+}
+
 export function headerHtml(crumbs: Crumb[]): string {
-  return `<header class="site-header"><div class="site-header-inner">${crumbsHtml(crumbs)}${themeSwitchHtml()}</div></header>`;
+  return `<header class="site-header"><div class="site-header-inner"><div class="header-start">${backHtml(crumbs)}${crumbsHtml(crumbs)}</div>${themeSwitchHtml()}</div></header>`;
 }
 
 export function pageHtml(frame: PageFrame): string {
