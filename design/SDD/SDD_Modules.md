@@ -11,5 +11,5 @@ The mathematical projects the repository holds (Pick's theorem first), and what 
   - The Lean proof of the full theorem for any simple polygon, which needs polygon triangulation and Jordan-curve facts Mathlib lacks, is a later stage of its own.
   - Lean: the definitions and the statement are written (`Pick.PickTheorem` in `projects/pick/lean/Pick/Basic.lean`); the pieces of the proof are next.
   - Written proof: [theory/pick-2d.md](../../projects/pick/theory/pick-2d.md). Computational check: `npm run pick:check`.
-  - An interactive page (answer 16 A): click lattice points to draw a polygon and see $I$, $B$, the area and the formula, with the points coloured ([Platforms 3](SDD_Platforms.md#3-website)).
+  - An interactive page (answer 16 A): click lattice points to draw a polygon and see $I$, $B$, the area and the formula, with the points coloured ([Platforms 3](SDD_Platforms.md#3-website)). A 14 × 10 lattice starts with an example polygon; *Undo*, *Clear* and *Example* buttons; interior points green, boundary points blue, vertices dark blue; a polygon that crosses or touches itself is reported instead of counted.
 - **Stage 2, a generalization** (answer 11 A): starts as a Concept surveying the known generalizations; the direction is chosen from it.
