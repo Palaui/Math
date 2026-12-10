@@ -1,6 +1,12 @@
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
 export interface PageFrame {
   title: string;
   root: string;
+  crumbs: Crumb[];
   body: string;
   version: string;
 }
@@ -13,22 +19,58 @@ export function escapeHtml(text: string): string {
     .replaceAll('"', '&quot;');
 }
 
+const ICONS = {
+  auto: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" class="fill"/></svg>',
+  light:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>',
+  dark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+} as const;
+
+const THEME_LABELS = { auto: 'Auto', light: 'Light', dark: 'Dark' } as const;
+
+export function themeSwitchHtml(): string {
+  const buttons = (Object.keys(THEME_LABELS) as (keyof typeof THEME_LABELS)[]).map(
+    (choice) =>
+      `<button type="button" data-theme-choice="${choice}" aria-pressed="${choice === 'auto'}" title="${THEME_LABELS[choice]} theme" aria-label="${THEME_LABELS[choice]} theme">${ICONS[choice]}</button>`,
+  );
+  return `<div class="theme-switch" role="group" aria-label="Theme">${buttons.join('')}</div>`;
+}
+
+export function crumbsHtml(crumbs: Crumb[]): string {
+  const items = crumbs.map((crumb, index) => {
+    const last = index === crumbs.length - 1;
+    const content =
+      crumb.href && !last
+        ? `<a href="${crumb.href}">${escapeHtml(crumb.label)}</a>`
+        : `<span${last ? ' aria-current="page"' : ''}>${escapeHtml(crumb.label)}</span>`;
+    return `<li>${content}</li>`;
+  });
+  return `<nav class="crumbs" aria-label="Path"><ol>${items.join('')}</ol></nav>`;
+}
+
+export function headerHtml(crumbs: Crumb[]): string {
+  return `<header class="site-header"><div class="site-header-inner">${crumbsHtml(crumbs)}${themeSwitchHtml()}</div></header>`;
+}
+
 export function pageHtml(frame: PageFrame): string {
   return `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>${escapeHtml(frame.title)}</title>
+    <script src="${frame.root}theme.js"></script>
     <link rel="stylesheet" href="${frame.root}katex/katex.min.css" />
     <link rel="stylesheet" href="${frame.root}site.css" />
+    <script type="module" src="${frame.root}site.js"></script>
   </head>
   <body class="reading">
-    <header><a href="${frame.root}index.html">Math</a></header>
-    <main>
+    ${headerHtml(frame.crumbs)}
+    <main class="page">
 ${frame.body}
     </main>
-    <div class="version">${escapeHtml(frame.version)}</div>
+    <footer class="site-footer">${escapeHtml(frame.version)}</footer>
   </body>
 </html>
 `;

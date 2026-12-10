@@ -1,12 +1,15 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { build } from 'vite';
-import { escapeHtml, pageHtml } from './site/layout.ts';
+import { type Crumb, escapeHtml, headerHtml, pageHtml } from './site/layout.ts';
 import { REPOSITORY_URL, relativeRoot, sitePathOf } from './site/links.ts';
 import { createRenderer, firstHeading, firstParagraph, renderMarkdown } from './site/markdown.ts';
 
 const OUTPUT = 'dist';
 const PROJECTS = 'projects';
+const SITE_SCRIPT = 'site/site.ts';
+const THEME_BOOT = 'site/theme-boot.ts';
+const EMPTY_HEADER = '<header class="site-header"></header>';
 
 interface PackageInfo {
   version: string;
@@ -37,13 +40,26 @@ function vizEntries(): string[] {
     .filter((path) => existsSync(path));
 }
 
-function writePage(sitePath: string, title: string, body: string): void {
-  const outputPath = join(OUTPUT, sitePath);
-  mkdirSync(dirname(outputPath), { recursive: true });
-  writeFileSync(outputPath, pageHtml({ title, root: relativeRoot(sitePath), body, version }));
+function crumbsFor(sitePath: string, trail: Crumb[]): Crumb[] {
+  return [{ label: 'Math', href: `${relativeRoot(sitePath)}index.html` }, ...trail];
 }
 
-function buildTheoryPages(name: string): ProjectEntry['theoryPages'] {
+function writePage(sitePath: string, title: string, trail: Crumb[], body: string): void {
+  const outputPath = join(OUTPUT, sitePath);
+  mkdirSync(dirname(outputPath), { recursive: true });
+  writeFileSync(
+    outputPath,
+    pageHtml({
+      title,
+      root: relativeRoot(sitePath),
+      crumbs: crumbsFor(sitePath, trail),
+      body,
+      version,
+    }),
+  );
+}
+
+function buildTheoryPages(name: string, projectTitle: string): ProjectEntry['theoryPages'] {
   const folder = `${PROJECTS}/${name}/theory`;
   if (!existsSync(folder)) return [];
   return readdirSync(folder)
@@ -53,7 +69,12 @@ function buildTheoryPages(name: string): ProjectEntry['theoryPages'] {
       const sourcePath = `${folder}/${file}`;
       const page = renderMarkdown(readFileSync(sourcePath, 'utf8'), sourcePath);
       const sitePath = sitePathOf(sourcePath);
-      writePage(sitePath, `${page.title} · Math`, page.html);
+      writePage(
+        sitePath,
+        `${page.title} · Math`,
+        [{ label: projectTitle }, { label: page.title }],
+        page.html,
+      );
       return { title: page.title, sitePath };
     });
 }
@@ -61,11 +82,12 @@ function buildTheoryPages(name: string): ProjectEntry['theoryPages'] {
 function projectEntry(name: string): ProjectEntry {
   const readmePath = `${PROJECTS}/${name}/README.md`;
   const readme = existsSync(readmePath) ? readFileSync(readmePath, 'utf8') : `# ${name}`;
+  const title = firstHeading(readme) || name;
   return {
     name,
-    title: firstHeading(readme) || name,
+    title,
     pitchHtml: createRenderer(readmePath).render(firstParagraph(readme)),
-    theoryPages: buildTheoryPages(name),
+    theoryPages: buildTheoryPages(name, title),
     hasViz: existsSync(`${PROJECTS}/${name}/viz/index.html`),
   };
 }
@@ -80,30 +102,62 @@ function projectCard(project: ProjectEntry): string {
       : []),
     `<li><a href="${REPOSITORY_URL}/tree/main/${PROJECTS}/${project.name}">Source on GitHub</a></li>`,
   ];
-  return `<section class="project">
+  return `<section class="card">
   <h2>${escapeHtml(project.title)}</h2>
   ${project.pitchHtml}
-  <ul>${links.join('')}</ul>
+  <ul class="card-links">${links.join('')}</ul>
 </section>`;
+}
+
+function injectHeader(project: ProjectEntry): void {
+  const path = join(OUTPUT, PROJECTS, project.name, 'viz', 'index.html');
+  const sitePath = `${PROJECTS}/${project.name}/viz/index.html`;
+  const header = headerHtml(
+    crumbsFor(sitePath, [{ label: project.title }, { label: 'Interactive page' }]),
+  );
+  const html = readFileSync(path, 'utf8');
+  if (!html.includes(EMPTY_HEADER)) throw new Error(`${path} has no empty site header to fill`);
+  writeFileSync(path, html.replace(EMPTY_HEADER, header));
+}
+
+async function buildScripts(entries: string[]): Promise<void> {
+  await build({
+    logLevel: 'warn',
+    build: {
+      outDir: OUTPUT,
+      emptyOutDir: true,
+      rollupOptions: {
+        input: [SITE_SCRIPT, ...entries],
+        output: {
+          entryFileNames: (chunk) =>
+            chunk.name === 'site' ? 'site.js' : 'assets/[name]-[hash].js',
+        },
+      },
+    },
+  });
+  await build({
+    configFile: false,
+    logLevel: 'warn',
+    build: {
+      outDir: OUTPUT,
+      emptyOutDir: false,
+      lib: { entry: THEME_BOOT, formats: ['iife'], name: 'mathTheme', fileName: () => 'theme.js' },
+    },
+  });
 }
 
 async function main(): Promise<void> {
   const entries = vizEntries();
-  if (entries.length > 0) {
-    await build({
-      build: { outDir: OUTPUT, emptyOutDir: true, rollupOptions: { input: entries } },
-    });
-  } else {
-    mkdirSync(OUTPUT, { recursive: true });
-  }
+  await buildScripts(entries);
   cpSync('site/style.css', join(OUTPUT, 'site.css'));
   cpSync('node_modules/katex/dist/katex.min.css', join(OUTPUT, 'katex/katex.min.css'));
   cpSync('node_modules/katex/dist/fonts', join(OUTPUT, 'katex/fonts'), { recursive: true });
   const projects = projectNames().map(projectEntry);
+  for (const project of projects.filter((entry) => entry.hasViz)) injectHeader(project);
   const home = `<h1>Math</h1>
-<p>Mathematical projects, each one exploring a theorem with its proofs, computations and generalizations. Source: <a href="${REPOSITORY_URL}">${REPOSITORY_URL}</a>.</p>
+<p class="lead">Mathematical projects, each one exploring a theorem with its proofs, computations and generalizations.</p>
 ${projects.map(projectCard).join('\n')}`;
-  writePage('index.html', 'Math', home);
+  writePage('index.html', 'Math', [], home);
   console.log(
     `Site built in ${OUTPUT}/: ${projects.length} project(s), ${entries.length} interactive page(s)`,
   );
