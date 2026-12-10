@@ -8,7 +8,7 @@ For a simple polygon whose vertices are lattice points, $A = I + \frac{B}{2} - 1
 |---|---|---|
 | 1. The theorem in 2D | [Statement and proof](theory/pick-2d.md) | Written |
 | | Computational check (`src/pick/`) | Done: `npm run pick:check` |
-| | Lean formalization (`lean/`) | Not started |
+| | Lean formalization (`lean/`) | Definitions and statement written; the proof comes in steps |
 | 2. A generalization | A survey of the known ones, then a direction | Not started |
 
 ## Read first

@@ -17,16 +17,19 @@ A home for mathematical projects, each one exploring a theorem with its proofs, 
 | [Ruff](https://docs.astral.sh/ruff/) | Python linter and formatter |
 | [Pyright](https://github.com/microsoft/pyright) | Python type checking, strict |
 | [pytest](https://pytest.org) | Python tests |
+| [Lean 4](https://lean-lang.org) with [elan](https://github.com/leanprover/elan) | The formal proofs; `elan` installs the Lean version in `lean-toolchain` |
+| [Mathlib](https://leanprover-community.github.io) | The Lean mathematics library, pinned in `lakefile.toml` |
 | [oxc-parser](https://oxc.rs) | Parses TypeScript to detect code comments (not allowed) |
 | [lint-staged](https://github.com/lint-staged/lint-staged) + [simple-git-hooks](https://github.com/toplenboren/simple-git-hooks) | Run checks before each commit and push, and keep `dev` and `main` PR-only |
 
-Exact versions are pinned in `package-lock.json` and `uv.lock`.
+Exact versions are pinned in `package-lock.json`, `uv.lock`, `lean-toolchain` and `lake-manifest.json`. Lean is installed once per computer with [elan](https://github.com/leanprover/elan#installation) (about 3 GB per Lean version; `elan toolchain gc` removes the unused ones).
 
 ## Getting started
 
 ```bash
 npm install        # dependencies and git hooks (first time, or when they change)
 uv sync            # Python and its packages, in .venv/
+lake exe cache get # Mathlib, already compiled, in .lake/ (about 7 GB; needs elan installed)
 npm run dev        # the project at http://localhost:5173 with live reload
 ```
 
@@ -39,8 +42,8 @@ npm run dev        # the project at http://localhost:5173 with live reload
 | `npm run preview` | Serves `dist/` locally to test the build |
 | `npm test` | Runs all tests once (Vitest and pytest) |
 | `npm run test:watch` | Reruns tests on every change |
-| `npm run typecheck` | Type-checks the TypeScript (tsc) and the Python (Pyright) |
-| `npm run lint` | Checks lint and formatting with Biome and Ruff, and that there are no code comments in TypeScript or Python |
+| `npm run typecheck` | Type-checks the TypeScript (tsc) and the Python (Pyright), and builds the Lean proofs (`lake build`) |
+| `npm run lint` | Checks lint and formatting with Biome and Ruff, and that there are no code comments in TypeScript, Python or Lean |
 | `npm run lint:fix` | Fixes what Biome and Ruff can fix automatically |
 | `npm run next-question` | Prints the next free design question number |
 | `npm run check:workflow` | Checks that the workflow is fully installed in this clone |
