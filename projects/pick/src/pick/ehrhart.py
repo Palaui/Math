@@ -368,3 +368,49 @@ def point_alternating_census() -> Counter[tuple[bool, int]]:
         if 0 < len(cubes) < 8:
             census[(is_manifold_at(origin, cubes), local_alternating_sum(origin, cubes))] += 1
     return census
+
+
+def reciprocity_defect(cubes: CubeSet, factor: int) -> int:
+    return sum(
+        (1 - factor) ** cell_dimension(cell) * local_alternating_sum(cell, cubes)
+        for cell in cells(cubes)
+        if is_boundary_cell(cell, cubes)
+    )
+
+
+def polynomial_value(cubes: CubeSet, at: int) -> int:
+    return sum(count * (at - 1) ** dimension for dimension, count in enumerate(face_vector(cubes)))
+
+
+def interior_polynomial_value(cubes: CubeSet, at: int) -> int:
+    counts = [0] * (len(next(iter(cubes))) + 1)
+    for cell in cells(cubes):
+        if not is_boundary_cell(cell, cubes):
+            counts[cell_dimension(cell)] += 1
+    return sum(count * (at - 1) ** dimension for dimension, count in enumerate(counts))
+
+
+def symmetric_count(cubes: CubeSet, factor: int) -> int:
+    dimension = len(next(iter(cubes)))
+    return (
+        ehrhart_count(cubes, factor)
+        + interior_count(cubes, factor)
+        + (-1) ** dimension * reciprocity_defect(cubes, factor)
+    )
+
+
+def volume_from_dilates(cubes: CubeSet) -> Fraction:
+    dimension = len(next(iter(cubes)))
+    euler = euler_characteristic(cubes)
+    factors = range(1, (dimension + 1) // 2 + 1)
+    total = Fraction(0)
+    for factor in factors:
+        if dimension % 2:
+            value = Fraction(symmetric_count(cubes, factor), 2 * factor)
+        else:
+            value = Fraction(symmetric_count(cubes, factor) - 2 * euler, 2 * factor * factor)
+        for other in factors:
+            if other != factor:
+                value /= factor * factor - other * other
+        total += value
+    return total

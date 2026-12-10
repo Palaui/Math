@@ -29,17 +29,23 @@ Written up with proofs in [theory/cube-ehrhart.md](../../projects/pick/theory/cu
 - In space $L_P(t) = V t^3 + \frac{S}{2} t^2 + b t + \chi$ with $b = \frac{E_{\text{convex}} - E_{\text{concave}}}{4} - \frac{E_{\text{pinched}}}{2}$.
 - Reciprocity holds whenever a local alternating sum vanishes on the boundary; in space that includes every manifold polycube (the point case by a computer enumeration of 254 arrangements).
 
+### Reeve's and Macdonald's formulas for cube sets (answer 30 A)
+Written up with proofs in [theory/cube-reeve.md](../../projects/pick/theory/cube-reeve.md), checked by `npm run pick:reeve`:
+- Reciprocity always holds up to a defect $D_P(t)$, a sum of local alternating sums over the boundary cells.
+- The volume of a cube set in $\mathbb{R}^n$ comes from $2I_t + B_t$ for $t = 1, \dots, \lceil n/2 \rceil$, plus the defects, plus $\chi$ in even dimension.
+- In the plane: $A = I + \frac{B}{2} - \frac{c}{2} - \chi$, with $c$ corner contacts. In space: Reeve's formula, with $2\chi(P) - \chi(\partial P)$ equal to the sum of local alternating sums on the boundary, $0$ for manifolds. In dimension 4: $24V = (2I_2 + B_2) - 4(2I_1 + B_1) + 6\chi$ when locally flat.
+
 ## Risks
 - Theorem 4 is close to a restatement of two counting identities; its interest is in what the weights look like, dimension by dimension.
 - A web search found nothing specific on polycubes; a proper look at the literature may find these results already known.
 
 ## Open questions
 
-**30. What comes after the Ehrhart polynomial of cube sets?**
-- A ⭐ Reeve's formula for cube sets, from the cell count and reciprocity: the volume from the counts in $P$ and $2P$, with its local corrections, then its form in dimension 4 (Macdonald's formula).
-- B Finish reciprocity: prove it for manifolds in every dimension, and settle whether a polycube that is not a manifold can still satisfy it.
-- C Lean: formalize the cell count of $tP$, a finite counting statement well suited to Lean, together with the pending steps of the 2D proof (answer 12 A).
-- D Close season 3 here and release it.
+**31. How do we extend beyond cube sets?** (Marc: «després intentarem ampliar»)
+- A ⭐ Unions of lattice simplices from the standard triangulation of the cubes (each cube cut into $n!$ simplices along its diagonal): sloped faces appear, every tile still has volume $\frac{1}{n!}$, and the cell count, the local weights and the volume formulas should carry over with new local weights.
+- B All lattice polyhedra in space: weights from the solid angles and the local shape at each lattice point, aiming at a local form of Reeve's formula for any polyhedron, Reeve's tetrahedra included.
+- C Other tiles that fill space: unions of lattice parallelepipeds, or of the cells of other lattices (the hexagonal one in the plane, the face-centred cubic in space).
+- D Finish the open parts first: reciprocity for manifolds in every dimension, and whether a cube set that is not a manifold can be locally flat.
 
 ## Answered
 
@@ -47,3 +53,4 @@ Written up with proofs in [theory/cube-ehrhart.md](../../projects/pick/theory/cu
 - **25 A**: season 3 is *Beyond the plane*: the generalizations of Pick's theorem, with the website's polish alongside.
 - Marc also asked for proofs that are easier to read: «crec que podem fer les demostracions més fàcils de llegir, separar la part computacional de la part estrictament de demostració i coses així» ([Interfaces 1](../SDD/SDD_Interfaces.md#1-written-proofs)).
 - **29 A**: the whole Ehrhart polynomial of a cube set from local weights. Done: [theory/cube-ehrhart.md](../../projects/pick/theory/cube-ehrhart.md).
+- **30 A**: first finish what is known, Reeve's and Macdonald's formulas for cube sets, then try to extend (Marc: «primer acabem el que ja se sap, després intentarem ampliar»). Done: [theory/cube-reeve.md](../../projects/pick/theory/cube-reeve.md).
