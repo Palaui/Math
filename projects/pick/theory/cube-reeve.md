@@ -1,6 +1,6 @@
 # Reeve's and Macdonald's formulas for cube sets
 
-The direction of answer 30 A, Marc: «primer acabem el que ja se sap, després intentarem ampliar». Reeve's formula (1957) gives the volume of a lattice polyhedron in space from its lattice points and those of $2P$; Macdonald (1963) extended it to every dimension ([generalizations.md](generalizations.md), Theorems 7 and 9). Here both are proved for cube sets, in every dimension, from the cell count of [cube-ehrhart.md](cube-ehrhart.md). The Euler characteristics in Reeve's formula turn out to be a sum of local terms on the boundary, and they vanish when $P$ is locally flat.
+Reeve's formula (1957) gives the volume of a lattice polyhedron in space from its lattice points and those of $2P$; Macdonald (1963) extended it to every dimension ([generalizations.md](generalizations.md), Theorems 7 and 9). Here both are proved for cube sets, in every dimension, from the cell count of [cube-ehrhart.md](cube-ehrhart.md). The Euler characteristics in Reeve's formula turn out to be a sum of local terms on the boundary, and they vanish when $P$ is locally flat.
 
 In short:
 - Reciprocity always holds up to a *defect* $D(t)$, a sum over the boundary cells of their local alternating sums (Theorem 2).
@@ -79,12 +79,8 @@ and the defects vanish when $P$ is locally flat.
 
 *Proof.* Theorem 4 with $n = 4$, $m = 2$: $V = \frac{S_P(2) - 2\chi}{8 \cdot 3} - \frac{S_P(1) - 2\chi}{2 \cdot 3}$, so $24V = S_P(2) - 4S_P(1) + 6\chi$. $\square$
 
-*Remark.* For the unit hypercube, $I_1 = 0$, $B_1 = 16$, $I_2 = 1$, $B_2 = 80$: $82 - 64 + 6 = 24$. In dimension 5 the same theorem gives $240\,V = S_P(3) - 4\,S_P(2) + 5\,S_P(1)$, three dilates; in general $\lceil n/2 \rceil$ of them. Macdonald's formula for general lattice polyhedra also uses the first few dilates; whether his formula, restricted to cube sets, is exactly this one is not checked here, since his paper was not read.
+*Remark.* For the unit hypercube, $I_1 = 0$, $B_1 = 16$, $I_2 = 1$, $B_2 = 80$: $82 - 64 + 6 = 24$. In dimension 5 the same theorem gives $240\,V = S_P(3) - 4\,S_P(2) + 5\,S_P(1)$, three dilates; in general $\lceil n/2 \rceil$ of them. Macdonald's formula for general lattice polyhedra also uses the first few dilates; whether it takes exactly this form when restricted to cube sets is not checked here.
 
-## Checked by computation
+## Verification
 
 `npm run pick:reeve` checks Theorems 2 and 4 on random cube sets in dimensions 2 to 5, some with defects, and Corollary 6 with Reeve's Euler term in dimension 3. The code is [`src/pick/ehrhart.py`](../src/pick/ehrhart.py) (`reciprocity_defect`, `symmetric_count`, `volume_from_dilates`), exact arithmetic throughout; the examples above are in [`test_cube_reeve.py`](../tests/test_cube_reeve.py).
-
-## Open questions
-
-Where to go from here is asked in [CONCEPT_PickGeneralization](../../../design/Concepts/CONCEPT_PickGeneralization.md).

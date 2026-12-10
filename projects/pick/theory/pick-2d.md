@@ -1,6 +1,6 @@
 # Pick's theorem in the plane
 
-The statement, its definitions, and a complete proof by triangulation into primitive triangles ([Modules 1](../../../design/SDD/SDD_Modules.md#1-picks-theorem)).
+The statement, its definitions, and a complete proof by triangulation into primitive triangles.
 
 ## Definitions
 
@@ -83,13 +83,13 @@ $$2\pi I + \pi (B - n) + (n - 2)\pi = \pi (2I + B - 2).$$
 *Proof of Theorem 5.* Cut $P$ as in Lemma 6. By Lemmas 7 and 8,
 $$A(P) = \sum_{i=1}^{t} A(T_i) = \frac{t}{2} = \frac{2I + B - 2}{2} = I + \frac{B}{2} - 1. \qquad \square$$
 
-## Checked by computation
+## Verification
 
 `projects/pick/src/pick/` computes $A$, $I$ and $B$ independently of the theorem: the shoelace formula, a count of lattice points by exact point-in-polygon tests, and $\gcd$ along each edge. It checks $2A = 2I + B - 2$ on many random lattice polygons: `npm run pick:check -- --count 3000` (options `--max-vertices`, `--size`, `--seed`), and the tests in `projects/pick/tests/`.
 
 ## In Lean
 
-The definitions and the statement are in [`projects/pick/lean/Pick/Basic.lean`](../lean/Pick/Basic.lean). The proof comes in steps (answer 12 A).
+The definitions and the statement are in [`projects/pick/lean/Pick/Basic.lean`](../lean/Pick/Basic.lean). The proof is not formalized yet.
 
 | Here | In Lean |
 |---|---|

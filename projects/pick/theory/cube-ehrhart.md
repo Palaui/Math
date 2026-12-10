@@ -1,6 +1,6 @@
 # The Ehrhart polynomial of a cube set
 
-The direction of answer 29 A. Theorem 4 of [cubes.md](cubes.md) gives the volume and the Euler characteristic of a union of unit cubes as sums of weights over its lattice points, each weight depending only on the cubes around the point. Here the same is done for the whole Ehrhart polynomial $L_P(t)$, the number of lattice points in the dilate $tP$ ([generalizations.md](generalizations.md)), in every dimension.
+Theorem 4 of [cubes.md](cubes.md) gives the volume and the Euler characteristic of a union of unit cubes as sums of weights over its lattice points, each weight depending only on the cubes around the point. Here the same is done for the whole Ehrhart polynomial $L_P(t)$, the number of lattice points in the dilate $tP$ ([generalizations.md](generalizations.md)), in every dimension.
 
 In short:
 - $L_P(t) = \sum_d f_d\,(t-1)^d$, where $f_d$ counts the $d$-dimensional cells of $P$ (Theorem 4).
@@ -8,7 +8,7 @@ In short:
 - In space, $L_P(t) = V t^3 + \frac{S}{2} t^2 + b\,t + \chi$, where $S$ is the area of the boundary and $b$ counts its edges: $+\frac14$ for each convex unit edge, $-\frac14$ for each concave one, $-\frac12$ where two cubes meet only along an edge (Corollary 8).
 - Reciprocity, $L_P(-t) = (-1)^n L_{P^\circ}(t)$, holds as soon as a local alternating sum vanishes on the boundary (Theorem 10); in space it does for every polycube that is a manifold (Proposition 11).
 
-This proves parts 1 and 3 of Proposition 12 of [generalizations.md](generalizations.md), there only checked by computation.
+This proves parts 1 and 3 of Proposition 12 of [generalizations.md](generalizations.md).
 
 ## Definitions
 
@@ -99,7 +99,7 @@ $$\sum_d (-1)^d f_d \binom{d}{k} 2^{d-k} = \sum_{\text{$k$-cells } C} \sum_{D \s
 
 *Computation.* Around an edge with $k$ cubes of $P$ and $s$ squares of $P$, $\sigma = 1 - s + k$: convex $1 - 2 + 1 = 0$; two adjacent cubes $1 - 3 + 2 = 0$; concave $1 - 4 + 3 = 0$; pinched $1 - 4 + 2 = -1$.
 
-*Remark.* So reciprocity holds for every manifold polycube, which proves the "if" half of part 3 of Proposition 12 in [generalizations.md](generalizations.md). The other half is still only observed: $36$ arrangements around a point that are not manifolds also have $\sigma = 0$, so a polycube that is not a manifold could still be locally flat. In higher dimensions $\sigma(C)$ is a local Euler characteristic of the neighbourhood of $C$, and the same should hold for manifolds; it is not proved here.
+*Remark.* So reciprocity holds for every manifold polycube, which is part 3 of Proposition 12 in [generalizations.md](generalizations.md). The converse, Conjecture 13 there, is open: $36$ arrangements around a point that are not manifolds also have $\sigma = 0$, so a polycube that is not a manifold could still be locally flat. In higher dimensions $\sigma(C)$ is a local Euler characteristic of the neighbourhood of $C$, and the same should hold for manifolds; it is not proved here.
 
 ## Examples
 
@@ -115,10 +115,11 @@ Computed by [`ehrhart.py`](../src/pick/ehrhart.py); each satisfies Corollary 8.
 
 The ring has $\chi = 0$, so no constant term. The two cubes along an edge are not locally flat (the pinched edge has $\sigma = -1$), and reciprocity fails for them: it holds at $t = 1$, $L_P(-1) = 0 = -L_{P^\circ}(1)$, but $L_P(-2) = -16 + 24 - 10 + 1 = -1$ while $-L_{P^\circ}(2) = -2$.
 
-## Checked by computation
+## Verification
 
 `npm run pick:ehrhart` checks Theorems 4 and 5 on 100 random cube sets in each of dimensions 2, 3 and 4, Corollary 8 on the polycubes among them, and lists the edge weights and the point enumeration of Proposition 11. The code is [`src/pick/ehrhart.py`](../src/pick/ehrhart.py), exact arithmetic throughout.
 
-## Open questions
+## Open problems
 
-Where to go from here is asked in [CONCEPT_PickGeneralization](../../../design/Concepts/CONCEPT_PickGeneralization.md).
+- Does reciprocity hold for every cube set that is a manifold with boundary, in every dimension? Proposition 11 proves it in space.
+- Does it fail for every polycube that is not a manifold ([generalizations.md](generalizations.md), Conjecture 13)?

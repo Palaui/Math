@@ -1,6 +1,6 @@
 # Known generalizations of Pick's theorem
 
-The survey of answer 24 A: what is known beyond lattice polygons, and where the results on unit cubes ([cubes.md](cubes.md)) sit among them. Results from the literature are cited and marked *Known*; the others are proved here. Every formula on this page is also checked on examples by `npm run pick:survey`.
+What is known beyond lattice polygons, and where the results on unit cubes ([cubes.md](cubes.md)) sit among them. Results from the literature are cited and marked *Known*; the others are proved here. Every formula on this page is also checked on examples by `npm run pick:survey`.
 
 In short:
 - In the plane, Pick's theorem extends to polygons with holes and to other lattices, and it is the two-dimensional case of Ehrhart's theory.
@@ -70,7 +70,7 @@ $$6\,V = L_P(2) - 2I - 3B + 3.$$
 
 *Remark.* For Reeve's tetrahedron $T_r$, $2T_r$ has $r - 1$ interior and $10$ boundary points, and both formulas give $\frac{r}{6}$.
 
-**Theorem 9 (Macdonald, 1963; *Known*).** Macdonald proved a conjecture of Reeve and extended his formula to lattice polyhedra in every dimension: the volume is determined by the numbers of lattice points in the first few dilates $P, 2P, \dots$, together with Euler characteristics. (We have not read the paper itself; this is its content as the later literature reports it.)
+**Theorem 9 (Macdonald, 1963; *Known*).** Macdonald proved a conjecture of Reeve and extended his formula to lattice polyhedra in every dimension: the volume is determined by the numbers of lattice points in the first few dilates $P, 2P, \dots$, together with Euler characteristics. It is stated here as the later literature reports it.
 
 ## Solid angles
 
@@ -87,23 +87,27 @@ $$\sum_p \omega_P(p) = V(P) \qquad \text{and} \qquad \sum_p e(p) = \chi(P).$$
 
 *Proof.* Near a lattice point, each of the $2^n$ cubes with vertex $p$ fills one orthant, a fraction $\frac{1}{2^n}$ of a small ball. The two sums are the two counts in the proof of Theorem 4. $\square$
 
-*Remark.* So Marc's question has this answer in the language of the literature: the volume of a solid made of unit cubes is its solid angle sum, as Macdonald's theory says for every lattice polytope; for cubes the solid angles are the simple fractions $\frac{k}{2^n}$, and the local Euler characteristic $e(p)$ turns that sum into one with weight $1$ inside, $\frac12$ on flat faces and $-\chi$ at the end, like Pick's theorem.
+*Remark.* In the language of the literature, then, the volume of a solid made of unit cubes is its solid angle sum, as Macdonald's theory says for every lattice polytope; for cubes the solid angles are the simple fractions $\frac{k}{2^n}$, and the local Euler characteristic $e(p)$ turns that sum into one with weight $1$ inside, $\frac12$ on flat faces and $-\chi$ at the end, like Pick's theorem.
 
-**Proposition 12 (checked by computation).** For a polycube $P$ (a cube set in $\mathbb{R}^3$, which is a lattice polyhedron):
+**Proposition 12.** For a polycube $P$ (a cube set in $\mathbb{R}^3$, which is a lattice polyhedron):
 1. $L_P(t) = V t^3 + \frac{S}{2} t^2 + b\,t + \chi(P)$, where $S$ is the number of unit squares on the boundary;
 2. Reeve's formula (Theorem 7) holds, also when cubes touch only along an edge or at a corner;
-3. reciprocity $L_P(-t) = -L_{P^\circ}(t)$ holds exactly when $P$ is a manifold with boundary, that is, when around every lattice point the cubes of $P$ and the cubes outside it are each connected through faces, and no edge has exactly two diagonally opposite cubes of $P$ around it;
+3. reciprocity $L_P(-t) = -L_{P^\circ}(t)$ holds when $P$ is a manifold with boundary, that is, when around every lattice point the cubes of $P$ and the cubes outside it are each connected through faces, and no edge has exactly two diagonally opposite cubes of $P$ around it;
 4. for those, $6V = L_P(2) - 2I - 3B + 3\chi(P)$, Proposition 8 with $\chi$ in place of $1$.
 
-*Proof.* Computer-assisted, on 100 random polycubes of up to 7 cubes, connected or not (77 of them manifolds), and on the examples of [`test_ehrhart.py`](../tests/test_ehrhart.py): `npm run pick:survey`. Parts 1 and 2 are what Theorems 3 and 7 and Macdonald's extension predict; part 4 follows from parts 1 and 3 as Proposition 8 does. $\square$
+*Proof.* Part 1 is Corollary 8 of [cube-ehrhart.md](cube-ehrhart.md), part 3 is Theorem 10 with Proposition 11 there, and parts 2 and 4 are Corollaries 6 and 7 of [cube-reeve.md](cube-reeve.md), where the correction $D_P(1)$ vanishes for manifolds. $\square$
 
-*Remark.* Parts 1, 2 and 4 and the "if" half of part 3 are now proved: part 1 in [cube-ehrhart.md](cube-ehrhart.md) (Corollary 8), part 3 there too (Theorem 10 with Proposition 11), parts 2 and 4 in [cube-reeve.md](cube-reeve.md) (Corollaries 6 and 7).
+*Remark.* Parts 1 and 2 are what Theorems 3 and 7 and Macdonald's extension predict for polycubes; the point of the proofs is that every term is local.
+
+**Conjecture 13.** Conversely, reciprocity fails for every polycube that is not a manifold with boundary.
+
+*Remark.* Checked on 100 random polycubes of up to 7 cubes, connected or not (23 of them not manifolds), and on the examples of [`test_ehrhart.py`](../tests/test_ehrhart.py), by `npm run pick:survey`.
 
 *Remark.* The coefficient $b$ counts edges: $+\frac14$ for each convex unit edge, $-\frac14$ for each concave one, $-\frac12$ for each pinched one ([cube-ehrhart.md](cube-ehrhart.md), Corollary 8); for a box $a_1 \times a_2 \times a_3$ it is $a_1 + a_2 + a_3$.
 
-## Checked by computation
+## Verification
 
-`npm run pick:survey` checks Proposition 5 on 100 random lattice polygons, Proposition 12 on 100 random polycubes, and Propositions 6 and 8 and Theorem 7 on Reeve's tetrahedra of heights 1, 2, 5 and 13. The code is [`src/pick/ehrhart.py`](../src/pick/ehrhart.py), exact arithmetic throughout.
+`npm run pick:survey` checks Proposition 5 on 100 random lattice polygons, Proposition 12 and Conjecture 13 on 100 random polycubes, and Propositions 6 and 8 and Theorem 7 on Reeve's tetrahedra of heights 1, 2, 5 and 13. The code is [`src/pick/ehrhart.py`](../src/pick/ehrhart.py), exact arithmetic throughout.
 
 ## Sources
 
@@ -114,8 +118,4 @@ $$\sum_p \omega_P(p) = V(P) \qquad \text{and} \qquad \sum_p e(p) = \chi(P).$$
 - R. Diaz, Q.-N. Le, S. Robins, [Fourier transforms of polytopes, solid angle sums, and discrete volume](https://arxiv.org/abs/1602.08593). The statement of Theorem 10.
 - [An 'odd' formula for the volume of three-dimensional lattice polyhedra](https://link.springer.com/article/10.1007/BF00150027) and [The boundary volume of a lattice polytope](https://arxiv.org/abs/1002.2815): later volume formulas of the same kind.
 
-The papers of Ehrhart and Macdonald were not read here; their statements are as the later literature gives them.
-
-## Open questions
-
-Where to go from here is asked in [CONCEPT_PickGeneralization](../../../design/Concepts/CONCEPT_PickGeneralization.md).
+The results of Ehrhart and Macdonald are stated as the later literature gives them.
