@@ -2,6 +2,10 @@
 
 Tracks [SDD_Platforms](../SDD/SDD_Platforms.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
+- **2026-12-10 · Platforms 3.2 · Added** · #PR
+  - Changes: the Pages workflow runs on every push to `main` and to `dev`, builds `main` at `/Math/` and `dev` at `/Math/preview/`, and publishes both. `vite.config.ts` reads the base path from `SITE_BASE`; `VITE_SITE_PREVIEW` adds *Preview* to the version shown at the bottom of every page, the interactive one included
+  - Reason: answer 32 A, Marc: «32 A ara mateix»
+
 - **2026-12-10 · Platforms 3.4 · Changed** · #39
   - Changes: the boxes of underlined links on the project page and the home page are replaced. The project page now has a row of buttons under its introduction: *Start reading*, *Interactive page*, *Lean formalization*, *Source on GitHub*. Its *Contents* list becomes numbered cards, one per theory page, with the title and one line each; the whole card is the link. The home card ends in *Read the project* and *Interactive page*. `scripts/site/navigation.ts` builds both, with tests
   - Reason: Marc: «els links en les caixes de projectes queden molt estranys, preferiria que quedés més com una web, entenc que hi ha casos que necessitem fer links com a tal, però no sempre»

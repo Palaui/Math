@@ -56,6 +56,7 @@ required<HTMLFormElement>('#new-polygon').addEventListener('submit', (event) => 
   vertexCount.value = String(count);
   dispatch({ type: 'newPolygon', vertices: randomSimplePolygon(count, GRID_AREA, Math.random) });
 });
-required<HTMLElement>('#version').textContent = `${packageInfo.phase} ${packageInfo.version}`;
+required<HTMLElement>('#version').textContent =
+  `${packageInfo.phase} ${packageInfo.version}${import.meta.env.VITE_SITE_PREVIEW ? ' · Preview' : ''}`;
 
 render();

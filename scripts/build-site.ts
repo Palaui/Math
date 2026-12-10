@@ -35,7 +35,8 @@ interface ProjectEntry {
 }
 
 const packageInfo = JSON.parse(readFileSync('package.json', 'utf8')) as PackageInfo;
-const version = `${packageInfo.phase} ${packageInfo.version}`;
+const previewLabel = process.env.VITE_SITE_PREVIEW ? ' · Preview' : '';
+const version = `${packageInfo.phase} ${packageInfo.version}${previewLabel}`;
 
 function projectNames(): string[] {
   return readdirSync(PROJECTS, { withFileTypes: true })

@@ -26,6 +26,8 @@ Published with GitHub Pages at `https://palaui.github.io/Math/` ([CONCEPT_Websit
 ### 3.2 When it updates
 On every release: a merge into `main` builds the site and publishes it, so the site shows finished seasons (answer 14 A). It can also be published by hand from `main`.
 
+A preview of `dev` lives beside it at `/Math/preview/`, rebuilt on every merge into `dev` (answer 32 A, Marc: «32 A ara mateix»). Each run builds both: `main` at `/Math/`, `dev` at `/Math/preview/`. Preview pages say *Preview* next to the version at the bottom. The preview is public, like the repository.
+
 ### 3.3 Look
 - **Themes**: light and dark; by default the site follows the device, and a switch in the header chooses *Auto*, *Light* or *Dark*, remembered by the browser (answer 17 A).
 - **Style**: simple, clean and very clear: a calm page, a serif face for the reading text, one accent colour, nothing decorative (answer 18 A, Marc: «m'agrada, però no facis paper i tinta exagerats, ja que semblarà més un gimmick que res, fem que sigui molt facil de navegar i llegir, ha de ser com fan els bons dissenyadors, ben simple, però net i claríssim»).
