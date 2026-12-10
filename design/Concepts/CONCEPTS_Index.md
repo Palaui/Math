@@ -6,6 +6,7 @@ Ideas being explored before they become part of the SDD. How to write them: [DES
 
 | Concept | Status | Summary |
 |---|---|---|
+| [Generalizing Pick's theorem](CONCEPT_PickGeneralization.md) | Exploring | Stage 2: from Marc's formula for unit cubes to the known generalizations |
 
 ## Done
 
