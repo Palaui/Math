@@ -1,8 +1,9 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, posix } from 'node:path';
 import { build } from 'vite';
 import { type ContentsLink, type Crumb, escapeHtml, headerHtml, pageHtml } from './site/layout.ts';
-import { REPOSITORY_URL, relativeRoot, sitePathOf } from './site/links.ts';
+import { highlightLean } from './site/lean.ts';
+import { RELEASE_BRANCH, REPOSITORY_URL, relativeRoot, sitePathOf } from './site/links.ts';
 import { createRenderer, firstHeading, firstParagraph, renderMarkdown } from './site/markdown.ts';
 
 const OUTPUT = 'dist';
@@ -16,11 +17,18 @@ interface PackageInfo {
   phase: string;
 }
 
+interface SiteLink {
+  title: string;
+  sitePath: string;
+}
+
 interface ProjectEntry {
   name: string;
   title: string;
   pitchHtml: string;
-  theoryPages: { title: string; sitePath: string }[];
+  sitePath: string;
+  theoryPages: SiteLink[];
+  leanPages: SiteLink[];
   hasViz: boolean;
 }
 
@@ -38,6 +46,22 @@ function vizEntries(): string[] {
   return projectNames()
     .map((name) => `${PROJECTS}/${name}/viz/index.html`)
     .filter((path) => existsSync(path));
+}
+
+function filesUnder(folder: string, extension: string): string[] {
+  if (!existsSync(folder)) return [];
+  return readdirSync(folder, { withFileTypes: true, recursive: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(extension))
+    .map((entry) => posix.join(entry.parentPath.replaceAll('\\', '/'), entry.name))
+    .sort();
+}
+
+function linkFrom(fromSitePath: string, toSitePath: string): string {
+  return posix.relative(posix.dirname(fromSitePath), toSitePath);
+}
+
+function projectCrumb(sitePath: string, name: string, title: string): Crumb {
+  return { label: title, href: linkFrom(sitePath, `${PROJECTS}/${name}/index.html`) };
 }
 
 function crumbsFor(sitePath: string, trail: Crumb[]): Crumb[] {
@@ -66,38 +90,99 @@ function writePage(
   );
 }
 
-function buildTheoryPages(name: string, projectTitle: string): ProjectEntry['theoryPages'] {
-  const folder = `${PROJECTS}/${name}/theory`;
-  if (!existsSync(folder)) return [];
-  return readdirSync(folder)
-    .filter((file) => file.endsWith('.md'))
-    .sort()
-    .map((file) => {
-      const sourcePath = `${folder}/${file}`;
-      const page = renderMarkdown(readFileSync(sourcePath, 'utf8'), sourcePath);
-      const sitePath = sitePathOf(sourcePath);
-      writePage(
-        sitePath,
-        `${page.title} · Math`,
-        [{ label: projectTitle }, { label: page.title }],
-        page.html,
-        page.contents,
-      );
-      return { title: page.title, sitePath };
-    });
+function buildTheoryPages(name: string, projectTitle: string): SiteLink[] {
+  return filesUnder(`${PROJECTS}/${name}/theory`, '.md').map((sourcePath) => {
+    const page = renderMarkdown(readFileSync(sourcePath, 'utf8'), sourcePath);
+    const sitePath = sitePathOf(sourcePath);
+    writePage(
+      sitePath,
+      `${page.title} · Math`,
+      [projectCrumb(sitePath, name, projectTitle), { label: page.title }],
+      page.html,
+      page.contents,
+    );
+    return { title: page.title, sitePath };
+  });
 }
 
-function projectEntry(name: string): ProjectEntry {
+async function buildLeanPages(name: string, projectTitle: string): Promise<SiteLink[]> {
+  const folder = `${PROJECTS}/${name}/lean`;
+  const pages: SiteLink[] = [];
+  for (const sourcePath of filesUnder(folder, '.lean')) {
+    const title = posix.relative(folder, sourcePath);
+    const sitePath = sitePathOf(sourcePath);
+    const projectHref = linkFrom(sitePath, `${PROJECTS}/${name}/index.html`);
+    const body = `<h1><code>${escapeHtml(title)}</code></h1>
+<p class="lead">Lean 4 source of <a href="${projectHref}">${escapeHtml(projectTitle)}</a>, checked by <code>lake build</code>. <a href="${REPOSITORY_URL}/blob/${RELEASE_BRANCH}/${sourcePath}">View on GitHub</a></p>
+<div class="code">${await highlightLean(readFileSync(sourcePath, 'utf8'))}</div>`;
+    writePage(
+      sitePath,
+      `${title} · ${projectTitle} · Math`,
+      [projectCrumb(sitePath, name, projectTitle), { label: title }],
+      body,
+    );
+    pages.push({ title, sitePath });
+  }
+  return pages;
+}
+
+function linkList(fromSitePath: string, links: SiteLink[], asCode = false): string {
+  return links
+    .map((link) => {
+      const label = asCode ? `<code>${escapeHtml(link.title)}</code>` : escapeHtml(link.title);
+      return `<li><a href="${linkFrom(fromSitePath, link.sitePath)}">${label}</a></li>`;
+    })
+    .join('');
+}
+
+function projectLinksHtml(project: ProjectEntry): string {
+  const groups = [
+    project.theoryPages.length > 0
+      ? `<div><h3>Theory</h3><ul>${linkList(project.sitePath, project.theoryPages)}</ul></div>`
+      : '',
+    project.hasViz
+      ? `<div><h3>Interactive</h3><ul><li><a href="viz/">Interactive page</a></li></ul></div>`
+      : '',
+    project.leanPages.length > 0
+      ? `<div id="lean"><h3>Lean</h3><ul>${linkList(project.sitePath, project.leanPages, true)}</ul></div>`
+      : '',
+    `<div><h3>Code</h3><ul><li><a href="${REPOSITORY_URL}/tree/${RELEASE_BRANCH}/${PROJECTS}/${project.name}">Source on GitHub</a></li></ul></div>`,
+  ];
+  return `<nav class="project-links" aria-label="Project pages">${groups.join('')}</nav>`;
+}
+
+function buildProjectPage(project: ProjectEntry, readmePath: string): void {
+  const page = renderMarkdown(readFileSync(readmePath, 'utf8'), readmePath);
+  const firstSection = page.html.indexOf('<h2');
+  const links = projectLinksHtml(project);
+  const html =
+    firstSection === -1
+      ? `${page.html}${links}`
+      : `${page.html.slice(0, firstSection)}${links}${page.html.slice(firstSection)}`;
+  writePage(
+    project.sitePath,
+    `${project.title} · Math`,
+    [{ label: project.title }],
+    html,
+    page.contents,
+  );
+}
+
+async function projectEntry(name: string): Promise<ProjectEntry> {
   const readmePath = `${PROJECTS}/${name}/README.md`;
   const readme = existsSync(readmePath) ? readFileSync(readmePath, 'utf8') : `# ${name}`;
   const title = firstHeading(readme) || name;
-  return {
+  const project: ProjectEntry = {
     name,
     title,
     pitchHtml: createRenderer(readmePath).render(firstParagraph(readme)),
+    sitePath: `${PROJECTS}/${name}/index.html`,
     theoryPages: buildTheoryPages(name, title),
+    leanPages: await buildLeanPages(name, title),
     hasViz: existsSync(`${PROJECTS}/${name}/viz/index.html`),
   };
+  if (existsSync(readmePath)) buildProjectPage(project, readmePath);
+  return project;
 }
 
 function projectCard(project: ProjectEntry): string {
@@ -108,10 +193,12 @@ function projectCard(project: ProjectEntry): string {
     ...(project.hasViz
       ? [`<li><a href="${PROJECTS}/${project.name}/viz/">Interactive page</a></li>`]
       : []),
-    `<li><a href="${REPOSITORY_URL}/tree/main/${PROJECTS}/${project.name}">Source on GitHub</a></li>`,
+    ...(project.leanPages.length > 0
+      ? [`<li><a href="${project.sitePath}#lean">Lean</a></li>`]
+      : []),
   ];
   return `<section class="card">
-  <h2>${escapeHtml(project.title)}</h2>
+  <h2><a href="${project.sitePath}">${escapeHtml(project.title)}</a></h2>
   ${project.pitchHtml}
   <ul class="card-links">${links.join('')}</ul>
 </section>`;
@@ -121,7 +208,10 @@ function injectHeader(project: ProjectEntry): void {
   const path = join(OUTPUT, PROJECTS, project.name, 'viz', 'index.html');
   const sitePath = `${PROJECTS}/${project.name}/viz/index.html`;
   const header = headerHtml(
-    crumbsFor(sitePath, [{ label: project.title }, { label: 'Interactive page' }]),
+    crumbsFor(sitePath, [
+      projectCrumb(sitePath, project.name, project.title),
+      { label: 'Interactive page' },
+    ]),
   );
   const html = readFileSync(path, 'utf8');
   if (!html.includes(EMPTY_HEADER)) throw new Error(`${path} has no empty site header to fill`);
@@ -160,7 +250,8 @@ async function main(): Promise<void> {
   cpSync('site/style.css', join(OUTPUT, 'site.css'));
   cpSync('node_modules/katex/dist/katex.min.css', join(OUTPUT, 'katex/katex.min.css'));
   cpSync('node_modules/katex/dist/fonts', join(OUTPUT, 'katex/fonts'), { recursive: true });
-  const projects = projectNames().map(projectEntry);
+  const projects: ProjectEntry[] = [];
+  for (const name of projectNames()) projects.push(await projectEntry(name));
   for (const project of projects.filter((entry) => entry.hasViz)) injectHeader(project);
   const home = `<h1>Math</h1>
 <p class="lead">Mathematical projects, each one exploring a theorem with its proofs, computations and generalizations.</p>

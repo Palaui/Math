@@ -2,6 +2,10 @@
 
 Tracks [SDD_Platforms](../SDD/SDD_Platforms.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
+- **2026-12-10 · Platforms 3.4 · Done** · #21
+  - Changes: each project has its own page, its README with a panel of links to its theory pages, its interactive page, its Lean files and its source; the home page cards lead there and the path in the header goes through it. Each Lean file is a page of the site, highlighted (Shiki, light and dark) with line numbers and a link to GitHub, and the theory pages' Lean links lead to it. On a phone the path keeps the step above the current page
+  - Reason: answer 21 A; Marc: «afegim el lean també a la web en cada projecte»
+
 - **2026-12-10 · Platforms 3.4 · Done** · #20
   - Changes: theory pages have a table of contents of their sections and steps. On wide screens it sits beside the text and marks the section being read; on a phone it is a bar under the header showing *Contents* and the current section, which unfolds the list and folds again once a section is chosen. Every section heading has its own link
   - Reason: answer 19 A; Marc: «pensem que ha de funcionar en mòbil també!!»

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { relativeRoot, rewriteHref } from '../../scripts/site/links.ts';
+import { relativeRoot, rewriteHref, sitePathOf } from '../../scripts/site/links.ts';
 import { firstHeading, firstParagraph, renderMarkdown } from '../../scripts/site/markdown.ts';
 
 const THEORY = 'projects/pick/theory/pick-2d.md';
@@ -17,9 +17,16 @@ describe('rewriteHref', () => {
     );
   });
 
+  it('turns links to Lean files and project READMEs into links to their site pages', () => {
+    expect(rewriteHref('../lean/Pick/Basic.lean', THEORY)).toBe('../lean/Pick/Basic.html');
+    expect(rewriteHref('../README.md', THEORY)).toBe('../index.html');
+    expect(sitePathOf('projects/pick/README.md')).toBe('projects/pick/index.html');
+    expect(sitePathOf('projects/pick/lean/Pick.lean')).toBe('projects/pick/lean/Pick.html');
+  });
+
   it('sends links to other files to GitHub, on the release branch', () => {
-    expect(rewriteHref('../lean/Pick/Basic.lean', THEORY)).toBe(
-      'https://github.com/Palaui/Math/blob/main/projects/pick/lean/Pick/Basic.lean',
+    expect(rewriteHref('../src/pick/check.py', THEORY)).toBe(
+      'https://github.com/Palaui/Math/blob/main/projects/pick/src/pick/check.py',
     );
     expect(rewriteHref('../../../design/SDD/SDD_Modules.md#1-picks-theorem', THEORY)).toBe(
       'https://github.com/Palaui/Math/blob/main/design/SDD/SDD_Modules.md#1-picks-theorem',
@@ -45,9 +52,7 @@ describe('renderMarkdown', () => {
 
   it('rewrites the links it renders', () => {
     const page = renderMarkdown('[Lean](../lean/Pick/Basic.lean)', THEORY);
-    expect(page.html).toContain(
-      'href="https://github.com/Palaui/Math/blob/main/projects/pick/lean/Pick/Basic.lean"',
-    );
+    expect(page.html).toContain('href="../lean/Pick/Basic.html"');
   });
 });
 

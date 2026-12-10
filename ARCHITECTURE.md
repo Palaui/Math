@@ -70,7 +70,7 @@ Code is organized by **systems** (accounts, inventory, travel…), each in its o
 projects/<name>/viz/   an interactive page: index.html, core/ (pure logic), view/ (rendering)
 projects/<name>/tests/ its Vitest tests, next to the project's pytest tests
 site/                  the website shell shared by every page: style.css (light and dark colours as CSS variables), theme.ts and theme-boot.ts (the Auto, Light, Dark choice, applied before the page paints), site.ts and contents.ts (the theme switch, the table of contents marking the section being read)
-scripts/               tooling, the git hook checks, the website generator (scripts/site/: links, layout, Markdown, result boxes)
+scripts/               tooling, the git hook checks, the website generator (scripts/site/: links, layout, Markdown, result boxes, contents, Lean highlighting)
 tests/                 Vitest tests of the tooling and of the documents (see tests/README.md)
 ```
 
