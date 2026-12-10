@@ -1,0 +1,79 @@
+# Pick's theorem in the plane
+
+The statement, its definitions, and a complete proof by triangulation into primitive triangles ([Modules 1](../../../design/SDD/SDD_Modules.md#1-picks-theorem)).
+
+## Definitions
+
+**Definition 1 (lattice point).** A *lattice point* is a point of $\mathbb{Z}^2$.
+
+**Definition 2 (lattice polygon).** A *lattice polygon* is a simple polygon (its boundary is a closed polygonal curve that doesn't cross or touch itself) whose vertices are lattice points. "Polygon" means the closed region: the boundary together with the bounded region it encloses.
+
+**Definition 3 ($I$, $B$, $A$).** For a lattice polygon $P$:
+- $I(P)$ is the number of lattice points in the interior of $P$;
+- $B(P)$ is the number of lattice points on the boundary of $P$, vertices included;
+- $A(P)$ is the area of $P$.
+
+**Definition 4 (primitive triangle).** A lattice triangle is *primitive* when its only lattice points are its three vertices: $I = 0$ and $B = 3$.
+
+## Statement
+
+**Theorem 5 (Pick, 1899).** For every lattice polygon $P$,
+$$A(P) = I(P) + \frac{B(P)}{2} - 1.$$
+
+## Proof
+
+The proof has three steps. Lemma 6 cuts $P$ into primitive triangles. Lemma 7 shows that each of them has area $\tfrac12$. Lemma 8 counts them by adding up their angles.
+
+### Step 1: a triangulation that uses every lattice point
+
+**Lemma 6.** Every lattice polygon $P$ can be cut into primitive triangles $T_1, \dots, T_t$ such that:
+1. any two triangles meet in nothing, in a common vertex, or in a common full edge;
+2. every lattice point of $P$ is a vertex of some $T_i$, and lies on no $T_i$ except as one of its vertices.
+
+*Proof.* Every simple polygon with $n \ge 4$ vertices has a diagonal that lies inside it (Meisters' two ears theorem). Cutting along it gives two simple polygons with fewer vertices. Repeating this ends with a triangulation of $P$ into triangles whose vertices are vertices of $P$, hence lattice triangles, satisfying condition 1.
+
+While some lattice point $p$ of $P$ is not yet a vertex of the triangulation, refine it:
+- if $p$ lies inside a triangle, join $p$ to its three vertices, which splits it into three;
+- if $p$ lies inside an edge, join $p$ to the opposite vertex of each of the one or two triangles that share that edge, which splits each of them into two.
+
+Each refinement keeps condition 1 and makes one more lattice point a vertex. $P$ is bounded, so it holds finitely many lattice points, and the refining stops. When it stops, every lattice point of $P$ is a vertex, which is condition 2. A triangle of the result therefore contains no lattice point besides its vertices: it is primitive. $\square$
+
+### Step 2: the area of a primitive triangle
+
+**Lemma 7.** Every primitive triangle has area $\tfrac12$.
+
+*Proof.* Translating by a lattice vector maps lattice points to lattice points and keeps areas, so we may take the vertices to be $0$, $u$, $v$, with $u, v \in \mathbb{Z}^2$ linearly independent. Let $M = (u \; v)$ be the integer matrix with columns $u$ and $v$. Then the area is $\tfrac12 \lvert \det M \rvert$.
+
+Let $\Pi = \{ a u + b v : 0 \le a, b \le 1 \}$ be the parallelogram spanned by $u$ and $v$. It is the union of the triangle $T = \operatorname{conv}(0, u, v)$ and the triangle $T' = \operatorname{conv}(u, v, u + v)$. The map $x \mapsto u + v - x$ sends $T$ onto $T'$ and lattice points to lattice points. So $T'$, like $T$, contains no lattice points besides its vertices. Hence the only lattice points of $\Pi$ are its four corners $0$, $u$, $v$, $u + v$.
+
+Take any $w \in \mathbb{Z}^2$, and write $w = a u + b v$ with $a, b \in \mathbb{R}$. The point
+$$w' = w - \lfloor a \rfloor u - \lfloor b \rfloor v = \{a\} u + \{b\} v$$
+is a lattice point of $\Pi$ with $0 \le \{a\}, \{b\} < 1$. Of the four corners, only $0$ has both coefficients below $1$, so $w' = 0$. Then $\{a\} = \{b\} = 0$, and $a, b \in \mathbb{Z}$.
+
+So every lattice point is an integer combination of $u$ and $v$. Applied to $e_1$ and $e_2$, this gives an integer matrix $N$ with $M N = \mathrm{Id}$. Then $\det M \cdot \det N = 1$ with both factors integers, so $\lvert \det M \rvert = 1$ and the area is $\tfrac12$. $\square$
+
+### Step 3: counting the triangles
+
+**Lemma 8.** A triangulation as in Lemma 6 has exactly $t = 2 I(P) + B(P) - 2$ triangles.
+
+*Proof.* Add up the angles of all the triangles in two ways.
+
+Each triangle has angles summing to $\pi$, so the total is $t \pi$.
+
+Now group the angles by the vertex they sit at. By Lemma 6, the vertices of the triangles are exactly the lattice points of $P$, and around each of them the triangles fill the part of $P$ near that point without overlapping:
+- around an **interior** lattice point, the angles fill a full turn: $2\pi$;
+- around a **boundary** lattice point that is not a vertex of $P$, they fill a straight angle: $\pi$;
+- around a **vertex** of $P$, they fill the interior angle of $P$ at that vertex.
+
+Let $n$ be the number of vertices of $P$. The interior angles of a simple polygon with $n$ vertices add up to $(n - 2)\pi$, and $P$ has $B - n$ boundary lattice points that are not vertices. The total is therefore
+$$2\pi I + \pi (B - n) + (n - 2)\pi = \pi (2I + B - 2).$$
+Comparing the two totals gives $t = 2I + B - 2$. $\square$
+
+### Conclusion
+
+*Proof of Theorem 5.* Cut $P$ as in Lemma 6. By Lemmas 7 and 8,
+$$A(P) = \sum_{i=1}^{t} A(T_i) = \frac{t}{2} = \frac{2I + B - 2}{2} = I + \frac{B}{2} - 1. \qquad \square$$
+
+## Checked by computation
+
+`projects/pick/src/pick/` computes $A$, $I$ and $B$ independently of the theorem: the shoelace formula, a count of lattice points by exact point-in-polygon tests, and $\gcd$ along each edge. It checks $2A = 2I + B - 2$ on many random lattice polygons: `npm run pick:check -- --count 3000` (options `--max-vertices`, `--size`, `--seed`), and the tests in `projects/pick/tests/`.
