@@ -1,6 +1,6 @@
 # Known generalizations of Pick's theorem
 
-What is known beyond lattice polygons, and where the results on [unit cubes](cubes.md) sit among them. Results from the literature are cited and marked *Known*; the others are proved here. Every formula on this page is also checked on examples by `npm run pick:survey`.
+What is known beyond lattice polygons, and where the results on [unit cubes](cubes.md) sit among them. Results from the literature are cited and marked *Known*; the others are proved here.
 
 In short:
 - In the plane, Pick's theorem extends to polygons with holes and to other lattices, and it is the two-dimensional case of Ehrhart's theory.
@@ -68,8 +68,6 @@ $$6\,V = L_P(2) - 2I - 3B + 3.$$
 - $L_P(1) = V + a + b + 1 = I + B$ and $L_P(-1) = -V + a - b + 1 = -I$. Adding: $2a + 2 = B$. Subtracting: $2V + 2b = 2I + B$.
 - $L_P(2) = 8V + 4a + 2b + 1 = 6V + 2(V + b) + 4a + 1 = 6V + (2I + B) + (2B - 4) + 1$, so $6V = L_P(2) - 2I - 3B + 3$.
 
-*Remark.* For Reeve's tetrahedron $T_r$, $2T_r$ has $r - 1$ interior and $10$ boundary points, and both formulas give $\frac{r}{6}$.
-
 **Theorem 9 (Macdonald, 1963; *Known*).** Macdonald proved a conjecture of Reeve and extended his formula to lattice polyhedra in every dimension: the volume is determined by the numbers of lattice points in the first few dilates $P, 2P, \dots$, together with Euler characteristics. It is stated here as the later literature reports it.
 
 ## Solid angles
@@ -89,25 +87,7 @@ $$\sum_p \omega_P(p) = V(P) \qquad \text{and} \qquad \sum_p e(p) = \chi(P).$$
 
 *Remark.* In the language of the literature, then, the volume of a solid made of unit cubes is its solid angle sum, as Macdonald's theory says for every lattice polytope; for cubes the solid angles are the simple fractions $\frac{k}{2^n}$, and the local Euler characteristic $e(p)$ turns that sum into one with weight $1$ inside, $\frac12$ on flat faces and $-\chi$ at the end, like Pick's theorem.
 
-**Proposition 12.** For a polycube $P$ (a cube set in $\mathbb{R}^3$, which is a lattice polyhedron):
-1. $L_P(t) = V t^3 + \frac{S}{2} t^2 + b\,t + \chi(P)$, where $S$ is the number of unit squares on the boundary;
-2. Reeve's formula (Theorem 7) holds, also when cubes touch only along an edge or at a corner;
-3. reciprocity $L_P(-t) = -L_{P^\circ}(t)$ holds when $P$ is a manifold with boundary, that is, when around every lattice point the cubes of $P$ and the cubes outside it are each connected through faces, and no edge has exactly two diagonally opposite cubes of $P$ around it;
-4. for those, $6V = L_P(2) - 2I - 3B + 3\chi(P)$, Proposition 8 with $\chi$ in place of $1$.
-
-*Proof.* Part 1 is [Corollary 8](cube-ehrhart.md#corollary-8) of *The Ehrhart polynomial of a cube set*, part 3 is Theorem 10 with Proposition 11 there, and parts 2 and 4 are Corollaries 6 and 7 of [*Reeve's and Macdonald's formulas for cube sets*](cube-reeve.md), where the correction $D_P(1)$ vanishes for manifolds. $\square$
-
-*Remark.* Parts 1 and 2 are what Theorems 3 and 7 and Macdonald's extension predict for polycubes; the point of the proofs is that every term is local.
-
-**Conjecture 13.** Conversely, reciprocity fails for every polycube that is not a manifold with boundary.
-
-*Remark.* Checked on 100 random polycubes of up to 7 cubes, connected or not (23 of them not manifolds), and on the examples of [`test_ehrhart.py`](../tests/test_ehrhart.py), by `npm run pick:survey`.
-
-*Remark.* The coefficient $b$ counts edges: $+\frac14$ for each convex unit edge, $-\frac14$ for each concave one, $-\frac12$ for each pinched one (*The Ehrhart polynomial of a cube set*, [Corollary 8](cube-ehrhart.md#corollary-8)); for a box $a_1 \times a_2 \times a_3$ it is $a_1 + a_2 + a_3$.
-
-## Verification
-
-`npm run pick:survey` checks Proposition 5 on 100 random lattice polygons, Proposition 12 and Conjecture 13 on 100 random polycubes, and Propositions 6 and 8 and Theorem 7 on Reeve's tetrahedra of heights 1, 2, 5 and 13. The code is [`src/pick/ehrhart.py`](../src/pick/ehrhart.py), exact arithmetic throughout.
+For cube sets the rest of the theory can be proved directly, with every term local: the Ehrhart polynomial and its reciprocity in [*The Ehrhart polynomial of a cube set*](cube-ehrhart.md), Reeve's formula and its analogues in every dimension in [*Reeve's and Macdonald's formulas for cube sets*](cube-reeve.md).
 
 ## Sources
 

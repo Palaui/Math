@@ -1,7 +1,7 @@
 {
   "name": "math",
   "private": true,
-  "version": "0.3.16",
+  "version": "0.3.18",
   "phase": "P",
   "type": "module",
   "scripts": {

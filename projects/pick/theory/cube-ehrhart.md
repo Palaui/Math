@@ -8,8 +8,6 @@ In short:
 - In space, $L_P(t) = V t^3 + \frac{S}{2} t^2 + b\,t + \chi$, where $S$ is the area of the boundary and $b$ counts its edges: $+\frac14$ for each convex unit edge, $-\frac14$ for each concave one, $-\frac12$ where two cubes meet only along an edge (Corollary 8).
 - Reciprocity, $L_P(-t) = (-1)^n L_{P^\circ}(t)$, holds as soon as a local alternating sum vanishes on the boundary (Theorem 10); in space it does for every polycube that is a manifold (Proposition 11).
 
-This proves parts 1 and 3 of [Proposition 12](generalizations.md#proposition-12) of *Known generalizations*.
-
 ## Definitions
 
 Cells, cube sets and the Euler characteristic are as in [*Unit cubes*](cubes.md), Definitions 1 and 2. $P$ is a cube set in $\mathbb{R}^n$.
@@ -95,31 +93,17 @@ $$\sum_d (-1)^d f_d \binom{d}{k} 2^{d-k} = \sum_{\text{$k$-cells } C} \sum_{D \s
 
 **Proposition 11 (space).** A polycube is locally flat when it is a manifold in this sense: around every lattice point, the cubes of $P$ are connected through shared faces, so are the cubes not in $P$, and no edge has exactly two opposite cubes of $P$ around it.
 
-*Proof.* Boundary cells come in three dimensions. A boundary square lies in one cube of $P$: $\sigma = 1 - 1 = 0$. A boundary edge that is not pinched has $\sigma = 0$ (computed below). For a boundary point the proof is a computer enumeration: of the $254$ arrangements of the eight cubes around a point, the $126$ that satisfy the condition all have $\sigma = 0$ (`point_alternating_census` in [`ehrhart.py`](../src/pick/ehrhart.py), repeated by `npm run pick:ehrhart`). $\square$
+*Proof.* Boundary cells come in three dimensions. A boundary square lies in one cube of $P$: $\sigma = 1 - 1 = 0$. A boundary edge that is not pinched has $\sigma = 0$ (computed below). For a boundary point the proof is a case analysis, carried out by computer: of the $254$ arrangements of the eight cubes around a point, the $126$ that satisfy the condition all have $\sigma = 0$ (`point_alternating_census` in [`ehrhart.py`](../src/pick/ehrhart.py)). $\square$
 
 *Computation.* Around an edge with $k$ cubes of $P$ and $s$ squares of $P$, $\sigma = 1 - s + k$: convex $1 - 2 + 1 = 0$; two adjacent cubes $1 - 3 + 2 = 0$; concave $1 - 4 + 3 = 0$; pinched $1 - 4 + 2 = -1$.
 
-*Remark.* So reciprocity holds for every manifold polycube, which is part 3 of [Proposition 12](generalizations.md#proposition-12) in *Known generalizations*. The converse, Conjecture 13 there, is open: $36$ arrangements around a point that are not manifolds also have $\sigma = 0$, so a polycube that is not a manifold could still be locally flat. In higher dimensions $\sigma(C)$ is a local Euler characteristic of the neighbourhood of $C$, and the same should hold for manifolds; it is not proved here.
+*Remark.* So reciprocity holds for every manifold polycube, as Macdonald's theorem predicts for unions of lattice polytopes ([*Known generalizations*](generalizations.md), [Theorem 4](generalizations.md#theorem-4)).
 
-## Examples
+## Example
 
-Computed by [`ehrhart.py`](../src/pick/ehrhart.py); each satisfies Corollary 8.
-
-| Polycube | $(f_0, f_1, f_2, f_3)$ | $L_P(t)$ | Edges: convex, concave, pinched |
-|---|---|---|---|
-| a $2 \times 3 \times 4$ box | $(60, 133, 98, 24)$ | $24t^3 + 26t^2 + 9t + 1$ | $36, 0, 0$ |
-| an L of three cubes, two high | $(24, 46, 29, 6)$ | $6t^3 + 11t^2 + 6t + 1$ | $26, 2, 0$ |
-| a $2 \times 2 \times 2$ cube without a corner | $(26, 51, 33, 7)$ | $7t^3 + 12t^2 + 6t + 1$ | $27, 3, 0$ |
-| a $3 \times 3 \times 1$ ring | $(32, 64, 40, 8)$ | $8t^3 + 16t^2 + 8t$ | $36, 4, 0$ |
-| two cubes along an edge | $(14, 23, 12, 2)$ | $2t^3 + 6t^2 + 5t + 1$ | $22, 0, 1$ |
-
-The ring has $\chi = 0$, so no constant term. The two cubes along an edge are not locally flat (the pinched edge has $\sigma = -1$), and reciprocity fails for them: it holds at $t = 1$, $L_P(-1) = 0 = -L_{P^\circ}(1)$, but $L_P(-2) = -16 + 24 - 10 + 1 = -1$ while $-L_{P^\circ}(2) = -2$.
-
-## Verification
-
-`npm run pick:ehrhart` checks Theorems 4 and 5 on 100 random cube sets in each of dimensions 2, 3 and 4, Corollary 8 on the polycubes among them, and lists the edge weights and the point enumeration of Proposition 11. The code is [`src/pick/ehrhart.py`](../src/pick/ehrhart.py), exact arithmetic throughout.
+Two cubes meeting along an edge have $(f_0, f_1, f_2, f_3) = (14, 23, 12, 2)$ and $L_P(t) = 2t^3 + 6t^2 + 5t + 1$. They are not locally flat: the shared edge is pinched, with $\sigma = -1$. Reciprocity fails for them: at $t = 1$ it holds, $L_P(-1) = 0 = -L_{P^\circ}(1)$, but $L_P(-2) = -16 + 24 - 10 + 1 = -1$, while $-L_{P^\circ}(2) = -2$.
 
 ## Open problems
 
 - Does reciprocity hold for every cube set that is a manifold with boundary, in every dimension? Proposition 11 proves it in space.
-- Does it fail for every polycube that is not a manifold (*Known generalizations*, [Conjecture 13](generalizations.md#conjecture-13))?
+- Does it fail for every polycube that is not a manifold? Of the arrangements of eight cubes around a point that are not manifolds, $36$ also have $\sigma = 0$, so local flatness alone does not decide it.

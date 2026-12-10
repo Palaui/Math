@@ -5,7 +5,7 @@ Reeve's formula (1957) gives the volume of a lattice polyhedron in space from it
 In short:
 - Reciprocity always holds up to a *defect* $D(t)$, a sum over the boundary cells of their local alternating sums (Theorem 2).
 - The volume of a cube set in $\mathbb{R}^n$ is a fixed combination of $2I_t + B_t$ for $t = 1, \dots, \lceil n/2 \rceil$, corrected by the defects, plus $\chi$ when $n$ is even (Theorem 4). Here $I_t$ and $B_t$ count the interior and boundary lattice points of $tP$.
-- In the plane this is Pick's theorem with holes and corner contacts; in space it is Reeve's formula, whose Euler term $2\chi(P) - \chi(\partial P)$ is exactly the sum of the local alternating sums over the boundary (Corollary 6); in dimension 4, $24V = (2I_2 + B_2) - 4(2I_1 + B_1) + 6\chi$ for locally flat cube sets (Corollary 8).
+- In the plane this is Pick's theorem with holes and corner contacts; in space it is Reeve's formula, whose Euler term $2\chi(P) - \chi(\partial P)$ is exactly the sum of the local alternating sums over the boundary (Corollary 6); in dimension 4, $24V = (2I_2 + B_2) - 4(2I_1 + B_1) + 6\chi$ for locally flat cube sets (Corollary 7).
 
 ## Definitions
 
@@ -64,23 +64,10 @@ $$2D_P(1) - D_P(2) = \Sigma_0 + \Sigma_1 - \Sigma_2 = \Sigma_0 + \Sigma_1 + \Sig
 
 *Remark.* So [Theorem 7](generalizations.md#theorem-7) of *Known generalizations* is proved for cube sets, including those where cubes meet only along an edge or at a corner. For two cubes meeting at a corner, $I_1 = 0$, $B_1 = 15$, $I_2 = 2$, $B_2 = 51$, $\chi(P) = 1$, $\chi(\partial P) = 3$: $4 + 51 - 30 + 2 - 3 = 24 = 12 \cdot 2$.
 
-**Corollary 7 (one dilate in space).** For every polycube,
-$$6\,V = L_P(2) - 2I - 3B + 3\chi(P) - D_P(1), \qquad D_P(1) = \sum_{\text{boundary points } p} \sigma(p).$$
-
-*Proof.* The computation of [Proposition 8](generalizations.md#proposition-8) of *Known generalizations*, with $L_P(-1) = -I + D_P(1)$ (Theorem 2) in place of $-I$, and $\chi$ in place of $1$ (computed below). $\square$
-
-*Computation.* $L_P(1) + L_P(-1) = 2c_2 + 2\chi = B + D_P(1)$ and $L_P(1) - L_P(-1) = 2V + 2c_1 = 2I + B - D_P(1)$. Then
-$$L_P(2) = 8V + 4c_2 + 2c_1 + \chi = 6V + 2(V + c_1) + 4c_2 + \chi,$$
-and putting in $2V + 2c_1 = 2I + B - D_P(1)$ and $4c_2 = 2B + 2D_P(1) - 4\chi$, $L_P(2) = 6V + 2I + 3B + D_P(1) - 3\chi$.
-
-**Corollary 8 (dimension 4).** For every cube set in $\mathbb{R}^4$,
+**Corollary 7 (dimension 4).** For every cube set in $\mathbb{R}^4$,
 $$24\,V = \big(2I_2 + B_2 + D_P(2)\big) - 4\,\big(2I_1 + B_1 + D_P(1)\big) + 6\chi(P),$$
 and the defects vanish when $P$ is locally flat.
 
 *Proof.* Theorem 4 with $n = 4$, $m = 2$: $V = \frac{S_P(2) - 2\chi}{8 \cdot 3} - \frac{S_P(1) - 2\chi}{2 \cdot 3}$, so $24V = S_P(2) - 4S_P(1) + 6\chi$. $\square$
 
 *Remark.* For the unit hypercube, $I_1 = 0$, $B_1 = 16$, $I_2 = 1$, $B_2 = 80$: $82 - 64 + 6 = 24$. In dimension 5 the same theorem gives $240\,V = S_P(3) - 4\,S_P(2) + 5\,S_P(1)$, three dilates; in general $\lceil n/2 \rceil$ of them. Macdonald's formula for general lattice polyhedra also uses the first few dilates; whether it takes exactly this form when restricted to cube sets is not checked here.
-
-## Verification
-
-`npm run pick:reeve` checks Theorems 2 and 4 on random cube sets in dimensions 2 to 5, some with defects, and Corollary 6 with Reeve's Euler term in dimension 3. The code is [`src/pick/ehrhart.py`](../src/pick/ehrhart.py) (`reciprocity_defect`, `symmetric_count`, `volume_from_dilates`), exact arithmetic throughout; the examples above are in [`test_cube_reeve.py`](../tests/test_cube_reeve.py).

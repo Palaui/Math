@@ -2,7 +2,7 @@ name: Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   workflow_dispatch:
 
 permissions:
@@ -19,20 +19,42 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
+          path: release
+      - uses: actions/checkout@v7
+        with:
+          ref: dev
+          path: preview
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-      - run: npm ci --ignore-scripts
-      - run: npm run build:site
+          cache-dependency-path: |
+            release/package-lock.json
+            preview/package-lock.json
+      - name: Build the release site from main
+        working-directory: release
+        run: |
+          npm ci --ignore-scripts
+          npm run build:site
+      - name: Build the preview site from dev
+        working-directory: preview
+        env:
+          SITE_BASE: /Math/preview/
+          VITE_SITE_PREVIEW: "1"
+        run: |
+          npm ci --ignore-scripts
+          npm run build:site
+      - run: cp -r preview/dist release/dist/preview
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: release/dist
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
