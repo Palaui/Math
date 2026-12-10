@@ -10,7 +10,7 @@ A home for mathematical projects, each one exploring a theorem with its proofs, 
 
 ## Where it stands
 
-- The work goes in **seasons**: each one is a theme, released as a minor version (P 0.1.0 is season 1); every PR inside it bumps the patch version. What each season brought: [VERSIONS.md](VERSIONS.md).
+- The work goes in **seasons**: each one is a theme, released as a minor version (season 1, P 0.1.x, was released as P 0.2.0); every PR inside it bumps the patch version. What each season brought: [VERSIONS.md](VERSIONS.md).
 - What the project is today, in detail: the SDD, from [SDD_Index](design/SDD/SDD_Index.md).
 - What was done and decided this season: the Progress files in [design/Progress](design/Progress/); older seasons are in [design/Progress/archive](design/Progress/archive/).
 - Ideas not decided yet: [CONCEPTS_Index](design/Concepts/CONCEPTS_Index.md).
