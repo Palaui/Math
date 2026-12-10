@@ -2,7 +2,7 @@
 
 Tracks [SDD_Platforms](../SDD/SDD_Platforms.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
-- **2026-12-10 · Platforms 3.4 · Added** · #PR
+- **2026-12-10 · Platforms 3.4 · Added** · #31
   - Changes: each theory page ends with *Previous* and *Next*, two large buttons naming the neighbouring theory pages of its project; theory pages follow the order the project's README mentions them, on the project page and the home page too, so *Pick's theorem in the plane* now comes before *unit cubes*
   - Reason: answer 28 A
 
