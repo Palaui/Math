@@ -19,9 +19,23 @@ Published with GitHub Pages at `https://palaui.github.io/Math/` ([CONCEPT_Websit
 ### 3.1 What it shows
 - A home page listing the projects (answer 13 A).
 - Each project's theory pages, rendered from the same Markdown files that GitHub shows, with the LaTeX typeset by KaTeX; links to anything that isn't a page of the site go to the file on GitHub (answer 13 A).
-- Each result that has a Lean formalization links to its Lean file on GitHub (answer 15 A).
+- Each result that has a Lean formalization links to its Lean file (answer 15 A), shown on the site itself ([3.4](#34-navigation)).
 - The interactive pages of the projects that have one (answer 13 A).
 - The version, in small text.
 
 ### 3.2 When it updates
 On every release: a merge into `main` builds the site and publishes it, so the site shows finished seasons (answer 14 A). It can also be published by hand from `main`.
+
+### 3.3 Look
+- **Themes**: light and dark; by default the site follows the device, and a switch in the header chooses *Auto*, *Light* or *Dark*, remembered by the browser (answer 17 A).
+- **Style**: simple, clean and very clear: a calm page, a serif face for the reading text, one accent colour, nothing decorative (answer 18 A, Marc: «m'agrada, però no facis paper i tinta exagerats, ja que semblarà més un gimmick que res, fem que sigui molt facil de navegar i llegir, ha de ser com fan els bons dissenyadors, ben simple, però net i claríssim»).
+- **Phones**: every page works on a phone as well as on a computer (Marc: «pensem que ha de funcionar en mòbil també!!»).
+
+### 3.4 Navigation
+- A header stays at the top of every page with the path (*Math › Pick's theorem › Pick's theorem in the plane*) and the theme switch (answer 19 A).
+- Theory pages have a table of contents: beside the text on wide screens, marking the section being read; behind a button on a phone (answer 19 A).
+- Each project has its own page: what it is, where it stands, and links to its theory pages, its interactive page, its Lean files and its code; the home page shows one card per project leading there (answer 21 A).
+- Each Lean file of a project is a page of the site, highlighted, with a link to the file on GitHub; written results link to these pages (answer 21 A, Marc: «afegim el lean també a la web en cada projecte»).
+
+### 3.5 Results
+Definitions, lemmas, propositions and theorems sit in boxes, with one tint for definitions and another for results; each proof has a thin rule at its left and ends in its square; each of them has its own link, such as `#lemma-7` (answer 20 A).

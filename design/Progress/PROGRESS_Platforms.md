@@ -1,3 +1,7 @@
 # Progress: Platforms
 
 Tracks [SDD_Platforms](../SDD/SDD_Platforms.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
+
+- **2026-12-10 · Platforms 3.3–3.5 · Decided** · #16
+  - Decision: light and dark themes following the device with an *Auto*, *Light*, *Dark* switch; a simple, clean reading style; a header with the path, a table of contents that works on phones; results in boxes; a page per project with its Lean files on the site
+  - Reason: answers 17 A, 18 A, 19 A, 20 A, 21 A; Marc: «m'agrada, però no facis paper i tinta exagerats, ja que semblarà més un gimmick que res, fem que sigui molt facil de navegar i llegir, ha de ser com fan els bons dissenyadors, ben simple, però net i claríssim»
