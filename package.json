@@ -1,0 +1,45 @@
+{
+  "name": "math",
+  "private": true,
+  "version": "0.1.0",
+  "phase": "P",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc && tsc -p scripts",
+    "lint": "biome check --error-on-warnings . && node scripts/check-no-comments.ts",
+    "lint:fix": "biome check --write .",
+    "next-question": "node scripts/next-question.ts",
+    "check:workflow": "node scripts/check-adoption.ts",
+    "agent-progress": "node scripts/agent-progress.ts",
+    "prepare": "simple-git-hooks"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "node scripts/check-protected-branch.ts && node scripts/check-branch-name.ts && npx lint-staged && npm run typecheck",
+    "pre-merge-commit": "node scripts/check-protected-branch.ts merge",
+    "commit-msg": "node scripts/check-commit-msg.ts $1",
+    "pre-push": "node scripts/check-protected-branch.ts push"
+  },
+  "lint-staged": {
+    "*.{js,mjs,cjs,jsx}": "node scripts/reject-js-files.ts",
+    "*.{ts,tsx,mts,cts}": [
+      "node scripts/check-no-comments.ts",
+      "vitest related --run --passWithNoTests"
+    ],
+    "*": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^26.6.11",
+    "lint-staged": "^17.7.0",
+    "oxc-parser": "^0.162.0",
+    "simple-git-hooks": "^2.14.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
