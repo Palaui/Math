@@ -1,6 +1,6 @@
 # Concept: Pick's theorem, and how projects are organized
 
-Status: `Exploring` · Started: 2026-12-10
+Status: `Accepted` · Started: 2026-12-10 · Accepted: 2026-12-10 → [Vision](../../SDD/SDD_Vision.md), [Modules 1](../../SDD/SDD_Modules.md#1-picks-theorem), [Adoption 1](../../SDD/SDD_Adoption.md#1-project-layout), [Interfaces](../../SDD/SDD_Interfaces.md), [Integrations](../../SDD/SDD_Integrations.md), [Platforms](../../SDD/SDD_Platforms.md)
 
 ## Idea
 The repository holds several mathematical projects. The first is Pick's theorem: start with the known theorem in two dimensions, and use it to decide how every project is organized (folders, proofs, code, figures). Later, work towards a generalization of the theorem. Marc: «el primer projecte serà sobre el teorema de Pick, on començarem amb el teorema en 2D ja existent, decidint com s'organitzen els projectes, com fem la estructura de carpetes, demostracions... I més endavant començarem a treballar en una generalització d'aquest teorema».
@@ -19,13 +19,6 @@ A small, complete theorem with several short proofs and easy computational check
 - Choosing a structure that suits Pick's theorem but not later projects of a different kind.
 - Formal verification can cost much more time than the mathematics it checks.
 
-## Open questions
-
-**12. With every theorem formalized in Lean (answer 6 A), how far does the Lean work go in the 2D stage?** The full theorem for any simple polygon needs a triangulation of the polygon and Jordan-curve facts that Mathlib doesn't have yet: formalizing those alone is a large project.
-- A ⭐ Step by step: the definitions and the statement of Pick's theorem first, then its pieces in order (a primitive lattice triangle has area 1/2; the formula is additive when two lattice polygons are glued along an edge; the theorem for lattice rectangles and triangles), and the full theorem for simple polygons as its own later stage.
-- B The full theorem in this stage, however long it takes, before moving on to the generalization.
-- C The statement only, with the proof left as `sorry`, filled in later.
-
 ## Answered
 - **1, the repository is `Palaui/Math`** (Marc: «aquest és el bo»): the project lives in Marc's personal account `Palaui`; the earlier `MarcQweebi/Math` was a mistake and is not used.
 - **2 A, a personal research notebook**: rigorous enough to trust and to share, written for Marc first.
@@ -38,3 +31,6 @@ A small, complete theorem with several short proofs and easy computational check
 - **9 A, read on GitHub** (Marc: «potser podem usar Github pages també, però no se com funciona encara!»): the private repository; GitHub Pages maybe later.
 - **10 A, the 2D stage**: the statement with its definitions, one complete proof by triangulation into primitive triangles, and code that checks the formula on many random lattice polygons.
 - **11 A, survey first**: the known generalizations go into a Concept before a direction is chosen.
+- **12 A, Lean step by step** (Marc: «La demostració de pick en 2D és extremadament senzilla, A és suficient»): the definitions and the statement first, then the pieces in order (primitive triangles have area 1/2, additivity when gluing along an edge, rectangles and triangles); the full theorem for simple polygons is a later stage of its own.
+
+All questions are answered.

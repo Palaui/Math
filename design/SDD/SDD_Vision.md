@@ -34,4 +34,4 @@ Read on GitHub, in the private repository (answer 9 A). A public GitHub Pages si
 1. **The known theorem in 2D** (answer 10 A): the statement with its definitions, one complete written proof (triangulation into primitive triangles), its formalization in Lean, and Python code that checks the formula on many random lattice polygons. This stage also settles how every project is organized ([Adoption 1](SDD_Adoption.md#1-project-layout)).
 2. **A generalization**, later (answer 11 A): first a survey of the known generalizations (polygons with holes and non-simple polygons, other lattices, Reeve's theorem and Ehrhart polynomials in 3D and beyond) in a Concept; then a direction is chosen.
 
-What is still open: [CONCEPT_PickTheorem](../Concepts/CONCEPT_PickTheorem.md).
+Where these decisions come from: [CONCEPT_PickTheorem](../Concepts/done/CONCEPT_PickTheorem.md).
