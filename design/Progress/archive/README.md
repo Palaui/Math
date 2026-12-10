@@ -4,3 +4,4 @@ The Progress entries of every finished season, one file per season with a sectio
 
 | Season | Theme | Entries |
 |---|---|---|
+| [P 1](PROGRESS_P01.md) | The beginning: the workflow, Pick's theorem in 2D, the website | 16 |
