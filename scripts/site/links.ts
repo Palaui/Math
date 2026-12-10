@@ -3,15 +3,22 @@ import { posix } from 'node:path';
 export const REPOSITORY_URL = 'https://github.com/Palaui/Math';
 export const RELEASE_BRANCH = 'main';
 
-const SITE_PAGE = /^projects\/[^/]+\/theory\/[^/]+\.md$/;
+const SITE_PAGES = [
+  /^projects\/[^/]+\/README\.md$/,
+  /^projects\/[^/]+\/theory\/[^/]+\.md$/,
+  /^projects\/[^/]+\/lean\/.+\.lean$/,
+];
 const EXTERNAL = /^[a-z][a-z0-9+.-]*:/i;
 
 export function sitePathOf(sourcePath: string): string {
-  return sourcePath.replace(/\.md$/, '.html');
+  if (/^projects\/[^/]+\/README\.md$/.test(sourcePath)) {
+    return sourcePath.replace(/README\.md$/, 'index.html');
+  }
+  return sourcePath.replace(/\.(md|lean)$/, '.html');
 }
 
 export function isSitePage(sourcePath: string): boolean {
-  return SITE_PAGE.test(sourcePath);
+  return SITE_PAGES.some((pattern) => pattern.test(sourcePath));
 }
 
 export function rewriteHref(href: string, sourcePath: string): string {
