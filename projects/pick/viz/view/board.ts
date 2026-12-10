@@ -22,7 +22,6 @@ const COLOURS = {
 
 export interface BoardInput {
   readonly vertices: () => State['vertices'];
-  readonly onAdd: (point: Point) => void;
   readonly onMove: (index: number, point: Point) => void;
 }
 
@@ -75,8 +74,6 @@ export function attachBoardInput(svg: SVGSVGElement, input: BoardInput): void {
       svg.setPointerCapture(event.pointerId);
       svg.classList.add('dragging');
       event.preventDefault();
-    } else if (point) {
-      input.onAdd(point);
     }
   });
   svg.addEventListener('pointermove', (event) => {
@@ -87,8 +84,7 @@ export function attachBoardInput(svg: SVGSVGElement, input: BoardInput): void {
       return;
     }
     const hovered = pickedPoint(position);
-    svg.style.cursor =
-      vertexIndexAt(input.vertices(), hovered) >= 0 ? 'grab' : hovered ? 'pointer' : 'default';
+    svg.style.cursor = vertexIndexAt(input.vertices(), hovered) >= 0 ? 'grab' : 'default';
   });
   const stop = (): void => {
     dragged = -1;

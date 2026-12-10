@@ -429,13 +429,6 @@ a:hover {
   font-variant-numeric: tabular-nums;
 }
 
-.tool .buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-
 .tool .legend {
   display: grid;
   gap: 0.3rem;
@@ -503,18 +496,18 @@ a:hover {
   cursor: grabbing;
 }
 
-.tool .regular {
+.tool .new-polygon {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 0.75rem;
 }
 
-.tool .regular label {
+.tool .new-polygon label {
   color: var(--muted);
 }
 
-.tool .regular input {
+.tool .new-polygon input {
   width: 4rem;
   padding: 0.4rem 0.5rem;
   border: 1px solid var(--border-strong);
@@ -525,8 +518,7 @@ a:hover {
   font-variant-numeric: tabular-nums;
 }
 
-.tool .regular button,
-.tool .buttons button {
+.tool .new-polygon button {
   padding: 0.4rem 0.95rem;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-small);
@@ -536,8 +528,7 @@ a:hover {
   cursor: pointer;
 }
 
-.tool .regular button:hover,
-.tool .buttons button:hover {
+.tool .new-polygon button:hover {
   background: var(--surface-sunk);
 }
 

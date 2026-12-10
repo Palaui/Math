@@ -1,31 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { summarise } from '../../viz/core/presenter.ts';
-import {
-  analyse,
-  EXAMPLE_POLYGON,
-  gridPoints,
-  initialState,
-  reduce,
-} from '../../viz/core/state.ts';
+import { analyse, EXAMPLE_POLYGON, gridPoints, initialState } from '../../viz/core/state.ts';
 
 describe('reduce', () => {
-  it('adds vertices, ignores a repeated one, undoes and clears', () => {
-    const empty = reduce(initialState, { type: 'clear' });
-    const one = reduce(empty, { type: 'addVertex', point: { x: 1, y: 1 } });
-    const same = reduce(one, { type: 'addVertex', point: { x: 1, y: 1 } });
-    const two = reduce(same, { type: 'addVertex', point: { x: 3, y: 1 } });
-    expect(empty.vertices).toEqual([]);
-    expect(same).toBe(one);
-    expect(two.vertices).toHaveLength(2);
-    expect(reduce(two, { type: 'undo' }).vertices).toEqual(one.vertices);
-    expect(reduce(two, { type: 'example' }).vertices).toBe(EXAMPLE_POLYGON);
+  it('starts with the example polygon', () => {
+    expect(initialState.vertices).toBe(EXAMPLE_POLYGON);
   });
 });
 
 describe('analyse and summarise', () => {
   it('asks for more vertices first', () => {
     const summary = summarise(analyse([{ x: 0, y: 0 }]));
-    expect(summary.headline).toBe('Click lattice points to draw a polygon');
+    expect(summary.headline).toBe('A polygon needs at least 3 vertices');
     expect(summary.lines).toEqual(['1 of at least 3 vertices']);
   });
 
