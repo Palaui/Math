@@ -15,6 +15,13 @@ Written up with proofs in [theory/cubes.md](../../projects/pick/theory/cubes.md)
 - Marc's formula holds for every box and every one-cube-thick slab over a polyomino without holes, but not in general: an L two cubes high gives $\frac{11}{2}$ instead of $6$, a cube without a corner $\frac{25}{4}$ instead of $7$, a ring $7$ instead of $8$.
 - In every dimension, $V = \sum_p w(p) - \chi(P)$, where each lattice point's weight depends only on the cubes around it and $\chi$ is the Euler characteristic (Theorem 4). In the plane every boundary weight is $\frac12$, which is Pick's theorem; in space the weights take six values ($-\frac12, 0, \frac14, \frac12, \frac34, 1$), so three counts can't give the volume.
 
+### The survey (answer 24 A)
+Written up in [theory/generalizations.md](../../projects/pick/theory/generalizations.md), checked by `npm run pick:survey`:
+- In the plane, Pick's theorem holds with $-\chi$ for polygons with holes, scales by the determinant on other lattices, and is the same fact as the Ehrhart polynomial $L_P(t) = A t^2 + \frac{B}{2} t + 1$ with its reciprocity.
+- In space, Reeve's tetrahedra have four lattice points and any volume. Reeve's formula recovers the volume by counting again in $2P$; for a convex lattice polytope it follows from Ehrhart's theorem and reciprocity as $6V = L_P(2) - 2I - 3B + 3$.
+- Macdonald's solid angle sum gives the volume of every lattice polytope from weights at lattice points, but the weights are solid angles, which vary continuously. For unit cubes they are $\frac{k}{2^n}$, and the cube formula is exactly that sum with the Euler characteristic shared out among the points.
+- On polycubes (checked, not proved): the Ehrhart polynomial is $V t^3 + \frac{S}{2} t^2 + b t + \chi$; Reeve's formula always holds; reciprocity holds exactly for manifolds. The coefficient $b$ has no local description yet.
+
 ## Risks
 - Theorem 4 is close to a restatement of two counting identities; its interest is in what the weights look like, dimension by dimension.
 - A web search found nothing specific on polycubes; a proper look at the literature may find these results already known.
@@ -31,8 +38,14 @@ Written up with proofs in [theory/cubes.md](../../projects/pick/theory/cubes.md)
 - B *Generalizations*.
 - C Call it season 2 in the texts and leave the numbering as it is.
 
+**29. Which direction after the survey?**
+- A ⭐ The whole Ehrhart polynomial of a cube set from local weights: describe the coefficient $b$ (and in dimension $n$ every coefficient) as a sum over lattice points of weights that depend only on the cubes around them, as Theorem 4 does for the volume. First by computation, then with proofs.
+- B Reeve's formula: prove it for cube sets from the weights, then look for a proof for every lattice polyhedron through solid angles.
+- C Back to Lean first: the steps of the proof of Pick's theorem in the plane (answer 12 A), before generalizing further.
+- D Stay in the plane: polygons that cross themselves (winding numbers) and other weighted versions of Pick's theorem.
+
 ## Answered
 
-- **24 A**: the survey of the known generalizations comes next, with the cube results placed in it.
+- **24 A**: the survey of the known generalizations comes next, with the cube results placed in it. Done: [theory/generalizations.md](../../projects/pick/theory/generalizations.md).
 - **25 A**: season 3 is *Beyond the plane*: the generalizations of Pick's theorem, with the website's polish alongside.
 - Marc also asked for proofs that are easier to read: «crec que podem fer les demostracions més fàcils de llegir, separar la part computacional de la part estrictament de demostració i coses així» ([Interfaces 1](../SDD/SDD_Interfaces.md#1-written-proofs)).

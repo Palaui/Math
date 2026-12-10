@@ -13,6 +13,7 @@ describe('result boxes', () => {
     expect(blockStart('*Proof of Theorem 5.* Cut')).toEqual({ kind: 'proof' });
     expect(blockStart('*Idea.* Count twice.')).toEqual({ kind: 'idea' });
     expect(blockStart('*Computation.* The sum is')).toEqual({ kind: 'computation' });
+    expect(blockStart('*Remark.* So')).toEqual({ kind: 'remark' });
     expect(blockStart('The proof has three steps.')).toBeNull();
     expect(blockStart('**Lemma** without a number')).toBeNull();
   });
@@ -67,5 +68,17 @@ describe('idea and computation', () => {
     expect(computation).toBeGreaterThan(proof);
     expect(html.slice(computation, html.indexOf('<h2'))).toContain('<table>');
     expect(html.slice(proof, computation)).not.toContain('The sum.');
+  });
+});
+
+describe('remark', () => {
+  it('closes the statement before it', () => {
+    const { html } = renderMarkdown(
+      ['**Theorem 1 (Known).** A statement.', '*Remark.* A comment.'].join('\n\n'),
+      'projects/pick/theory/page.md',
+    );
+    const box = html.slice(html.indexOf('id="theorem-1"'), html.indexOf('class="remark"'));
+    expect(box).not.toContain('A comment.');
+    expect(html).toContain('class="remark"');
   });
 });

@@ -11,7 +11,8 @@ The formats the work is written in: how statements and proofs are written, the c
   - a proof longer than a few lines opens with its idea in one or two sentences (*Idea.*);
   - a long proof is cut into named steps, each with its own lemma;
   - the argument says what is computed and why it is enough; the computation itself (case lists, tables, algebra, counts by computer) goes after it, under *Computation.*, so the argument reads without it;
-  - a result that rests on a computer enumeration says so in its statement's proof, with the command that repeats it.
+  - a result that rests on a computer enumeration says so in its statement's proof, with the command that repeats it;
+  - comments between results open with *Remark.*, so they read apart from the proof or the statement before them.
 
 ## 2. Formal proofs
 - Every theorem is also formalized in **Lean 4 with Mathlib**, from the start (answers 5 A and 6 A; Marc: «A a més de codi lean»).

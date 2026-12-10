@@ -2,6 +2,11 @@
 
 Tracks [SDD_Modules](../SDD/SDD_Modules.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
+- **2026-12-10 · Modules 1 · Added** · #PR
+  - Changes: the survey of the known generalizations, `theory/generalizations.md`: polygons with holes and other lattices, Ehrhart polynomials and reciprocity (Pick's theorem in the plane is the same fact), Reeve's tetrahedra and formula, a derivation of $6V = L(2) - 2I - 3B + 3$ for convex polytopes, Macdonald's solid angle sums; the cube formula is the solid angle sum with the Euler characteristic shared out. `src/pick/ehrhart.py` with tests, `npm run pick:survey`; question 29 asks the direction
+  - Reason: answer 24 A
+  - Observations: on random polycubes the Ehrhart polynomial is $Vt^3 + \frac{S}{2}t^2 + bt + \chi$, Reeve's formula always holds and reciprocity holds exactly for the manifolds; the papers of Ehrhart and Macdonald were not read, their statements come from the later literature
+
 - **2026-12-10 · Modules 1 · Changed** · #28
   - Changes: Pick's interactive page has one button, *New polygon*, which draws a random simple lattice polygon with the asked number of vertices (3 to 12), each vertex a true corner; the vertices are dragged as before; clicking the lattice no longer adds vertices, and *Undo*, *Clear*, *Example* and the nearly regular polygon are gone
   - Reason: Marc: «canviar el sistema interactiu per a que tingui un sol botó i faci una figura vàlida aleatòria amb els vertexs demanats per l'usuari»

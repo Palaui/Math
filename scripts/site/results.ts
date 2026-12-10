@@ -5,10 +5,11 @@ const RESULT_PATTERN =
 const PROOF_PATTERN = /^\*Proof\b/;
 const IDEA_PATTERN = /^\*Idea\b/;
 const COMPUTATION_PATTERN = /^\*Computation\b/;
+const REMARK_PATTERN = /^\*Remark\b/;
 
 export type BlockStart =
   | { kind: 'definition' | 'result'; id: string }
-  | { kind: 'proof' | 'idea' | 'computation' }
+  | { kind: 'proof' | 'idea' | 'computation' | 'remark' }
   | null;
 
 export function blockStart(inlineSource: string): BlockStart {
@@ -23,6 +24,7 @@ export function blockStart(inlineSource: string): BlockStart {
   if (PROOF_PATTERN.test(inlineSource)) return { kind: 'proof' };
   if (IDEA_PATTERN.test(inlineSource)) return { kind: 'idea' };
   if (COMPUTATION_PATTERN.test(inlineSource)) return { kind: 'computation' };
+  if (REMARK_PATTERN.test(inlineSource)) return { kind: 'remark' };
   return null;
 }
 

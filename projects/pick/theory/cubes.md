@@ -28,7 +28,7 @@ $$V(P) = \sum_{p \in \mathbb{Z}^n} w(p) - \chi(P).$$
 *Computation.* Around an interior point $p$, a $d$-cell with vertex $p$ is chosen by $d$ of the $n$ directions and a sign for each, so there are $\binom{n}{d} 2^d$ of them, and
 $$e(p) = \sum_{d=0}^{n} \binom{n}{d} 2^d \cdot \frac{(-1)^d}{2^d} = \sum_{d=0}^{n} \binom{n}{d} (-1)^d = (1 - 1)^n = 0.$$
 
-So only the boundary points carry information beyond $I$, through their weights, and the Euler characteristic plays the part of the $-1$ in Pick's theorem.
+*Remark.* So only the boundary points carry information beyond $I$, through their weights, and the Euler characteristic plays the part of the $-1$ in Pick's theorem.
 
 ## In the plane: Pick again
 
