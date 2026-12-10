@@ -1,6 +1,6 @@
 # Concept: A clearer website, light and dark
 
-Status: `Exploring` · Started: 2026-12-10
+Status: `Accepted` · Started: 2026-12-10 · Accepted: 2026-12-10 → [Platforms 3.3–3.5](../../SDD/SDD_Platforms.md#33-look), [Modules 1](../../SDD/SDD_Modules.md#1-picks-theorem)
 
 ## Idea
 The website works but looks plain. It needs a light and a dark theme, and clearer looks that make it much easier to move around and to read. Marc: «hem de tenir tema clar i fosc, millores molt clarees estèticament que facin molt més fàcil la navegació i lectura, etc. Pots basar-te en projectes que ja tenim si vols com el de escacs, no cal que copiis, però si que et pots fer una idea».

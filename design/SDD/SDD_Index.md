@@ -8,7 +8,7 @@ Software Design Document for **Math**. How to write and reference these document
 A home for mathematical projects, each one exploring a theorem with its proofs, computations and generalizations, starting with Pick's theorem ([Vision 1.1](SDD_Vision.md#11-one-line-pitch)).
 
 ### 1.2 Current state
-Season 1 (*The beginning*) was released as P 0.2.0 on 2026-12-10: Pick's theorem in 2D is proved on paper, checked in Python and stated in Lean, and the website is on GitHub Pages. What each season brought: [VERSIONS.md](../../VERSIONS.md). Where to start reading: [START_HERE.md](../../START_HERE.md).
+Season 2 (*A clearer website*) was released as P 0.3.0 on 2026-12-10: the website has light and dark themes, a path and a table of contents on every page, results in boxes, a page per project with its Lean files, and Pick's interactive page lets the reader drag vertices. Season 1 (*The beginning*, P 0.2.0) proved Pick's theorem in 2D on paper, checked it in Python and stated it in Lean. What each season brought: [VERSIONS.md](../../VERSIONS.md). Where to start reading: [START_HERE.md](../../START_HERE.md).
 
 ## 2. Documents
 

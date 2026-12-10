@@ -6,7 +6,6 @@ Ideas being explored before they become part of the SDD. How to write them: [DES
 
 | Concept | Status | Summary |
 |---|---|---|
-| [A clearer website](CONCEPT_WebsiteLook.md) | Exploring | Light and dark themes, a reading style, navigation, how results are shown |
 
 ## Done
 
@@ -16,3 +15,4 @@ Accepted concepts, kept in [`done/`](done/) for the reasons behind them. What th
 |---|---|---|
 | [Pick's theorem](done/CONCEPT_PickTheorem.md) | Accepted | The first project, Pick's theorem in 2D, and how every project is organized |
 | [Website](done/CONCEPT_Website.md) | Accepted | A site on GitHub Pages: the proofs typeset, the visualizations, updated on every release |
+| [A clearer website](done/CONCEPT_WebsiteLook.md) | Accepted | Light and dark themes, a reading style, navigation, results in boxes, project and Lean pages |
