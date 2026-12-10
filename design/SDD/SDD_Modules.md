@@ -4,6 +4,12 @@ Reference name: `Modules`. Progress: [PROGRESS_Modules](../Progress/PROGRESS_Mod
 
 The mathematical projects the repository holds (Pick's theorem first), and what each one contains: statements, proofs, computations, generalizations.
 
+**How published pages are written** (everything under `projects/` that becomes the website: project READMEs and theory pages). Marc: «Tot i que aquesta és una web personal, les dades han de ser professionals i acurades».
+- They read as mathematics, not as a work log: no names of people working on the project, no answer or question numbers, no links to the Concepts, the SDD or Progress, no status tables.
+- Only what is proved, or cited from the literature, is stated as a result; what is only checked by computation is a *Conjecture*. A guess that turned out false is not stated as a question; what remains true is stated instead (for example, that no formula of that shape exists).
+- The project page opens with what the project is, then its contents in reading order, its main results and how they are verified. The theory pages follow that reading order: the theorem, what is known, then the new results.
+- Open mathematical problems may close a page under *Open problems*; what to work on next belongs in the Concepts.
+
 ## 1. Pick's theorem
 - Folder: `projects/pick/` ([Adoption 1](SDD_Adoption.md#1-project-layout)).
 - **Stage 1, the theorem in 2D** (answer 10 A): for a simple polygon with lattice vertices, $A = I + \frac{B}{2} - 1$. It holds the definitions and the statement, one complete proof by triangulation into primitive triangles, its Lean formalization, and Python code that checks the formula on many random lattice polygons.

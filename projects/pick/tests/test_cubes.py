@@ -1,3 +1,4 @@
+from collections import Counter
 from fractions import Fraction
 
 from pick.check_cubes import identity_failures
@@ -6,6 +7,7 @@ from pick.cubes import (
     boundary_weight_census,
     box,
     euler_characteristic,
+    lattice_points,
     point_kind,
     three_count_formula,
     weight,
@@ -89,3 +91,28 @@ def test_three_count_formula_fails_at_concave_edges_corners_and_holes() -> None:
     assert three_count_formula(L_PRISM) == Fraction(11, 2)
     assert three_count_formula(CUBE_WITHOUT_CORNER) == Fraction(25, 4)
     assert three_count_formula(RING) == 7
+
+
+def test_four_boxes_leave_one_linear_formula_and_the_l_breaks_it() -> None:
+    def counts(cubes: CubeSet) -> tuple[int, int, int]:
+        kinds = Counter(point_kind(point, cubes) for point in lattice_points(cubes))
+        return kinds["interior"], kinds["face"], kinds["edge"]
+
+    assert [counts(box(*sizes)) for sizes in ((1, 1, 1), (2, 1, 1), (2, 2, 1), (2, 2, 2))] == [
+        (0, 0, 8),
+        (0, 0, 12),
+        (0, 2, 16),
+        (1, 6, 20),
+    ]
+    edge_weight = Fraction(2 - 1, 12 - 8)
+    constant = 1 - 8 * edge_weight
+    face_weight = (4 - 16 * edge_weight - constant) / 2
+    interior_weight = 8 - 6 * face_weight - 20 * edge_weight - constant
+    assert (interior_weight, face_weight, edge_weight, constant) == (
+        1,
+        Fraction(1, 2),
+        Fraction(1, 4),
+        -1,
+    )
+    assert counts(L_PRISM) == (0, 2, 22)
+    assert three_count_formula(L_PRISM) == Fraction(11, 2)
