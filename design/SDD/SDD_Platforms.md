@@ -38,4 +38,4 @@ On every release: a merge into `main` builds the site and publishes it, so the s
 - Each Lean file of a project is a page of the site, highlighted, with a link to the file on GitHub; written results link to these pages (answer 21 A, Marc: «afegim el lean també a la web en cada projecte»).
 
 ### 3.5 Results
-Definitions, lemmas, propositions and theorems sit in boxes, with one tint for definitions and another for results; each proof has a thin rule at its left and ends in its square; each of them has its own link, such as `#lemma-7` (answer 20 A).
+Definitions, lemmas, propositions and theorems sit in boxes, with one tint for definitions and another for results; each proof has a thin rule at its left and ends in its square, written in the text ($\square$) so it shows on GitHub too; each of them has its own link, such as `#lemma-7` (answer 20 A).

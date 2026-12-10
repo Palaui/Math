@@ -2,6 +2,11 @@
 
 Tracks [SDD_Platforms](../SDD/SDD_Platforms.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
+- **2026-12-10 · Platforms 3.5 · Done** · #19
+  - Changes: on the site, each definition sits in a tinted box and each lemma, proposition and theorem in another, with its own link (`#lemma-7`) shown on hover and highlighted when followed; each proof has a thin rule at its left
+  - Reason: answer 20 A
+  - Observations: the boxes come from the labels the theory pages already use (`**Lemma 7.**`, `*Proof.*`), so the Markdown stays as it reads on GitHub; the square ending a proof stays in the text
+
 - **2026-12-10 · Platforms 3.3–3.4 · Done** · #17
   - Changes: light and dark themes, following the device, with an *Auto*, *Light*, *Dark* switch in a header that stays at the top with the page's path; a serif reading face, a narrower measure, quieter tables and code; the interactive page shares the header and its lattice follows the theme
   - Reason: answers 17 A, 18 A, 19 A, 22 A

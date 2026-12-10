@@ -542,3 +542,51 @@ a:hover {
 .tool .buttons button:hover {
   background: var(--surface-sunk);
 }
+
+.reading .box {
+  position: relative;
+  margin: 1.25rem 0;
+  padding: 0.9rem 1.15rem 0.1rem;
+  border: 1px solid;
+  border-radius: var(--radius-small);
+}
+
+.reading .box.definition {
+  border-color: var(--definition-border);
+  background: var(--definition-background);
+}
+
+.reading .box.result {
+  border-color: var(--result-border);
+  background: var(--result-background);
+}
+
+.reading .box .anchor {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.75rem;
+  color: var(--faint);
+  font-family: var(--interface-font);
+  font-size: 0.9rem;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.reading .box:hover .anchor,
+.reading .box .anchor:focus-visible,
+.reading .box:target .anchor {
+  opacity: 1;
+}
+
+.reading .box:target {
+  box-shadow:
+    0 0 0 2px var(--accent-soft),
+    0 0 0 1px var(--accent);
+}
+
+.reading .proof {
+  margin: 1rem 0 1.5rem;
+  padding: 0.1rem 0 0.1rem 1.1rem;
+  border-left: 2px solid var(--border-strong);
+}
