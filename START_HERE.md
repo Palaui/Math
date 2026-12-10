@@ -40,7 +40,7 @@ AI agents also read [CLAUDE.md](CLAUDE.md).
 
 | Command | What it gives |
 |---|---|
-| `npm run dev` | The project at localhost with live reload |
+| `npm run dev` | The interactive pages at localhost with live reload |
 | `npm test` | Every Vitest test |
 | `npm run lint` · `npm run typecheck` · `npm run build` | The checks every PR passes |
 
@@ -53,7 +53,7 @@ README.md            Tools, commands, folders, git hooks
 ARCHITECTURE.md      How the code is built
 CODE_GUIDELINES.md   How changes are made
 CLAUDE.md            Rules for AI agents
-src/                 The code, by layers (see ARCHITECTURE.md)
+projects/            The mathematical projects (see design/SDD/SDD_Adoption.md)
 tests/               Vitest tests, mirroring src/
 scripts/             Development scripts and git hook checks
 design/SDD/          What the project is

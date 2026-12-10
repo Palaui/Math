@@ -36,7 +36,7 @@
   },
   "overrides": [
     {
-      "includes": ["src/core/**"],
+      "includes": ["projects/*/viz/core/**"],
       "linter": {
         "rules": {
           "style": {
@@ -62,27 +62,7 @@
       }
     },
     {
-      "includes": ["src/content/**"],
-      "linter": {
-        "rules": {
-          "style": {
-            "noRestrictedImports": {
-              "level": "error",
-              "options": {
-                "patterns": [
-                  {
-                    "group": ["**/view/**", "**/ui/**", "**/platform/**", "**/app/**"],
-                    "message": "content is data: it may only use core (see ARCHITECTURE.md)"
-                  }
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "includes": ["src/view/**"],
+      "includes": ["projects/*/viz/view/**"],
       "linter": {
         "rules": {
           "style": {
@@ -93,46 +73,6 @@
                   {
                     "group": ["**/ui/**"],
                     "message": "view only renders state: it must not depend on the ui (see ARCHITECTURE.md)"
-                  }
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "includes": ["src/ui/**"],
-      "linter": {
-        "rules": {
-          "style": {
-            "noRestrictedImports": {
-              "level": "error",
-              "options": {
-                "patterns": [
-                  {
-                    "group": ["**/view/**"],
-                    "message": "ui talks to the view only through core state and actions (see ARCHITECTURE.md)"
-                  }
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "includes": ["src/platform/**"],
-      "linter": {
-        "rules": {
-          "style": {
-            "noRestrictedImports": {
-              "level": "error",
-              "options": {
-                "patterns": [
-                  {
-                    "group": ["**/view/**", "**/ui/**"],
-                    "message": "platform adapts the device: it must not depend on the view or the ui (see ARCHITECTURE.md)"
                   }
                 ]
               }

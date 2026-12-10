@@ -30,16 +30,17 @@ Exact versions are pinned in `package-lock.json`, `uv.lock`, `lean-toolchain` an
 npm install        # dependencies and git hooks (first time, or when they change)
 uv sync            # Python and its packages, in .venv/
 lake exe cache get # Mathlib, already compiled, in .lake/ (about 7 GB; needs elan installed)
-npm run dev        # the project at http://localhost:5173 with live reload
+npm run dev        # interactive pages at http://localhost:5173/Math/projects/<name>/viz/ with live reload
 ```
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Dev server with instant reload |
-| `npm run build` | Type-checks and builds into `dist/` |
-| `npm run preview` | Serves `dist/` locally to test the build |
+| `npm run dev` | Dev server for the interactive pages, with instant reload |
+| `npm run build` | Type-checks everything, then builds the website into `dist/` |
+| `npm run build:site` | Builds the website only (what the Pages workflow runs) |
+| `npm run preview` | Serves the built website at http://localhost:4173/Math/ |
 | `npm test` | Runs all tests once (Vitest and pytest) |
 | `npm run test:watch` | Reruns tests on every change |
 | `npm run typecheck` | Type-checks the TypeScript (tsc) and the Python (Pyright), and builds the Lean proofs (`lake build`) |
@@ -51,7 +52,8 @@ npm run dev        # the project at http://localhost:5173 with live reload
 ## Project structure
 
 ```
-src/              The code, by layers (see ARCHITECTURE.md)
+projects/         The mathematical projects: theory, Lean, Python, interactive pages
+scripts/site/     The website generator (Markdown with KaTeX to HTML)
 tests/            Vitest tests (see tests/README.md)
 design/           Concepts (ideas), SDD (what the project is), Progress (what's done and decided), Playtests
 scripts/          Development scripts and git hook checks, run directly by Node

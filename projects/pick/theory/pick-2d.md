@@ -4,21 +4,25 @@ The statement, its definitions, and a complete proof by triangulation into primi
 
 ## Definitions
 
-**Definition 1 (lattice point).** A *lattice point* is a point of $\mathbb{Z}^2$.
+**Definition 1 (lattice point).** A *lattice point* is a point of $\mathbb{Z}^2$. Lean: [`Pick.latticePoints`](../lean/Pick/Basic.lean).
 
-**Definition 2 (lattice polygon).** A *lattice polygon* is a simple polygon (its boundary is a closed polygonal curve that doesn't cross or touch itself) whose vertices are lattice points. "Polygon" means the closed region: the boundary together with the bounded region it encloses.
+**Definition 2 (lattice polygon).** A *lattice polygon* is a simple polygon (its boundary is a closed polygonal curve that doesn't cross or touch itself) whose vertices are lattice points. "Polygon" means the closed region: the boundary together with the bounded region it encloses. Lean: [`Pick.LatticePolygon`](../lean/Pick/Basic.lean).
 
 **Definition 3 ($I$, $B$, $A$).** For a lattice polygon $P$:
 - $I(P)$ is the number of lattice points in the interior of $P$;
 - $B(P)$ is the number of lattice points on the boundary of $P$, vertices included;
 - $A(P)$ is the area of $P$.
 
+Lean: [`LatticePolygon.interiorCount`, `boundaryCount`, `area`](../lean/Pick/Basic.lean).
+
 **Definition 4 (primitive triangle).** A lattice triangle is *primitive* when its only lattice points are its three vertices: $I = 0$ and $B = 3$.
 
 ## Statement
 
 **Theorem 5 (Pick, 1899).** For every lattice polygon $P$,
-$$A(P) = I(P) + \frac{B(P)}{2} - 1.$$
+$A(P) = I(P) + \frac{B(P)}{2} - 1.$
+
+Lean: [`Pick.PickTheorem`](../lean/Pick/Basic.lean), stated, not yet proved.
 
 ## Proof
 
@@ -80,14 +84,14 @@ $$A(P) = \sum_{i=1}^{t} A(T_i) = \frac{t}{2} = \frac{2I + B - 2}{2} = I + \frac{
 
 ## In Lean
 
-The definitions and the statement are in `projects/pick/lean/Pick/Basic.lean`. The proof comes in steps (answer 12 A).
+The definitions and the statement are in [`projects/pick/lean/Pick/Basic.lean`](../lean/Pick/Basic.lean). The proof comes in steps (answer 12 A).
 
 | Here | In Lean |
 |---|---|
-| Definition 1, lattice points | `Pick.latticePoints`, the image of `Pick.toPlane : ℤ × ℤ → ℝ × ℝ` |
-| Definition 2, lattice polygon | `Pick.LatticePolygon` |
+| Definition 1, lattice points | [`Pick.latticePoints`](../lean/Pick/Basic.lean), the image of `Pick.toPlane : ℤ × ℤ → ℝ × ℝ` |
+| Definition 2, lattice polygon | [`Pick.LatticePolygon`](../lean/Pick/Basic.lean) |
 | Definition 3, $A$, $I$, $B$ | `LatticePolygon.area`, `LatticePolygon.interiorCount`, `LatticePolygon.boundaryCount` |
-| Theorem 5, the statement | `Pick.PickTheorem` (a `Prop`, not yet proved) |
+| Theorem 5, the statement | [`Pick.PickTheorem`](../lean/Pick/Basic.lean) (a `Prop`, not yet proved) |
 
 How Definition 2 is written in Lean, since Mathlib has no simple polygons:
 - The vertices are `vertex : Fin n → ℤ × ℤ` with $n \ge 3$; edge $i$ is the segment from `vertex i` to the next vertex, `vertex (finRotate n i)`.

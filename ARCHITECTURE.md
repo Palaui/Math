@@ -67,13 +67,10 @@ Code is organized by **systems** (accounts, inventory, travel…), each in its o
 ## Folders
 
 ```
-src/
-  core/        pure logic, one folder or file per system
-  content/     data and texts
-  view/        rendering
-  ui/          HTML/CSS
-  platform/    storage, audio, network, lifecycle
-  app/         wiring
-  main.ts
-tests/         Vitest, mirroring src/ (see tests/README.md)
+projects/<name>/viz/   an interactive page: index.html, core/ (pure logic), view/ (rendering)
+projects/<name>/tests/ its Vitest tests, next to the project's pytest tests
+scripts/               tooling, the git hook checks, the website generator (scripts/site/)
+tests/                 Vitest tests of the tooling and of the documents (see tests/README.md)
 ```
+
+The website ([Platforms 3](design/SDD/SDD_Platforms.md#3-website)) is built by `scripts/build-site.ts`: Vite bundles every `projects/*/viz/index.html`, and the theory Markdown is rendered with markdown-it and KaTeX. `.github/workflows/pages.yml` publishes it on every push to `main`.
