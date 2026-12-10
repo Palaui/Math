@@ -96,6 +96,7 @@ async function main(): Promise<void> {
   } else {
     mkdirSync(OUTPUT, { recursive: true });
   }
+  cpSync('site/style.css', join(OUTPUT, 'site.css'));
   cpSync('node_modules/katex/dist/katex.min.css', join(OUTPUT, 'katex/katex.min.css'));
   cpSync('node_modules/katex/dist/fonts', join(OUTPUT, 'katex/fonts'), { recursive: true });
   const projects = projectNames().map(projectEntry);
