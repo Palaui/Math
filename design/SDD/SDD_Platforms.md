@@ -36,6 +36,13 @@ On every release: a merge into `main` builds the site and publishes it, so the s
 - Theory pages have a table of contents: beside the text on wide screens, marking the section being read; behind a button on a phone (answer 19 A).
 - Each project has its own page: what it is, where it stands, and links to its theory pages, its interactive page, its Lean files and its code; the home page shows one card per project leading there (answer 21 A).
 - Each Lean file of a project is a page of the site, highlighted, with a link to the file on GitHub; written results link to these pages (answer 21 A, Marc: «afegim el lean també a la web en cada projecte»).
+- **Back**: every page but the home page has a back button at the top left of the header that names the level above and leads there (*‹ Pick's theorem*, *‹ Math*). On wide screens the path stays beside it; on a phone the back button takes the path's place (answer 27 A, Marc: «un sistema per anar enrere (Back) més clar»).
+- **Previous and next**: each theory page ends with links to the previous and the next theory page of its project, in the order the project page lists them (answer 28 A).
 
 ### 3.5 Results
 Definitions, lemmas, propositions and theorems sit in boxes, with one tint for definitions and another for results; each proof has a thin rule at its left and ends in its square, written in the text ($\square$) so it shows on GitHub too; each of them has its own link, such as `#lemma-7` (answer 20 A).
+
+The computational parts of a proof sit in their own box, apart from the argument ([Interfaces 1](SDD_Interfaces.md#1-written-proofs)).
+
+### 3.6 Buttons
+Every button has an icon and a short label and is at least 44 pixels tall. The main action of a group is filled with the accent colour and the others are outlined; pressed, focused and disabled states are clearly different (answer 26 A, Marc: «botons més clars»).

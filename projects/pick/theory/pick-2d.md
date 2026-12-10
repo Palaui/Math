@@ -34,6 +34,8 @@ The proof has three steps. Lemma 6 cuts $P$ into primitive triangles. Lemma 7 sh
 1. any two triangles meet in nothing, in a common vertex, or in a common full edge;
 2. every lattice point of $P$ is a vertex of some $T_i$, and lies on no $T_i$ except as one of its vertices.
 
+*Idea.* Cut $P$ along diagonals into triangles, then make every remaining lattice point a vertex by splitting the triangle or the edge it lies in.
+
 *Proof.* Every simple polygon with $n \ge 4$ vertices has a diagonal that lies inside it (Meisters' two ears theorem). Cutting along it gives two simple polygons with fewer vertices. Repeating this ends with a triangulation of $P$ into triangles whose vertices are vertices of $P$, hence lattice triangles, satisfying condition 1.
 
 While some lattice point $p$ of $P$ is not yet a vertex of the triangulation, refine it:
@@ -45,6 +47,8 @@ Each refinement keeps condition 1 and makes one more lattice point a vertex. $P$
 ### Step 2: the area of a primitive triangle
 
 **Lemma 7.** Every primitive triangle has area $\tfrac12$.
+
+*Idea.* The parallelogram spanned by two edges of the triangle holds no lattice points but its corners. So those two edges generate the whole lattice, and their determinant is $\pm 1$.
 
 *Proof.* Translating by a lattice vector maps lattice points to lattice points and keeps areas, so we may take the vertices to be $0$, $u$, $v$, with $u, v \in \mathbb{Z}^2$ linearly independent. Let $M = (u \; v)$ be the integer matrix with columns $u$ and $v$. Then the area is $\tfrac12 \lvert \det M \rvert$.
 
@@ -60,18 +64,19 @@ So every lattice point is an integer combination of $u$ and $v$. Applied to $e_1
 
 **Lemma 8.** A triangulation as in Lemma 6 has exactly $t = 2 I(P) + B(P) - 2$ triangles.
 
-*Proof.* Add up the angles of all the triangles in two ways.
+*Idea.* Add up the angles of all the triangles in two ways: triangle by triangle, and lattice point by lattice point.
 
-Each triangle has angles summing to $\pi$, so the total is $t \pi$.
+*Proof.* Each triangle has angles summing to $\pi$, so the total is $t \pi$.
 
 Now group the angles by the vertex they sit at. By Lemma 6, the vertices of the triangles are exactly the lattice points of $P$, and around each of them the triangles fill the part of $P$ near that point without overlapping:
 - around an **interior** lattice point, the angles fill a full turn: $2\pi$;
 - around a **boundary** lattice point that is not a vertex of $P$, they fill a straight angle: $\pi$;
 - around a **vertex** of $P$, they fill the interior angle of $P$ at that vertex.
 
-Let $n$ be the number of vertices of $P$. The interior angles of a simple polygon with $n$ vertices add up to $(n - 2)\pi$, and $P$ has $B - n$ boundary lattice points that are not vertices. The total is therefore
+Added over all lattice points this gives $\pi (2I + B - 2)$ (computed below). Comparing the two totals gives $t = 2I + B - 2$. $\square$
+
+*Computation.* Let $n$ be the number of vertices of $P$. The interior angles of a simple polygon with $n$ vertices add up to $(n - 2)\pi$, and $P$ has $B - n$ boundary lattice points that are not vertices. The total is
 $$2\pi I + \pi (B - n) + (n - 2)\pi = \pi (2I + B - 2).$$
-Comparing the two totals gives $t = 2I + B - 2$. $\square$
 
 ### Conclusion
 

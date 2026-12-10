@@ -38,7 +38,7 @@ const THEME_LABELS = { auto: 'Auto', light: 'Light', dark: 'Dark' } as const;
 export function themeSwitchHtml(): string {
   const buttons = (Object.keys(THEME_LABELS) as (keyof typeof THEME_LABELS)[]).map(
     (choice) =>
-      `<button type="button" data-theme-choice="${choice}" aria-pressed="${choice === 'auto'}" title="${THEME_LABELS[choice]} theme" aria-label="${THEME_LABELS[choice]} theme">${ICONS[choice]}</button>`,
+      `<button type="button" data-theme-choice="${choice}" aria-pressed="${choice === 'auto'}" title="${THEME_LABELS[choice]} theme" aria-label="${THEME_LABELS[choice]} theme">${ICONS[choice]}<span class="theme-label" aria-hidden="true">${THEME_LABELS[choice]}</span></button>`,
   );
   return `<div class="theme-switch" role="group" aria-label="Theme">${buttons.join('')}</div>`;
 }
@@ -72,8 +72,25 @@ ${rest}
 </article></div>`;
 }
 
+const BACK_ICON =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>';
+
+export function parentCrumb(crumbs: Crumb[]): Crumb | undefined {
+  return crumbs
+    .slice(0, -1)
+    .reverse()
+    .find((crumb) => crumb.href);
+}
+
+export function backHtml(crumbs: Crumb[]): string {
+  const parent = parentCrumb(crumbs);
+  if (!parent?.href) return '';
+  const label = escapeHtml(parent.label);
+  return `<a class="button back" href="${parent.href}" aria-label="Back to ${label}">${BACK_ICON}<span class="back-label">${label}</span></a>`;
+}
+
 export function headerHtml(crumbs: Crumb[]): string {
-  return `<header class="site-header"><div class="site-header-inner">${crumbsHtml(crumbs)}${themeSwitchHtml()}</div></header>`;
+  return `<header class="site-header"><div class="site-header-inner"><div class="header-start">${backHtml(crumbs)}${crumbsHtml(crumbs)}</div>${themeSwitchHtml()}</div></header>`;
 }
 
 export function pageHtml(frame: PageFrame): string {

@@ -1,7 +1,15 @@
 import packageInfo from '../../../../package.json';
 import { summarise } from '../core/presenter.ts';
+import { randomSimplePolygon } from '../core/random.ts';
 import { clampVertexCount } from '../core/regular.ts';
-import { type Action, analyse, initialState, reduce, type State } from '../core/state.ts';
+import {
+  type Action,
+  analyse,
+  GRID_AREA,
+  initialState,
+  reduce,
+  type State,
+} from '../core/state.ts';
 import { attachBoardInput, renderBoard } from './board.ts';
 
 function required<T extends Element>(selector: string): T {
@@ -39,21 +47,15 @@ function render(): void {
 
 attachBoardInput(board, {
   vertices: () => state.vertices,
-  onAdd: (point) => dispatch({ type: 'addVertex', point }),
   onMove: (index, point) => dispatch({ type: 'moveVertex', index, point }),
 });
 
-required<HTMLFormElement>('#regular').addEventListener('submit', (event) => {
+required<HTMLFormElement>('#new-polygon').addEventListener('submit', (event) => {
   event.preventDefault();
   const count = clampVertexCount(vertexCount.valueAsNumber);
   vertexCount.value = String(count);
-  dispatch({ type: 'regular', count });
+  dispatch({ type: 'newPolygon', vertices: randomSimplePolygon(count, GRID_AREA, Math.random) });
 });
-required<HTMLButtonElement>('#undo').addEventListener('click', () => dispatch({ type: 'undo' }));
-required<HTMLButtonElement>('#clear').addEventListener('click', () => dispatch({ type: 'clear' }));
-required<HTMLButtonElement>('#example').addEventListener('click', () =>
-  dispatch({ type: 'example' }),
-);
 required<HTMLElement>('#version').textContent = `${packageInfo.phase} ${packageInfo.version}`;
 
 render();

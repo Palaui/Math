@@ -13,14 +13,14 @@ export function summarise(analysis: Analysis): Summary {
   switch (analysis.kind) {
     case 'tooFewVertices':
       return {
-        headline: 'Click lattice points to draw a polygon',
+        headline: 'A polygon needs at least 3 vertices',
         lines: [`${analysis.vertexCount} of at least 3 vertices`],
       };
     case 'notSimple':
       return {
         headline: 'The polygon crosses or touches itself',
         lines: [
-          "Pick's theorem is about simple polygons: undo the last vertex, or keep adding vertices until it closes cleanly",
+          "Pick's theorem is about simple polygons: drag a vertex back, or draw a new polygon",
         ],
       };
     case 'polygon': {

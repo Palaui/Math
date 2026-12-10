@@ -6,7 +6,19 @@ import {
   MIN_VERTEX_COUNT,
   nearlyRegularPolygon,
 } from '../../viz/core/regular.ts';
-import { analyse, GRID_CIRCLE, initialState, onGrid, reduce } from '../../viz/core/state.ts';
+import {
+  analyse,
+  GRID_HEIGHT,
+  GRID_WIDTH,
+  initialState,
+  onGrid,
+  reduce,
+} from '../../viz/core/state.ts';
+
+const GRID_CIRCLE = {
+  centre: { x: GRID_WIDTH / 2, y: GRID_HEIGHT / 2 },
+  radius: GRID_HEIGHT / 2 - 0.5,
+};
 
 describe('nearly regular polygon', () => {
   it('puts each vertex on the lattice point nearest the circle', () => {
@@ -53,7 +65,8 @@ describe('moving a vertex', () => {
     expect(reduce(start, { type: 'moveVertex', index: 9, point: { x: 0, y: 0 } })).toBe(start);
   });
 
-  it('draws the nearly regular polygon from the action', () => {
-    expect(reduce(initialState, { type: 'regular', count: 6 }).vertices).toHaveLength(6);
+  it('replaces the polygon with a new one', () => {
+    const vertices = nearlyRegularPolygon(6, GRID_CIRCLE);
+    expect(reduce(initialState, { type: 'newPolygon', vertices }).vertices).toBe(vertices);
   });
 });
