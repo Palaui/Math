@@ -2,7 +2,7 @@
 
 Tracks [SDD_Modules](../SDD/SDD_Modules.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
-- **2026-12-10 · Modules 1 · Changed** · #PR
+- **2026-12-10 · Modules 1 · Changed** · #38
   - Changes: the published pages are reviewed and reorganized. The project page now opens with what the project is, its contents in reading order, its main results and how they are verified; the status table is gone. The reading order is the theorem, the known generalizations, then the cube pages. Names, answer numbers, links to design documents and *Open questions* pointing at the Concept are removed from every page. In `cubes.md` the three-count formula is no longer posed as a question: Proposition 9 now proves that no formula $V = aI + bF + cE + d$ holds for every polycube (four boxes fix the coefficients, the L breaks them), with a test. In `generalizations.md`, Proposition 12 now states only what is proved, with its proofs, and the remaining half becomes Conjecture 13. The rule is written in this SDD
   - Reason: Marc: «Tot i que aquesta és una web personal, les dades han de ser professionals i acurades… Fem un repàs de la info que tenim i posem-la bé bé a lloc i organitzada»
 
