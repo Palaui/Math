@@ -41,11 +41,7 @@ Written up with proofs in [theory/cube-reeve.md](../../projects/pick/theory/cube
 
 ## Open questions
 
-**31. How do we extend beyond cube sets?** (Marc: «després intentarem ampliar»)
-- A ⭐ Unions of lattice simplices from the standard triangulation of the cubes (each cube cut into $n!$ simplices along its diagonal): sloped faces appear, every tile still has volume $\frac{1}{n!}$, and the cell count, the local weights and the volume formulas should carry over with new local weights.
-- B All lattice polyhedra in space: weights from the solid angles and the local shape at each lattice point, aiming at a local form of Reeve's formula for any polyhedron, Reeve's tetrahedra included.
-- C Other tiles that fill space: unions of lattice parallelepipeds, or of the cells of other lattices (the hexagonal one in the plane, the face-centred cubic in space).
-- D Finish the open parts first: reciprocity for manifolds in every dimension, and whether a cube set that is not a manifold can be locally flat.
+None at the moment.
 
 ## Answered
 
@@ -54,3 +50,4 @@ Written up with proofs in [theory/cube-reeve.md](../../projects/pick/theory/cube
 - Marc also asked for proofs that are easier to read: «crec que podem fer les demostracions més fàcils de llegir, separar la part computacional de la part estrictament de demostració i coses així» ([Interfaces 1](../SDD/SDD_Interfaces.md#1-written-proofs)).
 - **29 A**: the whole Ehrhart polynomial of a cube set from local weights. Done: [theory/cube-ehrhart.md](../../projects/pick/theory/cube-ehrhart.md).
 - **30 A**: first finish what is known, Reeve's and Macdonald's formulas for cube sets, then try to extend (Marc: «primer acabem el que ja se sap, després intentarem ampliar»). Done: [theory/cube-reeve.md](../../projects/pick/theory/cube-reeve.md).
+- **31 A**: extend to unions of the simplices of the standard triangulation of the cubes, but only after the current pages are corrected (Marc: «31 A suposo, però esperem a corregir el que tenim ara»).

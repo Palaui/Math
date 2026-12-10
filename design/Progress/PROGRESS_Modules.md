@@ -2,6 +2,15 @@
 
 Tracks [SDD_Modules](../SDD/SDD_Modules.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
+- **2026-12-10 · Modules 1 · Changed** · #PR
+  - Changes: the published pages keep only the essentials and no longer report computer checks:
+    - every *Verification* section, `npm run` command and count of random examples is gone;
+    - the finite case analyses (Propositions 7 of *Unit cubes* and 11 of the Ehrhart page) are named as such;
+    - removed: the three-count formula for boxes and slabs (Corollary 8 of *Unit cubes*; Proposition 9 is now Proposition 8), the restatement Proposition 12 and Conjecture 13 of the survey (replaced by one paragraph pointing to the cube pages, the converse kept as an open problem), the examples table of the Ehrhart page (only the pinched pair stays), the one-dilate formula of the Reeve page (dimension 4 is now Corollary 7), and the tetrahedron remark;
+    - the project page ends in *Formalization and code*; the code table and the commands move to `projects/pick/src/README.md`, which is not published;
+    - question 31 answered (31 A, after this correction)
+  - Reason: Marc: «el fet de que haguem fet check amb x casos, no demostra res… crec que és millor donar la informació essencial, a vegades, menys informació és més fàcil de llegir»
+
 - **2026-12-10 · Modules 1 · Changed** · #40
   - Changes: links between theory pages read as the page's title instead of a file name (*Unit cubes*, not `cubes.md`), and references to one result link straight to its box (`cubes.html#theorem-4`); 140 internal links and anchors checked. Links to code keep their file names
   - Reason: Marc: «preferiria que quedés més com una web, entenc que hi ha casos que necessitem fer links com a tal, però no sempre»

@@ -2,7 +2,7 @@
 
 A solid made of unit lattice cubes has a volume formula in the spirit of Pick's theorem, in every dimension: each lattice point gets a weight that depends only on the cubes around it, and the volume is the sum of the weights minus the Euler characteristic (Theorem 4). Interior points weigh $1$ and points outside weigh $0$.
 
-In the plane every boundary point weighs $\tfrac12$, except where two squares touch only at a corner, and the formula is Pick's theorem, holes included (Corollary 6). In space the boundary weights take six different values (Proposition 7). This is why no formula in the numbers of interior, face and edge points can give the volume of every polycube (Proposition 9), even though one does for boxes (Corollary 8).
+In the plane every boundary point weighs $\tfrac12$, except where two squares touch only at a corner, and the formula is Pick's theorem, holes included (Corollary 6). In space the boundary weights take six different values (Proposition 7). This is why no formula in the numbers of interior, face and edge points can give the volume of every polycube (Proposition 8).
 
 ## Definitions
 
@@ -53,7 +53,7 @@ $$e(p) = \sum_{d=0}^{n} \binom{n}{d} 2^d \cdot \frac{(-1)^d}{2^d} = \sum_{d=0}^{
 
 **Proposition 7.** In $\mathbb{R}^3$ the weights of the $254$ boundary configurations take exactly the values $-\tfrac12, 0, \tfrac14, \tfrac12, \tfrac34, 1$.
 
-*Proof.* The weight of a point depends only on which of the eight cubes around it belong to $P$. Leaving out the empty and the full choice, there are $2^8 - 2 = 254$ boundary configurations; the proof is a computer enumeration of all of them, `boundary_weight_census` in [`cubes.py`](../src/pick/cubes.py), repeated by `npm run pick:cubes`. $\square$
+*Proof.* The weight of a point depends only on which of the eight cubes around it belong to $P$. Leaving out the empty and the full choice, there are $2^8 - 2 = 254$ boundary configurations; the proof is a case analysis of all of them, carried out by computer (`boundary_weight_census` in [`cubes.py`](../src/pick/cubes.py)). $\square$
 
 *Computation.* Where each weight occurs, with the two parts of the weight worked out:
 
@@ -74,21 +74,13 @@ For a corner of a box, for instance, the cells with vertex $p$ are the point, $3
 
 For a polycube, call a boundary point a *face point* when the cubes of $P$ around it are exactly the four on one side of a plane, and an *edge point* otherwise; let $I$, $F$, $E$ count interior, face and edge points.
 
-**Corollary 8.** If every edge point of a polycube $P$ weighs $\tfrac14$ and $\chi(P) = 1$, then
-$$V(P) = I + \frac{F}{2} + \frac{E}{4} - 1.$$
-This holds for every box, and for every slab one cube thick over a polyomino without holes or corner contacts.
+**Proposition 8.** No formula $V = aI + bF + cE + d$ with constant $a, b, c, d$ gives the volume of every polycube.
 
-*Idea.* Theorem 4 is this formula as soon as every boundary point weighs what the formula gives it.
-
-*Proof.* Face points weigh $\tfrac12$ (Proposition 7), so Theorem 4 becomes the formula. In a box every edge point is a corner or lies on a convex edge, weight $\tfrac14$. In a slab every lattice point lies on its top or bottom; those above or below interior points of the polyomino are face points, the others are corners, convex edge points or inner corners of the slab, all of weight $\tfrac14$. $\square$
-
-**Proposition 9.** No formula $V = aI + bF + cE + d$ with constant $a, b, c, d$ gives the volume of every polycube.
-
-*Idea.* Four small boxes leave only one candidate, the formula of Corollary 8, and a polycube with a concave edge breaks it.
+*Idea.* Four small boxes leave only one candidate, and a polycube with a concave edge breaks it.
 
 *Proof.* The boxes $1 \times 1 \times 1$, $2 \times 1 \times 1$, $2 \times 2 \times 1$ and $2 \times 2 \times 2$ give four equations (computed below) whose only solution is $a = 1$, $b = \frac12$, $c = \frac14$, $d = -1$. For an L of three cubes two cubes high, $V = 6$ but $I + \frac{F}{2} + \frac{E}{4} - 1 = \frac{11}{2}$: its concave edge has points of weight $\tfrac34$, which the formula counts as $\tfrac14$. $\square$
 
-*Computation.* The counts, also checked in [`test_cubes.py`](../tests/test_cubes.py):
+*Computation.* The counts:
 
 | Polycube | $V$ | $I$ | $F$ | $E$ | Equation |
 |---|---|---|---|---|---|
@@ -100,8 +92,4 @@ This holds for every box, and for every slab one cube thick over a polyomino wit
 
 The first two give $c = \frac14$, $d = -1$, then $b = \frac12$ and $a = 1$.
 
-*Remark.* The same happens wherever a weight differs from what the formula assumes: a $2 \times 2 \times 2$ cube without one corner cube has a concave corner of weight $1$ ($V = 7$, the formula gives $\frac{25}{4}$), and a $3 \times 3 \times 1$ ring has $\chi = 0$ ($V = 8$, the formula gives $7$). For general lattice polyhedra the corresponding fact is older: Reeve's tetrahedra show that no formula in the numbers of interior and boundary points gives the volume (*Known generalizations*, [Proposition 6](generalizations.md#proposition-6)).
-
-## Verification
-
-`npm run pick:cubes` checks Theorem 4 on random cube sets in dimensions 2, 3 and 4 (connected or not, with holes and contacts at edges and corners), and lists the weights of Corollary 6 and Proposition 7. The code is [`src/pick/cubes.py`](../src/pick/cubes.py), with exact rational arithmetic.
+*Remark.* For general lattice polyhedra the corresponding fact is older: Reeve's tetrahedra show that no formula in the numbers of interior and boundary points gives the volume (*Known generalizations*, [Proposition 6](generalizations.md#proposition-6)).
