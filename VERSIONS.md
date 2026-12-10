@@ -4,6 +4,16 @@ A home for mathematical projects, each one exploring a theorem with its proofs, 
 Its versions are seasons: a minor bump (P 0.x.0) closes one season and releases it, and every pull request in between bumps the patch version.
 Each section says what a season brought; the date is the day its work started.
 
+## P 2 · A clearer website (2026-12-10) · released as P 0.3.0
+
+- Light and dark themes: the site follows the device, and a switch in the header chooses *Auto*, *Light* or *Dark*.
+- A quiet reading style: a serif face for the text, one accent colour, nothing decorative; every page works on a phone.
+- A header with the path on every page, and a table of contents on theory pages: beside the text on wide screens, a folding bar on phones.
+- Definitions and results in boxes, each with its own link; proofs set apart by a rule.
+- A page per project, and every Lean file readable on the site, highlighted.
+- Pick's interactive page: drag the vertices, or draw a nearly regular polygon of 3 to 12 vertices.
+- Entries: [archive/PROGRESS_P02.md](design/Progress/archive/PROGRESS_P02.md).
+
 ## P 1 · The beginning (2026-12-10) · released as P 0.2.0
 
 - The workflow is set up: design documents (Concepts, SDD, Progress), git hooks, checks and Claude's configuration.
