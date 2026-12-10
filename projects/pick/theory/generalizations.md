@@ -1,19 +1,19 @@
 # Known generalizations of Pick's theorem
 
-What is known beyond lattice polygons, and where the results on unit cubes ([cubes.md](cubes.md)) sit among them. Results from the literature are cited and marked *Known*; the others are proved here. Every formula on this page is also checked on examples by `npm run pick:survey`.
+What is known beyond lattice polygons, and where the results on [unit cubes](cubes.md) sit among them. Results from the literature are cited and marked *Known*; the others are proved here. Every formula on this page is also checked on examples by `npm run pick:survey`.
 
 In short:
 - In the plane, Pick's theorem extends to polygons with holes and to other lattices, and it is the two-dimensional case of Ehrhart's theory.
 - In space no formula in the numbers of interior and boundary points gives the volume (Reeve's tetrahedra). What works instead is counting again in a finer lattice (Reeve's formula), or weighting each lattice point by the solid angle it sees (Macdonald).
-- For unit cubes the solid angle at a lattice point is the fraction of cubes around it, so Theorem 4 of [cubes.md](cubes.md) is Macdonald's solid angle sum, with the Euler characteristic shared out among the points.
+- For unit cubes the solid angle at a lattice point is the fraction of cubes around it, so [Theorem 4](cubes.md#theorem-4) of *Unit cubes* is Macdonald's solid angle sum, with the Euler characteristic shared out among the points.
 
 ## In the plane
 
 **Proposition 1 (holes).** Let $P$ be a region of the plane bounded by an outer lattice polygon and $h$ lattice polygons inside it, all of them simple and pairwise disjoint, the holes not nested. Then $A = I + \frac{B}{2} - \chi$, where $\chi = 1 - h$ and $B$ counts the lattice points on all $h + 1$ boundary polygons.
 
-*Idea.* The angle count of Lemma 8 in [pick-2d.md](pick-2d.md), with each hole adding a full turn.
+*Idea.* The angle count of [Lemma 8](pick-2d.md#lemma-8) in *Pick's theorem in the plane*, with each hole adding a full turn.
 
-*Proof.* Such a region can be cut into triangles whose vertices are its vertices, and refined as in Lemma 6 of [pick-2d.md](pick-2d.md) until the triangles are primitive; by Lemma 7 each has area $\frac12$. Add up their angles. Triangle by triangle the total is $t\pi$. Point by point, interior points give $2\pi$, boundary points that are not vertices give $\pi$, and at the vertices the angles of $P$ add up to $(n_0 - 2)\pi$ on the outer polygon and to $(n_j + 2)\pi$ on the $j$-th hole, where the polygons have $n_0, n_1, \dots, n_h$ vertices. So $t = 2I + B - 2 + 2h$ (computed below), and $A = \frac{t}{2} = I + \frac{B}{2} - (1 - h)$. $\square$
+*Proof.* Such a region can be cut into triangles whose vertices are its vertices, and refined as in [Lemma 6](pick-2d.md#lemma-6) of *Pick's theorem in the plane* until the triangles are primitive; by Lemma 7 each has area $\frac12$. Add up their angles. Triangle by triangle the total is $t\pi$. Point by point, interior points give $2\pi$, boundary points that are not vertices give $\pi$, and at the vertices the angles of $P$ add up to $(n_0 - 2)\pi$ on the outer polygon and to $(n_j + 2)\pi$ on the $j$-th hole, where the polygons have $n_0, n_1, \dots, n_h$ vertices. So $t = 2I + B - 2 + 2h$ (computed below), and $A = \frac{t}{2} = I + \frac{B}{2} - (1 - h)$. $\square$
 
 *Computation.* With $n = n_0 + \dots + n_h$ vertices in all, and the angles of $P$ at the vertices of a hole being the outer angles of that hole, $2\pi - \alpha$ at each of its vertices:
 $$2\pi I + \pi (B - n) + (n_0 - 2)\pi + \sum_{j=1}^{h} \big(2\pi n_j - (n_j - 2)\pi\big) = \pi\,(2I + B - 2 + 2h).$$
@@ -78,11 +78,11 @@ For a point $p$ and a polytope $Q$, let $\omega_Q(p)$ be the fraction of a small
 
 **Theorem 10 (Macdonald; *Known*).** For a lattice polytope $P$ of dimension $d$, the solid angle sum $A_P(t) = \sum_{p \in \mathbb{Z}^d} \omega_{tP}(p)$ is a polynomial in $t$ with leading coefficient the volume, and $A_P(-t) = (-1)^d A_P(t)$: only powers of the same parity as $d$ occur.
 
-*Remark.* In the plane, $A_P(t)$ is even and its constant term is $0$, so $A_P(1) = A$: that is exactly the angle count in the proof of Lemma 8 of [pick-2d.md](pick-2d.md). In space, $A_P(t) = V t^3 + c\,t$, so $6V = A_P(2) - 2 A_P(1)$. The solid angles are where the volume hides: Reeve's tetrahedra have four lattice points each, but the solid angles at their vertices change with $r$.
+*Remark.* In the plane, $A_P(t)$ is even and its constant term is $0$, so $A_P(1) = A$: that is exactly the angle count in the proof of [Lemma 8](pick-2d.md#lemma-8) of *Pick's theorem in the plane*. In space, $A_P(t) = V t^3 + c\,t$, so $6V = A_P(2) - 2 A_P(1)$. The solid angles are where the volume hides: Reeve's tetrahedra have four lattice points each, but the solid angles at their vertices change with $r$.
 
 ## Where the cube results sit
 
-**Proposition 11.** For a cube set $P \subset \mathbb{R}^n$ ([cubes.md](cubes.md), Definition 1), the solid angle at a lattice point $p$ is $\omega_P(p) = \frac{k(p)}{2^n}$, so the weight of Definition 3 is $w(p) = \omega_P(p) + e(p)$, and Theorem 4 of [cubes.md](cubes.md) splits into
+**Proposition 11.** For a cube set $P \subset \mathbb{R}^n$ (*Unit cubes*, [Definition 1](cubes.md#definition-1)), the solid angle at a lattice point $p$ is $\omega_P(p) = \frac{k(p)}{2^n}$, so the weight of Definition 3 is $w(p) = \omega_P(p) + e(p)$, and [Theorem 4](cubes.md#theorem-4) of *Unit cubes* splits into
 $$\sum_p \omega_P(p) = V(P) \qquad \text{and} \qquad \sum_p e(p) = \chi(P).$$
 
 *Proof.* Near a lattice point, each of the $2^n$ cubes with vertex $p$ fills one orthant, a fraction $\frac{1}{2^n}$ of a small ball. The two sums are the two counts in the proof of Theorem 4. $\square$
@@ -95,7 +95,7 @@ $$\sum_p \omega_P(p) = V(P) \qquad \text{and} \qquad \sum_p e(p) = \chi(P).$$
 3. reciprocity $L_P(-t) = -L_{P^\circ}(t)$ holds when $P$ is a manifold with boundary, that is, when around every lattice point the cubes of $P$ and the cubes outside it are each connected through faces, and no edge has exactly two diagonally opposite cubes of $P$ around it;
 4. for those, $6V = L_P(2) - 2I - 3B + 3\chi(P)$, Proposition 8 with $\chi$ in place of $1$.
 
-*Proof.* Part 1 is Corollary 8 of [cube-ehrhart.md](cube-ehrhart.md), part 3 is Theorem 10 with Proposition 11 there, and parts 2 and 4 are Corollaries 6 and 7 of [cube-reeve.md](cube-reeve.md), where the correction $D_P(1)$ vanishes for manifolds. $\square$
+*Proof.* Part 1 is [Corollary 8](cube-ehrhart.md#corollary-8) of *The Ehrhart polynomial of a cube set*, part 3 is Theorem 10 with Proposition 11 there, and parts 2 and 4 are Corollaries 6 and 7 of [*Reeve's and Macdonald's formulas for cube sets*](cube-reeve.md), where the correction $D_P(1)$ vanishes for manifolds. $\square$
 
 *Remark.* Parts 1 and 2 are what Theorems 3 and 7 and Macdonald's extension predict for polycubes; the point of the proofs is that every term is local.
 
@@ -103,7 +103,7 @@ $$\sum_p \omega_P(p) = V(P) \qquad \text{and} \qquad \sum_p e(p) = \chi(P).$$
 
 *Remark.* Checked on 100 random polycubes of up to 7 cubes, connected or not (23 of them not manifolds), and on the examples of [`test_ehrhart.py`](../tests/test_ehrhart.py), by `npm run pick:survey`.
 
-*Remark.* The coefficient $b$ counts edges: $+\frac14$ for each convex unit edge, $-\frac14$ for each concave one, $-\frac12$ for each pinched one ([cube-ehrhart.md](cube-ehrhart.md), Corollary 8); for a box $a_1 \times a_2 \times a_3$ it is $a_1 + a_2 + a_3$.
+*Remark.* The coefficient $b$ counts edges: $+\frac14$ for each convex unit edge, $-\frac14$ for each concave one, $-\frac12$ for each pinched one (*The Ehrhart polynomial of a cube set*, [Corollary 8](cube-ehrhart.md#corollary-8)); for a box $a_1 \times a_2 \times a_3$ it is $a_1 + a_2 + a_3$.
 
 ## Verification
 

@@ -9,6 +9,7 @@ The mathematical projects the repository holds (Pick's theorem first), and what 
 - Only what is proved, or cited from the literature, is stated as a result; what is only checked by computation is a *Conjecture*. A guess that turned out false is not stated as a question; what remains true is stated instead (for example, that no formula of that shape exists).
 - The project page opens with what the project is, then its contents in reading order, its main results and how they are verified. The theory pages follow that reading order: the theorem, what is known, then the new results.
 - Open mathematical problems may close a page under *Open problems*; what to work on next belongs in the Concepts.
+- A link to another page reads as that page's title in italics, never a file name; a reference to one result links straight to it (*[Theorem 4](…#theorem-4) of Unit cubes*). File names in code font are kept only for links to code.
 
 ## 1. Pick's theorem
 - Folder: `projects/pick/` ([Adoption 1](SDD_Adoption.md#1-project-layout)).

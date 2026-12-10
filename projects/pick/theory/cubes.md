@@ -100,7 +100,7 @@ This holds for every box, and for every slab one cube thick over a polyomino wit
 
 The first two give $c = \frac14$, $d = -1$, then $b = \frac12$ and $a = 1$.
 
-*Remark.* The same happens wherever a weight differs from what the formula assumes: a $2 \times 2 \times 2$ cube without one corner cube has a concave corner of weight $1$ ($V = 7$, the formula gives $\frac{25}{4}$), and a $3 \times 3 \times 1$ ring has $\chi = 0$ ($V = 8$, the formula gives $7$). For general lattice polyhedra the corresponding fact is older: Reeve's tetrahedra show that no formula in the numbers of interior and boundary points gives the volume ([generalizations.md](generalizations.md), Proposition 6).
+*Remark.* The same happens wherever a weight differs from what the formula assumes: a $2 \times 2 \times 2$ cube without one corner cube has a concave corner of weight $1$ ($V = 7$, the formula gives $\frac{25}{4}$), and a $3 \times 3 \times 1$ ring has $\chi = 0$ ($V = 8$, the formula gives $7$). For general lattice polyhedra the corresponding fact is older: Reeve's tetrahedra show that no formula in the numbers of interior and boundary points gives the volume (*Known generalizations*, [Proposition 6](generalizations.md#proposition-6)).
 
 ## Verification
 

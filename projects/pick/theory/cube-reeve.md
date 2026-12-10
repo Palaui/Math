@@ -1,6 +1,6 @@
 # Reeve's and Macdonald's formulas for cube sets
 
-Reeve's formula (1957) gives the volume of a lattice polyhedron in space from its lattice points and those of $2P$; Macdonald (1963) extended it to every dimension ([generalizations.md](generalizations.md), Theorems 7 and 9). Here both are proved for cube sets, in every dimension, from the cell count of [cube-ehrhart.md](cube-ehrhart.md). The Euler characteristics in Reeve's formula turn out to be a sum of local terms on the boundary, and they vanish when $P$ is locally flat.
+Reeve's formula (1957) gives the volume of a lattice polyhedron in space from its lattice points and those of $2P$; Macdonald (1963) extended it to every dimension ([*Known generalizations*](generalizations.md), Theorems 7 and 9). Here both are proved for cube sets, in every dimension, from the cell count of [*The Ehrhart polynomial of a cube set*](cube-ehrhart.md). The Euler characteristics in Reeve's formula turn out to be a sum of local terms on the boundary, and they vanish when $P$ is locally flat.
 
 In short:
 - Reciprocity always holds up to a *defect* $D(t)$, a sum over the boundary cells of their local alternating sums (Theorem 2).
@@ -9,7 +9,7 @@ In short:
 
 ## Definitions
 
-$P$ is a cube set in $\mathbb{R}^n$; cells, boundary cells and $\sigma$ are as in [cube-ehrhart.md](cube-ehrhart.md), Definitions 1 and 2. $L_P$ and $L_{P^\circ}$ are the polynomials of its Theorem 4, defined for every integer $t$.
+$P$ is a cube set in $\mathbb{R}^n$; cells, boundary cells and $\sigma$ are as in [*The Ehrhart polynomial of a cube set*](cube-ehrhart.md), Definitions 1 and 2. $L_P$ and $L_{P^\circ}$ are the polynomials of its Theorem 4, defined for every integer $t$.
 
 **Definition 1 (defect).** The *defect* of $P$ is the polynomial
 $$D_P(t) = \sum_{\text{boundary cells } C} (1 - t)^{\dim C}\, \sigma(C).$$
@@ -20,7 +20,7 @@ It is a sum of local terms, and it is $0$ when $P$ is locally flat.
 **Theorem 2.** For every cube set $P \subset \mathbb{R}^n$, as polynomials in $t$,
 $$L_P(-t) = (-1)^n L_{P^\circ}(t) + D_P(t).$$
 
-*Proof.* The computation in the proof of Theorem 10 of [cube-ehrhart.md](cube-ehrhart.md) did not use local flatness: it gives $L_P(-t) = \sum_k (t-1)^k (-1)^k \sum_{\text{$k$-cells } C} \sigma(C)$. The interior cells contribute $(-1)^n L_{P^\circ}(t)$ by Lemma 9 there, and the boundary cells contribute $\sum_C (1-t)^{\dim C} \sigma(C) = D_P(t)$. $\square$
+*Proof.* The computation in the proof of [Theorem 10](cube-ehrhart.md#theorem-10) of *The Ehrhart polynomial of a cube set* did not use local flatness: it gives $L_P(-t) = \sum_k (t-1)^k (-1)^k \sum_{\text{$k$-cells } C} \sigma(C)$. The interior cells contribute $(-1)^n L_{P^\circ}(t)$ by Lemma 9 there, and the boundary cells contribute $\sum_C (1-t)^{\dim C} \sigma(C) = D_P(t)$. $\square$
 
 **Lemma 3.** Every boundary cell of dimension $n - 1$ has $\sigma = 0$. At $t = 0$,
 $$D_P(0) = \sum_{\text{boundary cells}} \sigma(C) = \chi(P) - (-1)^n \big(\chi(P) - \chi(\partial P)\big).$$
@@ -39,7 +39,7 @@ where the product runs over $u = 1, \dots, m$.
 
 *Idea.* $S_P$ keeps only the powers of $t$ with the parity of $n$, so it has $m$ unknown coefficients besides $\chi$; its values at $t = 1, \dots, m$ determine them, and the top one is the volume.
 
-*Proof.* Write $L_P(t) = \sum_j c_j t^j$, with $c_n = V$ and $c_0 = \chi$ ([cube-ehrhart.md](cube-ehrhart.md), Theorem 4). Then $S_P(t) = 2 \sum_{j \equiv n \ (2)} c_j t^j$. For odd $n$, $\frac{S_P(t)}{2t}$ is a polynomial in $s = t^2$ of degree $m - 1$ with leading coefficient $V$; for even $n$, so is $\frac{S_P(t) - 2\chi}{2t^2}$. The leading coefficient of the polynomial of degree $m - 1$ through the $m$ points $(t^2, y_t)$ is Lagrange's sum above. $\square$
+*Proof.* Write $L_P(t) = \sum_j c_j t^j$, with $c_n = V$ and $c_0 = \chi$ (*The Ehrhart polynomial of a cube set*, [Theorem 4](cube-ehrhart.md#theorem-4)). Then $S_P(t) = 2 \sum_{j \equiv n \ (2)} c_j t^j$. For odd $n$, $\frac{S_P(t)}{2t}$ is a polynomial in $s = t^2$ of degree $m - 1$ with leading coefficient $V$; for even $n$, so is $\frac{S_P(t) - 2\chi}{2t^2}$. The leading coefficient of the polynomial of degree $m - 1$ through the $m$ points $(t^2, y_t)$ is Lagrange's sum above. $\square$
 
 **Corollary 5 (the plane).** For a union of unit squares with $c$ points where two squares meet only at a corner,
 $$A = I + \frac{B}{2} - \frac{c}{2} - \chi(P).$$
@@ -48,7 +48,7 @@ $$A = I + \frac{B}{2} - \frac{c}{2} - \chi(P).$$
 
 *Computation.* With one square around the point, $\sigma = 1 - 2 + 1 = 0$; two adjacent ones, $1 - 3 + 2 = 0$; three, $1 - 4 + 3 = 0$.
 
-*Remark.* This is Corollary 6 of [cubes.md](cubes.md) again, where a corner contact weighs $0$ instead of $\frac12$.
+*Remark.* This is [Corollary 6](cubes.md#corollary-6) of *Unit cubes* again, where a corner contact weighs $0$ instead of $\frac12$.
 
 **Corollary 6 (Reeve's formula).** For every polycube,
 $$12\,V = 2 I_2 + B_2 - 2\,(2 I_1 + B_1) + 2\chi(P) - \chi(\partial P),$$
@@ -62,12 +62,12 @@ and $2\chi(P) - \chi(\partial P) = \sum_{\text{boundary cells}} \sigma(C)$, the 
 $$D_P(1) = \Sigma_0, \qquad D_P(2) = \Sigma_0 - \Sigma_1 + \Sigma_2,$$
 $$2D_P(1) - D_P(2) = \Sigma_0 + \Sigma_1 - \Sigma_2 = \Sigma_0 + \Sigma_1 + \Sigma_2 = D_P(0).$$
 
-*Remark.* So Theorem 7 of [generalizations.md](generalizations.md) is proved for cube sets, including those where cubes meet only along an edge or at a corner. For two cubes meeting at a corner, $I_1 = 0$, $B_1 = 15$, $I_2 = 2$, $B_2 = 51$, $\chi(P) = 1$, $\chi(\partial P) = 3$: $4 + 51 - 30 + 2 - 3 = 24 = 12 \cdot 2$.
+*Remark.* So [Theorem 7](generalizations.md#theorem-7) of *Known generalizations* is proved for cube sets, including those where cubes meet only along an edge or at a corner. For two cubes meeting at a corner, $I_1 = 0$, $B_1 = 15$, $I_2 = 2$, $B_2 = 51$, $\chi(P) = 1$, $\chi(\partial P) = 3$: $4 + 51 - 30 + 2 - 3 = 24 = 12 \cdot 2$.
 
 **Corollary 7 (one dilate in space).** For every polycube,
 $$6\,V = L_P(2) - 2I - 3B + 3\chi(P) - D_P(1), \qquad D_P(1) = \sum_{\text{boundary points } p} \sigma(p).$$
 
-*Proof.* The computation of Proposition 8 of [generalizations.md](generalizations.md), with $L_P(-1) = -I + D_P(1)$ (Theorem 2) in place of $-I$, and $\chi$ in place of $1$ (computed below). $\square$
+*Proof.* The computation of [Proposition 8](generalizations.md#proposition-8) of *Known generalizations*, with $L_P(-1) = -I + D_P(1)$ (Theorem 2) in place of $-I$, and $\chi$ in place of $1$ (computed below). $\square$
 
 *Computation.* $L_P(1) + L_P(-1) = 2c_2 + 2\chi = B + D_P(1)$ and $L_P(1) - L_P(-1) = 2V + 2c_1 = 2I + B - D_P(1)$. Then
 $$L_P(2) = 8V + 4c_2 + 2c_1 + \chi = 6V + 2(V + c_1) + 4c_2 + \chi,$$

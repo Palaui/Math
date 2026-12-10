@@ -1,6 +1,6 @@
 # The Ehrhart polynomial of a cube set
 
-Theorem 4 of [cubes.md](cubes.md) gives the volume and the Euler characteristic of a union of unit cubes as sums of weights over its lattice points, each weight depending only on the cubes around the point. Here the same is done for the whole Ehrhart polynomial $L_P(t)$, the number of lattice points in the dilate $tP$ ([generalizations.md](generalizations.md)), in every dimension.
+[Theorem 4](cubes.md#theorem-4) of *Unit cubes* gives the volume and the Euler characteristic of a union of unit cubes as sums of weights over its lattice points, each weight depending only on the cubes around the point. Here the same is done for the whole Ehrhart polynomial $L_P(t)$, the number of lattice points in the dilate $tP$ ([*Known generalizations*](generalizations.md)), in every dimension.
 
 In short:
 - $L_P(t) = \sum_d f_d\,(t-1)^d$, where $f_d$ counts the $d$-dimensional cells of $P$ (Theorem 4).
@@ -8,11 +8,11 @@ In short:
 - In space, $L_P(t) = V t^3 + \frac{S}{2} t^2 + b\,t + \chi$, where $S$ is the area of the boundary and $b$ counts its edges: $+\frac14$ for each convex unit edge, $-\frac14$ for each concave one, $-\frac12$ where two cubes meet only along an edge (Corollary 8).
 - Reciprocity, $L_P(-t) = (-1)^n L_{P^\circ}(t)$, holds as soon as a local alternating sum vanishes on the boundary (Theorem 10); in space it does for every polycube that is a manifold (Proposition 11).
 
-This proves parts 1 and 3 of Proposition 12 of [generalizations.md](generalizations.md).
+This proves parts 1 and 3 of [Proposition 12](generalizations.md#proposition-12) of *Known generalizations*.
 
 ## Definitions
 
-Cells, cube sets and the Euler characteristic are as in [cubes.md](cubes.md), Definitions 1 and 2. $P$ is a cube set in $\mathbb{R}^n$.
+Cells, cube sets and the Euler characteristic are as in [*Unit cubes*](cubes.md), Definitions 1 and 2. $P$ is a cube set in $\mathbb{R}^n$.
 
 **Definition 1 (open cell, interior cell).** The *open cell* of a $d$-cell $C$ is its relative interior: the points whose $d$ free coordinates lie strictly between the two values allowed in $C$. Every point of $P$ lies in exactly one open cell of a cell of $P$. A cell is *interior* when all the $2^{n-d}$ cubes of the lattice that contain it belong to $P$, and a *boundary* cell otherwise. $f_d$ counts the $d$-cells of $P$ and $f_d^\circ$ its interior $d$-cells.
 
@@ -46,7 +46,7 @@ and $\beta(C) = 0$ for every interior cell with $\dim C < n$. So $c_n = V(P)$, a
 *Computation.* Around an interior $j$-cell every cube is in $P$; the $d$-cells containing it are chosen by $d - j$ of the $n - j$ free directions and a side in each, $\binom{n-j}{d-j} 2^{d-j}$ of them. With $m = d - j$,
 $$\beta(C) = \sum_{m=0}^{n-j} \binom{n-j}{m} 2^m \left(-\tfrac12\right)^m = (1 - 1)^{n-j} = 0 \quad (j < n).$$
 
-*Remark.* For $j = 0$, $\beta(p)$ is the local Euler characteristic $e(p)$ of [cubes.md](cubes.md), Definition 3, and $c_0 = \chi$; for $j = n$ the weight is $1$ per cube and $c_n = V$. Theorem 4 of [cubes.md](cubes.md) is these two ends; Theorem 5 fills in the coefficients between them.
+*Remark.* For $j = 0$, $\beta(p)$ is the local Euler characteristic $e(p)$ of [*Unit cubes*](cubes.md), Definition 3, and $c_0 = \chi$; for $j = n$ the weight is $1$ per cube and $c_n = V$. [Theorem 4](cubes.md#theorem-4) of *Unit cubes* is these two ends; Theorem 5 fills in the coefficients between them.
 
 **Corollary 6 (one dimension down).** $c_{n-1} = \frac{S}{2}$, where $S$ is the number of unit facets on the boundary of $P$.
 
@@ -56,7 +56,7 @@ $$\beta(C) = \sum_{m=0}^{n-j} \binom{n-j}{m} 2^m \left(-\tfrac12\right)^m = (1 -
 
 *Proof.* Theorem 5 with Corollary 6 and $c_0 = \chi$. $\square$
 
-*Remark.* When no two squares of $P$ meet only at a corner, $p$ is the number $B$ of boundary lattice points, and this is Proposition 5 of [generalizations.md](generalizations.md) with holes: Pick's theorem again.
+*Remark.* When no two squares of $P$ meet only at a corner, $p$ is the number $B$ of boundary lattice points, and this is [Proposition 5](generalizations.md#proposition-5) of *Known generalizations* with holes: Pick's theorem again.
 
 **Corollary 8 (space).** For a polycube $P$,
 $$L_P(t) = V t^3 + \frac{S}{2} t^2 + b\,t + \chi(P), \qquad b = \frac{E_{\text{convex}} - E_{\text{concave}}}{4} - \frac{E_{\text{pinched}}}{2},$$
@@ -99,7 +99,7 @@ $$\sum_d (-1)^d f_d \binom{d}{k} 2^{d-k} = \sum_{\text{$k$-cells } C} \sum_{D \s
 
 *Computation.* Around an edge with $k$ cubes of $P$ and $s$ squares of $P$, $\sigma = 1 - s + k$: convex $1 - 2 + 1 = 0$; two adjacent cubes $1 - 3 + 2 = 0$; concave $1 - 4 + 3 = 0$; pinched $1 - 4 + 2 = -1$.
 
-*Remark.* So reciprocity holds for every manifold polycube, which is part 3 of Proposition 12 in [generalizations.md](generalizations.md). The converse, Conjecture 13 there, is open: $36$ arrangements around a point that are not manifolds also have $\sigma = 0$, so a polycube that is not a manifold could still be locally flat. In higher dimensions $\sigma(C)$ is a local Euler characteristic of the neighbourhood of $C$, and the same should hold for manifolds; it is not proved here.
+*Remark.* So reciprocity holds for every manifold polycube, which is part 3 of [Proposition 12](generalizations.md#proposition-12) in *Known generalizations*. The converse, Conjecture 13 there, is open: $36$ arrangements around a point that are not manifolds also have $\sigma = 0$, so a polycube that is not a manifold could still be locally flat. In higher dimensions $\sigma(C)$ is a local Euler characteristic of the neighbourhood of $C$, and the same should hold for manifolds; it is not proved here.
 
 ## Examples
 
@@ -122,4 +122,4 @@ The ring has $\chi = 0$, so no constant term. The two cubes along an edge are no
 ## Open problems
 
 - Does reciprocity hold for every cube set that is a manifold with boundary, in every dimension? Proposition 11 proves it in space.
-- Does it fail for every polycube that is not a manifold ([generalizations.md](generalizations.md), Conjecture 13)?
+- Does it fail for every polycube that is not a manifold (*Known generalizations*, [Conjecture 13](generalizations.md#conjecture-13))?
