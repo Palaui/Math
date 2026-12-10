@@ -29,7 +29,8 @@
     "Charter", "Bitstream Charter", "Sitka Text", "Iowan Old Style", Cambria, Georgia, serif;
   --interface-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --code-font: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
-  --measure: 42rem;
+  --measure: 53rem;
+  --page-width: 74rem;
   color-scheme: light;
 }
 
@@ -140,7 +141,7 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  max-width: 64rem;
+  max-width: var(--page-width);
   height: 3.25rem;
   margin: 0 auto;
   padding: 0 1.25rem;
@@ -345,13 +346,13 @@ a:hover {
 }
 
 .page {
-  max-width: 64rem;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 2rem 1.25rem 4rem;
 }
 
 .site-footer {
-  max-width: 64rem;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 1.25rem 1.5rem;
   font-size: 0.75rem;
@@ -506,7 +507,9 @@ a:hover {
 }
 
 .tool svg#board {
-  max-width: 100%;
+  flex: 1 1 34rem;
+  width: 100%;
+  max-width: 50rem;
   height: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -515,8 +518,9 @@ a:hover {
 }
 
 .tool .panel {
-  flex: 1;
+  flex: 1 1 18rem;
   min-width: 16rem;
+  max-width: 24rem;
 }
 
 .tool .headline {
@@ -794,8 +798,8 @@ a:hover {
 @media (min-width: 64rem) {
   .with-contents {
     display: grid;
-    grid-template-columns: minmax(0, var(--measure)) 14rem;
-    gap: 4rem;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    gap: 3.5rem;
     align-items: start;
   }
 
@@ -942,7 +946,7 @@ a:hover {
 }
 
 .reading .page > .code {
-  max-width: 56rem;
+  max-width: 66rem;
 }
 
 .reading .code pre.shiki {

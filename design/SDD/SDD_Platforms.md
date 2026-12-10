@@ -30,6 +30,7 @@ On every release: a merge into `main` builds the site and publishes it, so the s
 - **Themes**: light and dark; by default the site follows the device, and a switch in the header chooses *Auto*, *Light* or *Dark*, remembered by the browser (answer 17 A).
 - **Style**: simple, clean and very clear: a calm page, a serif face for the reading text, one accent colour, nothing decorative (answer 18 A, Marc: «m'agrada, però no facis paper i tinta exagerats, ja que semblarà més un gimmick que res, fem que sigui molt facil de navegar i llegir, ha de ser com fan els bons dissenyadors, ben simple, però net i claríssim»).
 - **Phones**: every page works on a phone as well as on a computer (Marc: «pensem que ha de funcionar en mòbil també!!»).
+- **Width on a computer**: the page uses the width of a computer screen without running edge to edge: up to about 74rem, the reading column about 53rem beside the table of contents, the interactive lattice up to 50rem (Marc: «La web en PC és massa estreta, no cal anar a sang horitzontalment, però clàrament no estem usant prou»).
 
 ### 3.4 Navigation
 - A header stays at the top of every page with the path (*Math › Pick's theorem › Pick's theorem in the plane*) and the theme switch (answer 19 A).
