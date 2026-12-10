@@ -6,6 +6,7 @@ Ideas being explored before they become part of the SDD. How to write them: [DES
 
 | Concept | Status | Summary |
 |---|---|---|
+| [Website](CONCEPT_Website.md) | Exploring | A site on GitHub Pages: the proofs typeset, the visualizations, when it updates |
 
 ## Done
 

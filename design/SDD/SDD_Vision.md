@@ -26,7 +26,7 @@ To be decided: the three to five ideas every decision is checked against.
 Marc first. Others may read it when Marc shares it (answer 2 A).
 
 ## 4. Platforms
-Read on GitHub, in the private repository (answer 9 A). A public GitHub Pages site may come later (Marc: «potser podem usar Github pages també, però no se com funciona encara!»). Details: [Platforms](SDD_Platforms.md).
+Read on GitHub, in the repository, which is public (answer 9 A). A public GitHub Pages site may come later (Marc: «potser podem usar Github pages també, però no se com funciona encara!»). Details: [Platforms](SDD_Platforms.md).
 
 ## 5. Scope
 
