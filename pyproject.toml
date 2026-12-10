@@ -29,8 +29,10 @@ quote-style = "double"
 include = ["projects", "scripts", "tests"]
 exclude = ["**/node_modules", "**/.venv", "**/.lake"]
 typeCheckingMode = "strict"
+executionEnvironments = [{ root = "projects/pick", extraPaths = ["projects/pick/src"] }]
 pythonVersion = "3.12"
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "projects"]
+pythonpath = ["projects/pick/src"]
 addopts = "-q --import-mode=importlib"
