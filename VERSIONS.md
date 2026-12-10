@@ -4,6 +4,10 @@ A home for mathematical projects, each one exploring a theorem with its proofs, 
 Its versions are seasons: a minor bump (P 0.x.0) closes one season and releases it, and every pull request in between bumps the patch version.
 Each section says what a season brought; the date is the day its work started.
 
+## P 3 · Beyond the plane (2026-12-10) · in progress
+
+- The generalizations of Pick's theorem, starting with solids made of unit cubes and a survey of what is known; the website's polish alongside (answer 25 A).
+
 ## P 2 · A clearer website (2026-12-10) · released as P 0.3.0
 
 - Light and dark themes: the site follows the device, and a switch in the header chooses *Auto*, *Light* or *Dark*.

@@ -7,6 +7,11 @@ The formats the work is written in: how statements and proofs are written, the c
 ## 1. Written proofs
 - Markdown with LaTeX math (`$…$` inline, `$$…$$` displayed), which GitHub renders (answer 5 A).
 - Definitions, lemmas, propositions and theorems are numbered within each project (*Definition 1*, *Lemma 2*, *Theorem 3*), so they can be cited from the Lean and Python code and from other projects.
+- Proofs are easy to read, with the argument apart from the computations (Marc: «crec que podem fer les demostracions més fàcils de llegir, separar la part computacional de la part estrictament de demostració i coses així»):
+  - a proof opens with its idea in one or two sentences (*Idea.*);
+  - a long proof is cut into named steps, each with its own lemma;
+  - the argument says what is computed and why it is enough; the computation itself (case lists, tables, algebra, counts by computer) goes after it, under *Computation.*, so the argument reads without it;
+  - a result that rests on a computer enumeration says so in its statement's proof, with the command that repeats it.
 
 ## 2. Formal proofs
 - Every theorem is also formalized in **Lean 4 with Mathlib**, from the start (answers 5 A and 6 A; Marc: «A a més de codi lean»).

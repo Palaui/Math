@@ -32,3 +32,7 @@ Written up with proofs in [theory/cubes.md](../../projects/pick/theory/cubes.md)
 - C Call it season 2 in the texts and leave the numbering as it is.
 
 ## Answered
+
+- **24 A**: the survey of the known generalizations comes next, with the cube results placed in it.
+- **25 A**: season 3 is *Beyond the plane*: the generalizations of Pick's theorem, with the website's polish alongside.
+- Marc also asked for proofs that are easier to read: «crec que podem fer les demostracions més fàcils de llegir, separar la part computacional de la part estrictament de demostració i coses així» ([Interfaces 1](../SDD/SDD_Interfaces.md#1-written-proofs)).

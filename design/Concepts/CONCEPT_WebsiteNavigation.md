@@ -27,3 +27,8 @@ The website still needs work to be easy to use: clearer buttons and a clearer wa
 - C A search box.
 
 ## Answered
+
+- **26 A**: buttons with an icon and a short label, at least 44 pixels tall; the main action filled with the accent colour, the others outlined; clear pressed and disabled states ([Platforms 3.6](../SDD/SDD_Platforms.md#36-buttons)).
+- **27 A**: a back button at the top left of the header naming the level above; on a phone it takes the path's place ([Platforms 3.4](../SDD/SDD_Platforms.md#34-navigation)).
+- **28 A**: *Previous* and *Next* at the end of each theory page, within its project ([Platforms 3.4](../SDD/SDD_Platforms.md#34-navigation)).
+- With the answers, Marc changed Pick's interactive page: «canviar el sistema interactiu per a que tingui un sol botó i faci una figura vàlida aleatòria amb els vertexs demanats per l'usuari» ([Modules 1](../SDD/SDD_Modules.md#1-picks-theorem)).
