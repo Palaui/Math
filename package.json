@@ -1,7 +1,7 @@
 {
   "name": "math",
   "private": true,
-  "version": "0.1.5",
+  "version": "0.1.6",
   "phase": "P",
   "type": "module",
   "scripts": {
@@ -10,8 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run && uv run pytest",
     "test:watch": "vitest",
-    "typecheck": "tsc && tsc -p scripts && uv run pyright",
-    "lint": "biome check --error-on-warnings . && node scripts/check-no-comments.ts && uv run ruff check . && uv run ruff format --check . && uv run python scripts/check_no_python_comments.py",
+    "typecheck": "tsc && tsc -p scripts && uv run pyright && lake build",
+    "lint": "biome check --error-on-warnings . && node scripts/check-no-comments.ts && uv run ruff check . && uv run ruff format --check . && uv run python scripts/check_no_python_comments.py && node scripts/check-no-lean-comments.ts",
     "lint:fix": "biome check --write . && uv run ruff check --fix . && uv run ruff format .",
     "next-question": "node scripts/next-question.ts",
     "check:workflow": "node scripts/check-adoption.ts",
@@ -36,7 +36,8 @@
       "uv run python scripts/check_no_python_comments.py",
       "uv run ruff check --fix",
       "uv run ruff format"
-    ]
+    ],
+    "*.lean": "node scripts/check-no-lean-comments.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
