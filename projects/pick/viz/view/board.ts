@@ -6,10 +6,10 @@ const SPACING = 40;
 const MARGIN = 24;
 
 const COLOURS = {
-  inside: '#2e9b4f',
-  boundary: '#1f6fd1',
-  vertex: '#0d2d5c',
-  outside: '#c5c5cc',
+  inside: 'var(--inside)',
+  boundary: 'var(--boundary)',
+  vertex: 'var(--vertex)',
+  outside: 'var(--outside)',
 } as const;
 
 export function boardSize(): { width: number; height: number } {
@@ -46,8 +46,7 @@ export function renderBoard(
     svg.append(
       element(shape, {
         points,
-        fill: shape === 'polygon' ? 'rgba(46, 155, 79, 0.12)' : 'none',
-        stroke: '#1f6fd1',
+        style: `fill: ${shape === 'polygon' ? 'var(--polygon-fill)' : 'none'}; stroke: var(--boundary)`,
         'stroke-width': 2.5,
         'stroke-linejoin': 'round',
       }),
@@ -62,7 +61,7 @@ export function renderBoard(
       cx: screenX(point),
       cy: screenY(point),
       r: radius,
-      fill: colour,
+      style: `fill: ${colour}`,
     });
     const target = element('circle', {
       cx: screenX(point),

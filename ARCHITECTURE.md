@@ -69,6 +69,7 @@ Code is organized by **systems** (accounts, inventory, travel…), each in its o
 ```
 projects/<name>/viz/   an interactive page: index.html, core/ (pure logic), view/ (rendering)
 projects/<name>/tests/ its Vitest tests, next to the project's pytest tests
+site/style.css         the one stylesheet of the website: colours as CSS variables, shared by every page
 scripts/               tooling, the git hook checks, the website generator (scripts/site/)
 tests/                 Vitest tests of the tooling and of the documents (see tests/README.md)
 ```

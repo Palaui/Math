@@ -1,0 +1,209 @@
+:root {
+  --background: #fbfbfd;
+  --surface: #ffffff;
+  --text: #1d1d1f;
+  --muted: #555555;
+  --soft-text: #444444;
+  --link: #0b5cad;
+  --border: #e3e3e8;
+  --table-border: #d8d8de;
+  --code-background: #eef0f4;
+  --button-border: #c9c9d1;
+  --button-hover: #f0f0f5;
+  --inside: #2e9b4f;
+  --boundary: #1f6fd1;
+  --vertex: #0d2d5c;
+  --outside: #c5c5cc;
+  --polygon-fill: rgba(46, 155, 79, 0.12);
+  --radius: 10px;
+  --radius-small: 6px;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--background);
+}
+
+a {
+  color: var(--link);
+}
+
+header,
+main {
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+header {
+  padding-top: 1rem;
+  font-size: 0.95rem;
+}
+
+header a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.version {
+  position: fixed;
+  left: 6px;
+  bottom: 2px;
+  font-size: 9px;
+  opacity: 0.5;
+}
+
+.reading header,
+.reading main {
+  max-width: 46rem;
+}
+
+.reading {
+  line-height: 1.6;
+}
+
+.reading main {
+  padding-bottom: 3rem;
+}
+
+.reading table {
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.reading th,
+.reading td {
+  border: 1px solid var(--table-border);
+  padding: 0.35rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.reading code {
+  background: var(--code-background);
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.reading pre code {
+  display: block;
+  padding: 0.75rem;
+  overflow-x: auto;
+}
+
+.reading .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.project {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.tool header,
+.tool main {
+  max-width: 60rem;
+}
+
+.tool h1 {
+  margin: 0.75rem 0 0.25rem;
+}
+
+.tool .intro {
+  margin: 0 0 1rem;
+  color: var(--soft-text);
+}
+
+.tool .layout {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.tool svg {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  max-width: 100%;
+  height: auto;
+  touch-action: manipulation;
+}
+
+.tool .panel {
+  min-width: 16rem;
+  flex: 1;
+}
+
+.tool .headline {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem;
+}
+
+.tool .lines {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  line-height: 1.8;
+  font-variant-numeric: tabular-nums;
+}
+
+.tool .buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tool button {
+  font: inherit;
+  color: inherit;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--button-border);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.tool button:hover {
+  background: var(--button-hover);
+}
+
+.tool .legend {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--soft-text);
+}
+
+.tool .legend span::before {
+  content: "";
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+}
+
+.tool .legend .inside::before {
+  background: var(--inside);
+}
+
+.tool .legend .boundary::before {
+  background: var(--boundary);
+}
+
+.tool .legend .vertex::before {
+  background: var(--vertex);
+}
+
+.tool .legend .outside::before {
+  background: var(--outside);
+}
