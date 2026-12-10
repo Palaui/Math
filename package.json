@@ -1,13 +1,13 @@
 {
   "name": "math",
   "private": true,
-  "version": "0.1.9",
+  "version": "0.1.10",
   "phase": "P",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run typecheck && vite build",
-    "preview": "vite preview",
+    "build": "npm run typecheck && npm run build:site",
+    "preview": "vite preview --outDir dist",
     "test": "vitest run && uv run pytest",
     "test:watch": "vitest",
     "typecheck": "tsc && tsc -p scripts && uv run pyright && lake build",
@@ -17,7 +17,8 @@
     "check:workflow": "node scripts/check-adoption.ts",
     "agent-progress": "node scripts/agent-progress.ts",
     "prepare": "simple-git-hooks",
-    "pick:check": "cd projects/pick/src && uv run python -m pick.check"
+    "pick:check": "cd projects/pick/src && uv run python -m pick.check",
+    "build:site": "node scripts/build-site.ts"
   },
   "simple-git-hooks": {
     "pre-commit": "node scripts/check-protected-branch.ts && node scripts/check-branch-name.ts && npx lint-staged && npm run typecheck",
@@ -41,8 +42,12 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
+    "@mdit/plugin-katex": "^1.2.1",
+    "@types/markdown-it": "^14.2.0",
     "@types/node": "^26.6.11",
+    "katex": "^0.19.1",
     "lint-staged": "^17.7.0",
+    "markdown-it": "^15.0.3",
     "oxc-parser": "^0.162.0",
     "simple-git-hooks": "^2.14.0",
     "typescript": "^7.0.2",
