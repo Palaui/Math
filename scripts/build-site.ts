@@ -5,6 +5,7 @@ import { type ContentsLink, type Crumb, escapeHtml, headerHtml, pageHtml } from 
 import { highlightLean } from './site/lean.ts';
 import { RELEASE_BRANCH, REPOSITORY_URL, relativeRoot, sitePathOf } from './site/links.ts';
 import { createRenderer, firstHeading, firstParagraph, renderMarkdown } from './site/markdown.ts';
+import { inReadingOrder, pagerHtml } from './site/pager.ts';
 
 const OUTPUT = 'dist';
 const PROJECTS = 'projects';
@@ -90,19 +91,26 @@ function writePage(
   );
 }
 
-function buildTheoryPages(name: string, projectTitle: string): SiteLink[] {
-  return filesUnder(`${PROJECTS}/${name}/theory`, '.md').map((sourcePath) => {
-    const page = renderMarkdown(readFileSync(sourcePath, 'utf8'), sourcePath);
-    const sitePath = sitePathOf(sourcePath);
+function buildTheoryPages(name: string, projectTitle: string, readme: string): SiteLink[] {
+  const folder = `${PROJECTS}/${name}`;
+  const pages = inReadingOrder(filesUnder(`${folder}/theory`, '.md'), readme, folder).map(
+    (sourcePath) => ({
+      sitePath: sitePathOf(sourcePath),
+      ...renderMarkdown(readFileSync(sourcePath, 'utf8'), sourcePath),
+    }),
+  );
+  pages.forEach((page, index) => {
+    const neighbour = (other: (typeof pages)[number] | undefined) =>
+      other && { title: other.title, href: linkFrom(page.sitePath, other.sitePath) };
     writePage(
-      sitePath,
+      page.sitePath,
       `${page.title} · Math`,
-      [projectCrumb(sitePath, name, projectTitle), { label: page.title }],
-      page.html,
+      [projectCrumb(page.sitePath, name, projectTitle), { label: page.title }],
+      `${page.html}${pagerHtml(neighbour(pages[index - 1]), neighbour(pages[index + 1]))}`,
       page.contents,
     );
-    return { title: page.title, sitePath };
   });
+  return pages.map((page) => ({ title: page.title, sitePath: page.sitePath }));
 }
 
 async function buildLeanPages(name: string, projectTitle: string): Promise<SiteLink[]> {
@@ -177,7 +185,7 @@ async function projectEntry(name: string): Promise<ProjectEntry> {
     title,
     pitchHtml: createRenderer(readmePath).render(firstParagraph(readme)),
     sitePath: `${PROJECTS}/${name}/index.html`,
-    theoryPages: buildTheoryPages(name, title),
+    theoryPages: buildTheoryPages(name, title, readme),
     leanPages: await buildLeanPages(name, title),
     hasViz: existsSync(`${PROJECTS}/${name}/viz/index.html`),
   };
