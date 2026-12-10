@@ -9,7 +9,7 @@ A home for mathematical projects, each one exploring a theorem with its proofs, 
 | Tool | What it's for |
 |---|---|
 | [Node.js](https://nodejs.org) (LTS) | Runs the development tools; ships with `npm` |
-| [TypeScript](https://www.typescriptlang.org) | JavaScript with types; the only language in the repo |
+| [TypeScript](https://www.typescriptlang.org) | JavaScript with types; used instead of JavaScript everywhere |
 | [Vite](https://vite.dev) | Dev server and production build |
 | [Biome](https://biomejs.dev) | Linter and formatter |
 | [Vitest](https://vitest.dev) | Tests |

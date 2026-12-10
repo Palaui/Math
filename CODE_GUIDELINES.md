@@ -194,7 +194,7 @@ Code has **no comments** of any kind (`//`, `/* */`, `/** */`). Code explains it
 
 ### TypeScript
 
-- **TypeScript only.** No `.js`, `.mjs`, `.cjs` or `.jsx` files: code, scripts and config files are all `.ts` (or JSON when a tool only supports JSON). The pre-commit hook rejects JavaScript files.
+- **No JavaScript.** No `.js`, `.mjs`, `.cjs` or `.jsx` files: code, scripts and config files that would be JavaScript are `.ts` (or JSON when a tool only supports JSON). The pre-commit hook rejects JavaScript files. Other languages are fine where the project needs them (Python, Lean), each with its own checks; the no-comments rule applies to them too.
 - `strict` always on. Avoid `any`; if there's no way around it, explain why in the PR description.
 - Prefer `const`; use `let` only when the value changes.
 - Tunable values (speeds, limits, timers) go in named constants, not as magic numbers inside the code.

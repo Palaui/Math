@@ -30,7 +30,7 @@ Restate the answers in one line before acting, and quote them by number in the S
 
 ## Code
 
-- TypeScript only, never JavaScript, including scripts and configs.
+- Never JavaScript: TypeScript instead, including scripts and configs. Other languages are fine where the project needs them (Python, Lean).
 - No code comments of any kind; lint rejects them. Use clear names instead.
 - Code is organized by systems and respects the layers in `ARCHITECTURE.md`.
 - Every bug found or scenario worth keeping gets a Vitest test.
