@@ -2,6 +2,10 @@
 
 Tracks [SDD_Modules](../SDD/SDD_Modules.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
+- **2026-12-11 · Modules 1 · Added** · #49
+  - Changes: the two finite case analyses of the cube pages are proved in Lean (`projects/pick/lean/Pick/CubeCensus.lean`): the arrangements of the eight cubes around a point are 8-bit numbers and the $27$ cells around it base-3 numbers; `decide +kernel` checks that the $254$ boundary arrangements have weights $-\tfrac12, 0, \tfrac14, \tfrac12, \tfrac34, 1$ (Proposition 7 of *Unit cubes*), that the $126$ manifold ones have $\sigma = 0$ (Proposition 11 of the Ehrhart page), and that $36$ non-manifold ones also have $\sigma = 0$ (its open problem). The pages now cite the Lean results instead of the Python functions. Only the standard axioms
+  - Reason: answer 34 A
+
 - **2026-12-11 · Modules 1 · Added** · #47
   - Changes: Lean proves Pick's theorem for every lattice polygon given as triangles glued one at a time, each meeting the earlier ones in exactly one edge with a triangle on the other side (`Pick.GluedTriangles`, `Pick.pick_of_gluedTriangles` in `projects/pick/lean/Pick/Theorem.lean`). The gluing step (`Pick.pickHolds_union` in `projects/pick/lean/Pick/Glue.lean`) shows that the open shared edge lies in the interior of the union, its two ends do not, the interior of one part misses the other, and a segment has measure zero. No `sorry`, only the standard axioms. The 2D page's *In Lean* section says what is proved and what is not: the existence of such a triangulation for every simple polygon
   - Reason: answer 33 A, steps 3 and 5 of its route; Marc: «No t'aturis, continua»

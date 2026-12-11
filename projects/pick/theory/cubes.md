@@ -53,7 +53,7 @@ $$e(p) = \sum_{d=0}^{n} \binom{n}{d} 2^d \cdot \frac{(-1)^d}{2^d} = \sum_{d=0}^{
 
 **Proposition 7.** In $\mathbb{R}^3$ the weights of the $254$ boundary configurations take exactly the values $-\tfrac12, 0, \tfrac14, \tfrac12, \tfrac34, 1$.
 
-*Proof.* The weight of a point depends only on which of the eight cubes around it belong to $P$. Leaving out the empty and the full choice, there are $2^8 - 2 = 254$ boundary configurations; the proof is a case analysis of all of them, carried out by computer (`boundary_weight_census` in [`cubes.py`](../src/pick/cubes.py)). $\square$
+*Proof.* The weight of a point depends only on which of the eight cubes around it belong to $P$. Leaving out the empty and the full choice, there are $2^8 - 2 = 254$ boundary configurations; the proof is a case analysis of all of them, checked in Lean: [`Pick.CubeCensus.eightTimesWeight_values`](../lean/Pick/CubeCensus.lean) evaluates $8\,w(p)$ for each configuration and finds exactly $-4, 0, 2, 4, 6, 8$. $\square$
 
 *Computation.* Where each weight occurs, with the two parts of the weight worked out:
 

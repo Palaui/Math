@@ -7,3 +7,4 @@ public import Pick.Parallelogram
 public import Pick.TrianglePick
 public import Pick.Glue
 public import Pick.Theorem
+public import Pick.CubeCensus
