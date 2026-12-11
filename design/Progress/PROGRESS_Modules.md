@@ -2,6 +2,10 @@
 
 Tracks [SDD_Modules](../SDD/SDD_Modules.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
+- **2026-12-11 · Modules 1 · Added** · #46
+  - Changes: Lean proves Pick's theorem for every non-degenerate lattice triangle (`Pick.pick_triangle` in `projects/pick/lean/Pick/TrianglePick.lean`). The counting is done in `projects/pick/lean/Pick/Parallelogram.lean`: the half-open parallelogram spanned by two edges holds exactly $\lvert\det\rvert$ lattice points, one per class modulo the sublattice (Mathlib's index formula), and reflecting its far half onto the triangle gives $2I + B - 2 = \lvert\det\rvert$. The interior and frontier of the real triangle are identified with strict and non-strict inequalities on its coordinates. This replaces the rectangle route of step 4 in the SDD. No `sorry`, only the standard axioms
+  - Reason: answer 33 A, step 4 of its route; Marc: «No t'aturis, continua»
+
 - **2026-12-11 · Modules 1 · Added** · #45
   - Changes: Lean proves that a segment from $p$ to $p + u$, $u \ne 0$, holds $\gcd(u_1, u_2) + 1$ lattice points, namely $p + k\,u/\gcd(u_1, u_2)$ for $k = 0, \dots, \gcd(u_1, u_2)$ (`Pick.ncard_latticePoints_inter_segment` in `projects/pick/lean/Pick/Segment.lean`). No `sorry`, only the standard axioms. The 2D page's *In Lean* table lists it
   - Reason: answer 33 A, step 2 of its route
