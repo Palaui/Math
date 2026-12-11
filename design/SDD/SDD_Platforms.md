@@ -44,6 +44,7 @@ A preview of `dev` lives beside it at `/Math/preview/`, rebuilt on every merge i
   - each card on the home page ends in two buttons, *Read the project* and *Interactive page*;
   - underlined links stay inside the text, where a sentence refers to another page or a source.
 - Each Lean file of a project is a page of the site, highlighted, with a link to the file on GitHub; written results link to these pages (answer 21 A, Marc: «afegim el lean també a la web en cada projecte»).
+- On a Lean page every declaration line has its full name as an anchor (`lean/Pick/TrianglePick.html#Pick.pick_triangle`), so a written result can lead straight to its Lean; the line it lands on is highlighted. First step towards one Lean button per result (Marc: «que cada apartat (cada lema que demostrem nosaltres etc) tingui un botó que et porta al seu lean en web»).
 - **Back**: every page but the home page has a back button at the top left of the header that names the level above and leads there (*‹ Pick's theorem*, *‹ Math*). On wide screens the path stays beside it; on a phone the back button takes the path's place (answer 27 A, Marc: «un sistema per anar enrere (Back) més clar»).
 - **Previous and next**: each theory page ends with links to the previous and the next theory page of its project, in the order the project page lists them (answer 28 A).
 

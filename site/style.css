@@ -927,6 +927,11 @@ a:hover {
   padding-right: 1rem;
 }
 
+.reading .code .line:target {
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
 .reading .code .line::before {
   counter-increment: line;
   content: counter(line);
