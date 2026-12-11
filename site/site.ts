@@ -1,3 +1,4 @@
+import { setUpBlockTabs } from './blocks.ts';
 import { setUpContents } from './contents.ts';
 import {
   applyThemeChoice,
@@ -29,3 +30,4 @@ function setUpThemeSwitch(): void {
 
 setUpThemeSwitch();
 setUpContents();
+setUpBlockTabs();

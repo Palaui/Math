@@ -2,7 +2,15 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync
 import { dirname, join, posix } from 'node:path';
 import { build } from 'vite';
 import { type ContentsLink, type Crumb, escapeHtml, headerHtml, pageHtml } from './site/layout.ts';
-import { highlightLean } from './site/lean.ts';
+import {
+  type BackLink,
+  highlightLean,
+  identifierResolver,
+  type LeanDeclaration,
+  leanDeclarations,
+  ROOT_MARK,
+} from './site/lean.ts';
+import { leanReferences, type ResultReference } from './site/leanReferences.ts';
 import { RELEASE_BRANCH, REPOSITORY_URL, relativeRoot, sitePathOf } from './site/links.ts';
 import { createRenderer, firstHeading, firstParagraph, renderMarkdown } from './site/markdown.ts';
 import { type Action, actionsHtml, contentsAsCards } from './site/navigation.ts';
@@ -22,6 +30,12 @@ interface PackageInfo {
 interface SiteLink {
   title: string;
   sitePath: string;
+}
+
+interface LeanIndex {
+  snippets: Map<string, string>;
+  linkFor: (identifier: string) => string | undefined;
+  backLinks: Map<string, BackLink[]>;
 }
 
 interface ProjectEntry {
@@ -86,21 +100,76 @@ function writePage(
       title,
       root: relativeRoot(sitePath),
       crumbs: crumbsFor(sitePath, trail),
-      body,
+      body: body.replaceAll(ROOT_MARK, relativeRoot(sitePath)),
       contents,
       version,
     }),
   );
 }
 
-function buildTheoryPages(name: string, projectTitle: string, readme: string): SiteLink[] {
-  const folder = `${PROJECTS}/${name}`;
-  const pages = inReadingOrder(filesUnder(`${folder}/theory`, '.md'), readme, folder).map(
-    (sourcePath) => ({
-      sitePath: sitePathOf(sourcePath),
-      ...renderMarkdown(readFileSync(sourcePath, 'utf8'), sourcePath),
-    }),
+function leanHref(declaration: LeanDeclaration): string {
+  return `${ROOT_MARK}${sitePathOf(declaration.sourcePath)}#${declaration.name}`;
+}
+
+function referenceHref(reference: ResultReference): string {
+  return `${ROOT_MARK}${reference.sitePath}#${reference.id}`;
+}
+
+async function buildLeanIndex(name: string, theorySources: string[]): Promise<LeanIndex> {
+  const declarations = filesUnder(`${PROJECTS}/${name}/lean`, '.lean').flatMap((sourcePath) =>
+    leanDeclarations(readFileSync(sourcePath, 'utf8'), sourcePath),
   );
+  const byName = new Map(declarations.map((declaration) => [declaration.name, declaration]));
+  const references = theorySources.flatMap((sourcePath) =>
+    leanReferences(readFileSync(sourcePath, 'utf8'), sitePathOf(sourcePath)),
+  );
+  const resolve = identifierResolver(declarations.map((declaration) => declaration.name));
+  const backLinks = new Map<string, BackLink[]>();
+  for (const reference of references) {
+    const links = backLinks.get(reference.name) ?? [];
+    links.push({ label: reference.label, href: referenceHref(reference) });
+    backLinks.set(reference.name, links);
+  }
+  const linkFor = (identifier: string): string | undefined => {
+    const declaration = byName.get(resolve(identifier) ?? '');
+    return declaration && leanHref(declaration);
+  };
+  const snippets = new Map<string, string>();
+  for (const reference of references) {
+    if (snippets.has(reference.name)) continue;
+    const declaration = byName.get(reference.name);
+    if (!declaration)
+      throw new Error(`${reference.sitePath}: no Lean declaration ${reference.name}`);
+    const pageLinkFor = (identifier: string): string | undefined => {
+      const target = resolve(identifier);
+      if (target === undefined) return undefined;
+      const result = references.find((other) => other.name === target);
+      return target !== declaration.name && result ? referenceHref(result) : linkFor(identifier);
+    };
+    const location = `${posix.relative(`${PROJECTS}/${name}/lean`, declaration.sourcePath)}, line ${declaration.startLine}`;
+    const code = await highlightLean(declaration.code, {
+      anchors: false,
+      startLine: declaration.startLine,
+      linkFor: pageLinkFor,
+    });
+    snippets.set(
+      reference.name,
+      `<div class="lean-snippet">\n<p class="lean-source"><code>${escapeHtml(declaration.name)}</code> <a href="${leanHref(declaration)}">${escapeHtml(location)}</a></p>\n<div class="code">${code}</div>\n</div>\n`,
+    );
+  }
+  return { snippets, linkFor, backLinks };
+}
+
+function buildTheoryPages(
+  name: string,
+  projectTitle: string,
+  sources: string[],
+  lean: LeanIndex,
+): SiteLink[] {
+  const pages = sources.map((sourcePath) => ({
+    sitePath: sitePathOf(sourcePath),
+    ...renderMarkdown(readFileSync(sourcePath, 'utf8'), sourcePath, lean.snippets),
+  }));
   pages.forEach((page, index) => {
     const neighbour = (other: (typeof pages)[number] | undefined) =>
       other && { title: other.title, href: linkFrom(page.sitePath, other.sitePath) };
@@ -115,7 +184,11 @@ function buildTheoryPages(name: string, projectTitle: string, readme: string): S
   return pages.map((page) => ({ title: page.title, sitePath: page.sitePath }));
 }
 
-async function buildLeanPages(name: string, projectTitle: string): Promise<SiteLink[]> {
+async function buildLeanPages(
+  name: string,
+  projectTitle: string,
+  lean: LeanIndex,
+): Promise<SiteLink[]> {
   const folder = `${PROJECTS}/${name}/lean`;
   const pages: SiteLink[] = [];
   for (const sourcePath of filesUnder(folder, '.lean')) {
@@ -124,7 +197,7 @@ async function buildLeanPages(name: string, projectTitle: string): Promise<SiteL
     const projectHref = linkFrom(sitePath, `${PROJECTS}/${name}/index.html`);
     const body = `<h1><code>${escapeHtml(title)}</code></h1>
 <p class="lead">Lean 4 source of <a href="${projectHref}">${escapeHtml(projectTitle)}</a>, checked by <code>lake build</code>. <a href="${REPOSITORY_URL}/blob/${RELEASE_BRANCH}/${sourcePath}">View on GitHub</a></p>
-<div class="code">${await highlightLean(readFileSync(sourcePath, 'utf8'))}</div>`;
+<div class="code">${await highlightLean(readFileSync(sourcePath, 'utf8'), { linkFor: lean.linkFor, backLinks: lean.backLinks })}</div>`;
     writePage(
       sitePath,
       `${title} · ${projectTitle} · Math`,
@@ -203,13 +276,16 @@ async function projectEntry(name: string): Promise<ProjectEntry> {
   const readmePath = `${PROJECTS}/${name}/README.md`;
   const readme = existsSync(readmePath) ? readFileSync(readmePath, 'utf8') : `# ${name}`;
   const title = firstHeading(readme) || name;
+  const folder = `${PROJECTS}/${name}`;
+  const theorySources = inReadingOrder(filesUnder(`${folder}/theory`, '.md'), readme, folder);
+  const lean = await buildLeanIndex(name, theorySources);
   const project: ProjectEntry = {
     name,
     title,
     pitchHtml: createRenderer(readmePath).render(firstParagraph(readme)),
     sitePath: `${PROJECTS}/${name}/index.html`,
-    theoryPages: buildTheoryPages(name, title, readme),
-    leanPages: await buildLeanPages(name, title),
+    theoryPages: buildTheoryPages(name, title, theorySources, lean),
+    leanPages: await buildLeanPages(name, title, lean),
     hasViz: existsSync(`${PROJECTS}/${name}/viz/index.html`),
   };
   if (existsSync(readmePath)) buildProjectPage(project, readmePath);
