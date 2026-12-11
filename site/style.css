@@ -666,6 +666,20 @@ a:hover {
     0 0 0 1px var(--accent);
 }
 
+.reading .view-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 1.25rem 0 0.5rem;
+  font-family: var(--interface-font);
+}
+
+.reading .view-switch-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 .reading .block {
   position: relative;
   margin: 1.75rem 0;
@@ -720,7 +734,8 @@ a:hover {
   cursor: pointer;
 }
 
-.reading .block-tabs button[aria-selected="true"] {
+.reading .block-tabs button[aria-selected="true"],
+.reading .block-tabs button[aria-pressed="true"] {
   background: var(--surface);
   color: var(--text);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);

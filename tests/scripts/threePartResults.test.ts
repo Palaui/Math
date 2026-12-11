@@ -125,3 +125,22 @@ describe('Lean declarations and references', () => {
     ]);
   });
 });
+
+describe('page view switch', () => {
+  it('sits after the introduction of a page that has blocks', () => {
+    const { html } = renderMarkdown(
+      `# Title\n\nIntro.\n\n${PAGE.replace('# Page\n\n', '')}`,
+      'projects/pick/theory/page.md',
+      SNIPPETS,
+    );
+    const switchAt = html.indexOf('class="view-switch"');
+    expect(switchAt).toBeGreaterThan(html.indexOf('Intro.'));
+    expect(switchAt).toBeLessThan(html.indexOf('id="lemma-6"'));
+    expect(html.match(/data-view-choice=/g)).toHaveLength(3);
+  });
+
+  it('is left out of a page without blocks', () => {
+    const { html } = renderMarkdown('# Title\n\nIntro.\n\n**Lemma 1.** A.', 'p.md');
+    expect(html).not.toContain('view-switch');
+  });
+});
