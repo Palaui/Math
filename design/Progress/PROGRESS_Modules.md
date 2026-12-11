@@ -2,6 +2,10 @@
 
 Tracks [SDD_Modules](../SDD/SDD_Modules.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
+- **2026-12-11 · Modules 2 · Changed** · #54
+  - Changes: every definition and result of *Unit cubes*, *The Ehrhart polynomial of a cube set*, *Reeve's and Macdonald's formulas for cube sets* and *Known generalizations* gets its plain-words view. Proposition 7 of *Unit cubes* and Proposition 11 of *The Ehrhart polynomial* also get their Lean view from `Pick/CubeCensus.lean`, and every other result shows a disabled Lean tab. The remark after Theorem 10 of *Known generalizations* pointed to the angle-count lemma of the old plane proof; it now points to Proposition 1, which carries that count
+  - Reason: answer 35 A, three views on every theory page
+
 - **2026-12-11 · Modules 1 · Changed** · #52
   - Changes: *Pick's theorem in the plane* is rewritten along the Lean route, and every definition and result has the three views:
     - Definitions 1 to 4 (the fourth is now the lattice triangle and its determinant $d$), Theorem 5;

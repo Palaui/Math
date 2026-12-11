@@ -2,6 +2,10 @@
 
 Tracks [SDD_Platforms](../SDD/SDD_Platforms.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
+- **2026-12-11 · Platforms 3.5 · Added** · #53
+  - Changes: a *Read as* switch under the introduction of every theory page with three-view blocks sets all of them to *Mathematics*, *In plain words* or *Lean*, remembered in the browser across pages (`site/views.ts`, `site/blocks.ts`); a block without the chosen view shows *Mathematics*. Tested in `tests/site/views.test.ts` and `tests/scripts/threePartResults.test.ts`
+  - Reason: answer 39 A
+
 - **2026-12-11 · Platforms 3.5 · Added** · #51
   - Changes: a result with a plain-words or a Lean view becomes a block with its title and three tabs, *Mathematics*, *In plain words* and *Lean*; a missing view is a disabled tab. The *Lean* view shows each listed declaration's code in the page, numbered as in its file, its project names linked to the results that list them or to their Lean line; the Lean pages link each such declaration back to its result. `scripts/site/results.ts`, `lean.ts`, `leanReferences.ts`, `site/blocks.ts`; tested in `tests/scripts/threePartResults.test.ts` and `leanAnchors.test.ts`
   - Reason: answers 35 A, 36 A and 38 A; Marc: «cada petita secció té 3 apartats: formulació matemàtica [...], part pedagògica [...] i Lean (que ja sabem que no hi serà en el 100% dels casos)», «potser no sortim de la pàgina»

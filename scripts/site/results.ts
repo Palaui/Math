@@ -258,3 +258,30 @@ export function resultBoxes(markdown: StateCore['md']): void {
     state.tokens = output;
   });
 }
+
+const VIEW_CHOICES: [string, string][] = [
+  ['math', 'Mathematics'],
+  ['plain', 'In plain words'],
+  ['lean', 'Lean'],
+];
+
+export function viewSwitchHtml(): string {
+  const buttons = VIEW_CHOICES.map(
+    ([view, label]) =>
+      `<button type="button" data-view-choice="${view}" aria-pressed="${view === 'math'}">${label}</button>`,
+  ).join('');
+  return `<div class="view-switch" role="group" aria-label="Read every result as"><span class="view-switch-label">Read as</span><div class="block-tabs">${buttons}</div></div>\n`;
+}
+
+export function withViewSwitch(html: string): string {
+  if (!html.includes('<section class="block ')) return html;
+  const heading = html.indexOf('</h1>');
+  if (heading === -1) return `${viewSwitchHtml()}${html}`;
+  const paragraph = html.indexOf('</p>\n', heading);
+  const section = html.indexOf('<h2', heading);
+  const at =
+    paragraph !== -1 && (section === -1 || paragraph < section)
+      ? paragraph + '</p>\n'.length
+      : heading + '</h1>'.length + 1;
+  return `${html.slice(0, at)}${viewSwitchHtml()}${html.slice(at)}`;
+}

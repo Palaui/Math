@@ -57,6 +57,7 @@ The computational parts of a proof sit in their own box, apart from the argument
 - In the source, the plain-words view starts with `*In plain words.*`, an optional note on the Lean side with `*In Lean.*`, and the declarations are listed on a line `Lean: [`Pick.name`](../lean/Pick/File.lean), ...`.
 - The *Lean* view shows the code of each listed declaration inside the page, numbered as in its file, with a link to that line of the Lean page. Names in the code that are declarations of the project are links: to the result that lists them on a theory page, or else to their line on the Lean page, so the proofs read as short steps that call earlier ones.
 - On the Lean pages, each declaration a result lists carries a link back to that result (*↩ Lemma 6*).
+- A theory page with such blocks has a *Read as* switch under its introduction, *Mathematics · In plain words · Lean*, that sets every block of the page at once and is remembered across pages; a block without the chosen view shows *Mathematics*, and a block's own tabs still change that block alone (answer 39 A).
 
 ### 3.6 Buttons
 Every button has an icon and a short label and is at least 44 pixels tall. The main action of a group is filled with the accent colour and the others are outlined; pressed, focused and disabled states are clearly different (answer 26 A, Marc: «botons més clars»).
