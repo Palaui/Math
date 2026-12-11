@@ -2,7 +2,7 @@ import { katex } from '@mdit/plugin-katex';
 import MarkdownIt from 'markdown-it';
 import { type ContentsEntry, type ContentsEnvironment, headingContents } from './contents.ts';
 import { rewriteHref } from './links.ts';
-import { resultBoxes } from './results.ts';
+import { type ResultsEnvironment, resultBoxes } from './results.ts';
 
 export interface RenderedPage {
   title: string;
@@ -39,8 +39,14 @@ export function createRenderer(sourcePath: string) {
   return markdown;
 }
 
-export function renderMarkdown(markdown: string, sourcePath: string): RenderedPage {
-  const environment: ContentsEnvironment = {};
+export function renderMarkdown(
+  markdown: string,
+  sourcePath: string,
+  leanSnippets?: Map<string, string>,
+): RenderedPage {
+  const environment: ContentsEnvironment & ResultsEnvironment = leanSnippets
+    ? { leanSnippets }
+    : {};
   const html = createRenderer(sourcePath).render(markdown, environment);
   return { title: firstHeading(markdown), html, contents: environment.contents ?? [] };
 }

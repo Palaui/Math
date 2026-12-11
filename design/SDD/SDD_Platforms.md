@@ -53,5 +53,10 @@ Definitions, lemmas, propositions and theorems sit in boxes, with one tint for d
 
 The computational parts of a proof sit in their own box, apart from the argument ([Interfaces 1](SDD_Interfaces.md#1-written-proofs)).
 
+**Three views of each result** (answers 35 A, 36 A, 38 A; Marc: «cada petita secció té 3 apartats: formulació matemàtica, part pedagògica [...] i Lean»). A result or definition that has an explanation in plain words or a Lean counterpart is a block with its title and three tabs: *Mathematics* (the statement and its proof, as above), *In plain words* (a short explanation in natural but professional language, for a reader with less background) and *Lean*. The Mathematics view shows first. A view the result doesn't have yet is a greyed, disabled tab; *Lean* says *Not formalized in Lean yet*.
+- In the source, the plain-words view starts with `*In plain words.*`, an optional note on the Lean side with `*In Lean.*`, and the declarations are listed on a line `Lean: [`Pick.name`](../lean/Pick/File.lean), ...`.
+- The *Lean* view shows the code of each listed declaration inside the page, numbered as in its file, with a link to that line of the Lean page. Names in the code that are declarations of the project are links: to the result that lists them on a theory page, or else to their line on the Lean page, so the proofs read as short steps that call earlier ones.
+- On the Lean pages, each declaration a result lists carries a link back to that result (*↩ Lemma 6*).
+
 ### 3.6 Buttons
 Every button has an icon and a short label and is at least 44 pixels tall. The main action of a group is filled with the accent colour and the others are outlined; pressed, focused and disabled states are clearly different (answer 26 A, Marc: «botons més clars»).

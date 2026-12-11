@@ -2,6 +2,10 @@
 
 Tracks [SDD_Platforms](../SDD/SDD_Platforms.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
+- **2026-12-11 · Platforms 3.5 · Added** · #51
+  - Changes: a result with a plain-words or a Lean view becomes a block with its title and three tabs, *Mathematics*, *In plain words* and *Lean*; a missing view is a disabled tab. The *Lean* view shows each listed declaration's code in the page, numbered as in its file, its project names linked to the results that list them or to their Lean line; the Lean pages link each such declaration back to its result. `scripts/site/results.ts`, `lean.ts`, `leanReferences.ts`, `site/blocks.ts`; tested in `tests/scripts/threePartResults.test.ts` and `leanAnchors.test.ts`
+  - Reason: answers 35 A, 36 A and 38 A; Marc: «cada petita secció té 3 apartats: formulació matemàtica [...], part pedagògica [...] i Lean (que ja sabem que no hi serà en el 100% dels casos)», «potser no sortim de la pàgina»
+
 - **2026-12-11 · Platforms 3.4 · Added** · #50
   - Changes: `scripts/site/lean.ts` gives every declaration line of a Lean page an `id` with its full name, following `namespace` and `end` (`#Pick.pick_triangle`), and the line a link lands on is highlighted. Tested in `tests/scripts/leanAnchors.test.ts`
   - Reason: Marc: «que cada apartat (cada lema que demostrem nosaltres etc) tingui un botó que et porta al seu lean en web»; the buttons themselves wait for the answers to the design questions

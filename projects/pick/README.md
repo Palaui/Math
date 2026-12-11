@@ -4,7 +4,7 @@ For a simple polygon whose vertices are lattice points, the area is $A = I + \fr
 
 ## Contents
 
-1. [Pick's theorem in the plane](theory/pick-2d.md): definitions, the statement and a complete proof by triangulation into primitive triangles.
+1. [Pick's theorem in the plane](theory/pick-2d.md): definitions, the statement and a complete proof: Pick's formula for one triangle, then for triangles glued along their edges.
 2. [Known generalizations](theory/generalizations.md): holes, other lattices, Ehrhart polynomials and reciprocity, Reeve's tetrahedra and Reeve's formula, Macdonald's solid angle sums, with sources.
 3. [Unit cubes](theory/cubes.md): the volume of a cube set as a sum of local weights over its lattice points, in every dimension.
 4. [The Ehrhart polynomial of a cube set](theory/cube-ehrhart.md): every coefficient as a sum of local weights over the cells of the boundary, and reciprocity for locally flat cube sets.

@@ -666,6 +666,119 @@ a:hover {
     0 0 0 1px var(--accent);
 }
 
+.reading .block {
+  position: relative;
+  margin: 1.75rem 0;
+}
+
+.reading .block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.reading .block-title {
+  flex: 1 1 16rem;
+  margin: 0;
+}
+
+.reading .block-anchor {
+  color: var(--faint);
+  font-family: var(--interface-font);
+  font-size: 0.9rem;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.reading .block-anchor:focus-visible,
+.reading .block:hover .block-anchor,
+.reading .block:target .block-anchor {
+  opacity: 1;
+}
+
+.reading .block-tabs {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-sunk);
+  font-family: var(--interface-font);
+}
+
+.reading .block-tabs button {
+  min-height: 2rem;
+  padding: 0.25rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.reading .block-tabs button[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.reading .block-tabs button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.reading .block-tabs button:disabled {
+  color: var(--faint);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.reading .block-tabs button:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.reading .block > .block-part > .box {
+  margin-top: 0;
+}
+
+.reading .block:target > .block-part > .box:first-child {
+  box-shadow:
+    0 0 0 2px var(--accent-soft),
+    0 0 0 1px var(--accent);
+}
+
+.reading .block-part[data-part="plain"] {
+  padding: 0.9rem 1.15rem 0.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+}
+
+.reading .lean-snippet + .lean-snippet {
+  margin-top: 1.25rem;
+}
+
+.reading .lean-source {
+  margin: 0 0 0.4rem;
+  font-family: var(--interface-font);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+@media print {
+  .reading .block-part[hidden] {
+    display: block;
+  }
+
+  .reading .block-tabs {
+    display: none;
+  }
+}
+
 .reading .proof {
   margin: 1rem 0 1.5rem;
   padding: 0.1rem 0 0.1rem 1.1rem;
@@ -1088,4 +1201,31 @@ a:hover {
   .page-card:hover {
     transform: none;
   }
+}
+
+.reading .block-part .code pre.shiki {
+  max-height: 34rem;
+  margin: 0;
+  overflow: auto;
+}
+
+.reading .code a.lean-ref {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 2px;
+}
+
+.reading .code a.lean-ref:hover {
+  text-decoration-color: currentColor;
+}
+
+.reading .code a.lean-back {
+  margin-left: 1.5rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--interface-font);
+  font-size: 0.8rem;
+  text-decoration: none;
 }
