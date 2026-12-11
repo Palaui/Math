@@ -2,6 +2,10 @@
 
 Tracks [SDD_Modules](../SDD/SDD_Modules.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
+- **2026-12-11 · Modules 1 · Added** · #47
+  - Changes: Lean proves Pick's theorem for every lattice polygon given as triangles glued one at a time, each meeting the earlier ones in exactly one edge with a triangle on the other side (`Pick.GluedTriangles`, `Pick.pick_of_gluedTriangles` in `projects/pick/lean/Pick/Theorem.lean`). The gluing step (`Pick.pickHolds_union` in `projects/pick/lean/Pick/Glue.lean`) shows that the open shared edge lies in the interior of the union, its two ends do not, the interior of one part misses the other, and a segment has measure zero. No `sorry`, only the standard axioms. The 2D page's *In Lean* section says what is proved and what is not: the existence of such a triangulation for every simple polygon
+  - Reason: answer 33 A, steps 3 and 5 of its route; Marc: «No t'aturis, continua»
+
 - **2026-12-11 · Modules 1 · Added** · #46
   - Changes: Lean proves Pick's theorem for every non-degenerate lattice triangle (`Pick.pick_triangle` in `projects/pick/lean/Pick/TrianglePick.lean`). The counting is done in `projects/pick/lean/Pick/Parallelogram.lean`: the half-open parallelogram spanned by two edges holds exactly $\lvert\det\rvert$ lattice points, one per class modulo the sublattice (Mathlib's index formula), and reflecting its far half onto the triangle gives $2I + B - 2 = \lvert\det\rvert$. The interior and frontier of the real triangle are identified with strict and non-strict inequalities on its coordinates. This replaces the rectangle route of step 4 in the SDD. No `sorry`, only the standard axioms
   - Reason: answer 33 A, step 4 of its route; Marc: «No t'aturis, continua»
