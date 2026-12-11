@@ -85,7 +85,7 @@ $$A(P) = \sum_{i=1}^{t} A(T_i) = \frac{t}{2} = \frac{2I + B - 2}{2} = I + \frac{
 
 ## In Lean
 
-The definitions and the statement are in [`projects/pick/lean/Pick/Basic.lean`](../lean/Pick/Basic.lean). Lemma 7 is proved in [`projects/pick/lean/Pick/Triangle.lean`](../lean/Pick/Triangle.lean); Lemmas 6 and 8 and Theorem 5 are not formalized yet.
+The definitions and the statement are in [`projects/pick/lean/Pick/Basic.lean`](../lean/Pick/Basic.lean). Lemma 7 is proved in [`projects/pick/lean/Pick/Triangle.lean`](../lean/Pick/Triangle.lean), and the count of lattice points on a segment in [`projects/pick/lean/Pick/Segment.lean`](../lean/Pick/Segment.lean); Lemmas 6 and 8 and Theorem 5 are not formalized yet.
 
 | Here | In Lean |
 |---|---|
@@ -94,6 +94,7 @@ The definitions and the statement are in [`projects/pick/lean/Pick/Basic.lean`](
 | Definition 3, $A$, $I$, $B$ | `LatticePolygon.area`, `LatticePolygon.interiorCount`, `LatticePolygon.boundaryCount` |
 | Definition 4, primitive triangle | [`Pick.IsPrimitive`](../lean/Pick/Triangle.lean), for the triangle [`Pick.triangle`](../lean/Pick/Triangle.lean) $\{p + a(q - p) + b(r - p) : a, b \ge 0,\ a + b \le 1\}$ |
 | Lemma 7, area $\tfrac12$ | [`Pick.area_primitive_triangle`](../lean/Pick/Triangle.lean), proved: the determinant is $\pm 1$ (`Pick.abs_cross_eq_one`, the argument above) and the area is half its absolute value (`Pick.volume_triangle`) |
+| A segment from $p$ to $p + u$ holds $\gcd(u_1, u_2) + 1$ lattice points | [`Pick.ncard_latticePoints_inter_segment`](../lean/Pick/Segment.lean), proved: they are $p + k\,u/\gcd(u_1, u_2)$ for $k = 0, \dots, \gcd(u_1, u_2)$ |
 | Theorem 5, the statement | [`Pick.PickTheorem`](../lean/Pick/Basic.lean) (a `Prop`, not yet proved) |
 
 How Definition 2 is written in Lean, since Mathlib has no simple polygons:

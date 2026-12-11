@@ -2,6 +2,14 @@
 
 Tracks [SDD_Modules](../SDD/SDD_Modules.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
+- **2026-12-11 · Modules 1 · Added** · #45
+  - Changes: Lean proves that a segment from $p$ to $p + u$, $u \ne 0$, holds $\gcd(u_1, u_2) + 1$ lattice points, namely $p + k\,u/\gcd(u_1, u_2)$ for $k = 0, \dots, \gcd(u_1, u_2)$ (`Pick.ncard_latticePoints_inter_segment` in `projects/pick/lean/Pick/Segment.lean`). No `sorry`, only the standard axioms. The 2D page's *In Lean* table lists it
+  - Reason: answer 33 A, step 2 of its route
+
+- **2026-12-11 · Modules 1 · Changed** · #44
+  - Changes: the SDD sets how far the Lean proof of Pick's theorem goes and its route: every lattice polygon given with a triangulation, through the segment count, additivity under gluing, rectangles and triangles, and induction over the triangles; the existence of a triangulation and the Jordan curve theorem are explicit hypotheses. The cube case analyses follow in Lean with `decide`
+  - Reason: answers 33 A and 34 A
+
 - **2026-12-11 · Modules 1 · Added** · #43
   - Changes: Lean proves Lemma 7, a primitive lattice triangle has area 1/2 (`Pick.area_primitive_triangle` in `projects/pick/lean/Pick/Triangle.lean`): the determinant of a primitive triangle is $\pm 1$, by the same argument as the page, and the Lebesgue measure of a lattice triangle is half the absolute value of its determinant. No `sorry`; `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. The *In Lean* section of the 2D page names the new results
   - Reason: answer 12 A, its second step; Marc: «Fem-ho si us plau»
