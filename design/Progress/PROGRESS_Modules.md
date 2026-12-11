@@ -2,6 +2,16 @@
 
 Tracks [SDD_Modules](../SDD/SDD_Modules.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
+- **2026-12-11 · Modules 1 · Changed** · #52
+  - Changes: *Pick's theorem in the plane* is rewritten along the Lean route, and every definition and result has the three views:
+    - Definitions 1 to 4 (the fourth is now the lattice triangle and its determinant $d$), Theorem 5;
+    - Lemma 6 (area $\lvert d \rvert/2$), Lemmas 7 to 9 (index of $\mathbb{Z}u + \mathbb{Z}v$, half-open parallelogram, triangle and its open part), Proposition 10 (Pick for a triangle), Corollary 11 (primitive triangles);
+    - Lemma 12 (gluing), Definition 13 (glued triangles), Theorem 14 (Pick for glued triangles), all with their Lean;
+    - Lemma 15 (every polygon is built from glued triangles: two ears and the tree of triangles), proved on the page only, with a disabled Lean tab.
+
+    The separate *In Lean* table is gone. The holes proposition of *Known generalizations* now carries its own refinement argument, since the angle-count lemmas it cited are gone
+  - Reason: answer 35 A; Marc: «si alguna part seria massa complexa per fer ara en lean, no la fem»
+
 - **2026-12-11 · Modules 1 · Added** · #49
   - Changes: the two finite case analyses of the cube pages are proved in Lean (`projects/pick/lean/Pick/CubeCensus.lean`): the arrangements of the eight cubes around a point are 8-bit numbers and the $27$ cells around it base-3 numbers; `decide +kernel` checks that the $254$ boundary arrangements have weights $-\tfrac12, 0, \tfrac14, \tfrac12, \tfrac34, 1$ (Proposition 7 of *Unit cubes*), that the $126$ manifold ones have $\sigma = 0$ (Proposition 11 of the Ehrhart page), and that $36$ non-manifold ones also have $\sigma = 0$ (its open problem). The pages now cite the Lean results instead of the Python functions. Only the standard axioms
   - Reason: answer 34 A
