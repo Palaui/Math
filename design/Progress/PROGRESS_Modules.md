@@ -2,6 +2,10 @@
 
 Tracks [SDD_Modules](../SDD/SDD_Modules.md). Entry format: [DESIGN_GUIDELINES.md](../DESIGN_GUIDELINES.md#progress). Older seasons are in the [archive](archive/README.md). Newest entries at the top.
 
+- **2026-12-11 · Modules 1 · Added** · #43
+  - Changes: Lean proves Lemma 7, a primitive lattice triangle has area 1/2 (`Pick.area_primitive_triangle` in `projects/pick/lean/Pick/Triangle.lean`): the determinant of a primitive triangle is $\pm 1$, by the same argument as the page, and the Lebesgue measure of a lattice triangle is half the absolute value of its determinant. No `sorry`; `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. The *In Lean* section of the 2D page names the new results
+  - Reason: answer 12 A, its second step; Marc: «Fem-ho si us plau»
+
 - **2026-12-10 · Modules 1 · Changed** · #41
   - Changes: the published pages keep only the essentials and no longer report computer checks:
     - every *Verification* section, `npm run` command and count of random examples is gone;
