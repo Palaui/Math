@@ -93,7 +93,7 @@ $$\sum_d (-1)^d f_d \binom{d}{k} 2^{d-k} = \sum_{\text{$k$-cells } C} \sum_{D \s
 
 **Proposition 11 (space).** A polycube is locally flat when it is a manifold in this sense: around every lattice point, the cubes of $P$ are connected through shared faces, so are the cubes not in $P$, and no edge has exactly two opposite cubes of $P$ around it.
 
-*Proof.* Boundary cells come in three dimensions. A boundary square lies in one cube of $P$: $\sigma = 1 - 1 = 0$. A boundary edge that is not pinched has $\sigma = 0$ (computed below). For a boundary point the proof is a case analysis, carried out by computer: of the $254$ arrangements of the eight cubes around a point, the $126$ that satisfy the condition all have $\sigma = 0$ (`point_alternating_census` in [`ehrhart.py`](../src/pick/ehrhart.py)). $\square$
+*Proof.* Boundary cells come in three dimensions. A boundary square lies in one cube of $P$: $\sigma = 1 - 1 = 0$. A boundary edge that is not pinched has $\sigma = 0$ (computed below). For a boundary point the proof is a case analysis, checked in Lean: of the $254$ arrangements of the eight cubes around a point, the $126$ that satisfy the condition all have $\sigma = 0$ ([`Pick.CubeCensus.alternatingSum_eq_zero_of_manifold`](../lean/Pick/CubeCensus.lean)). $\square$
 
 *Computation.* Around an edge with $k$ cubes of $P$ and $s$ squares of $P$, $\sigma = 1 - s + k$: convex $1 - 2 + 1 = 0$; two adjacent cubes $1 - 3 + 2 = 0$; concave $1 - 4 + 3 = 0$; pinched $1 - 4 + 2 = -1$.
 
@@ -106,4 +106,4 @@ Two cubes meeting along an edge have $(f_0, f_1, f_2, f_3) = (14, 23, 12, 2)$ an
 ## Open problems
 
 - Does reciprocity hold for every cube set that is a manifold with boundary, in every dimension? Proposition 11 proves it in space.
-- Does it fail for every polycube that is not a manifold? Of the arrangements of eight cubes around a point that are not manifolds, $36$ also have $\sigma = 0$, so local flatness alone does not decide it.
+- Does it fail for every polycube that is not a manifold? Of the arrangements of eight cubes around a point that are not manifolds, $36$ also have $\sigma = 0$ ([`Pick.CubeCensus.card_nonManifold_flat`](../lean/Pick/CubeCensus.lean)), so local flatness alone does not decide it.

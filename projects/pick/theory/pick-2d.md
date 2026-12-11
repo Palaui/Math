@@ -85,7 +85,7 @@ $$A(P) = \sum_{i=1}^{t} A(T_i) = \frac{t}{2} = \frac{2I + B - 2}{2} = I + \frac{
 
 ## In Lean
 
-The definitions and the statement are in [`projects/pick/lean/Pick/Basic.lean`](../lean/Pick/Basic.lean). Lemma 7 is proved in [`projects/pick/lean/Pick/Triangle.lean`](../lean/Pick/Triangle.lean), and the count of lattice points on a segment in [`projects/pick/lean/Pick/Segment.lean`](../lean/Pick/Segment.lean); Lemmas 6 and 8 and Theorem 5 are not formalized yet.
+The definitions and the statement are in [`projects/pick/lean/Pick/Basic.lean`](../lean/Pick/Basic.lean). Theorem 5 is proved in [`projects/pick/lean/Pick/Theorem.lean`](../lean/Pick/Theorem.lean) for every lattice polygon that is given as triangles glued one at a time, each new triangle meeting the earlier ones in exactly one common edge. Every triangulation of a simple polygon by diagonals can be put in such an order, because its triangles, joined across shared edges, form a tree; that fact and the existence of the triangulation are not formalized, so the statement `Pick.PickTheorem` for every polygon is not proved in Lean yet. The Lean proof takes a different path from the one above: no Lemmas 6 and 8, but Pick's theorem for every lattice triangle and a gluing step.
 
 | Here | In Lean |
 |---|---|
@@ -95,7 +95,10 @@ The definitions and the statement are in [`projects/pick/lean/Pick/Basic.lean`](
 | Definition 4, primitive triangle | [`Pick.IsPrimitive`](../lean/Pick/Triangle.lean), for the triangle [`Pick.triangle`](../lean/Pick/Triangle.lean) $\{p + a(q - p) + b(r - p) : a, b \ge 0,\ a + b \le 1\}$ |
 | Lemma 7, area $\tfrac12$ | [`Pick.area_primitive_triangle`](../lean/Pick/Triangle.lean), proved: the determinant is $\pm 1$ (`Pick.abs_cross_eq_one`, the argument above) and the area is half its absolute value (`Pick.volume_triangle`) |
 | A segment from $p$ to $p + u$ holds $\gcd(u_1, u_2) + 1$ lattice points | [`Pick.ncard_latticePoints_inter_segment`](../lean/Pick/Segment.lean), proved: they are $p + k\,u/\gcd(u_1, u_2)$ for $k = 0, \dots, \gcd(u_1, u_2)$ |
-| Theorem 5, the statement | [`Pick.PickTheorem`](../lean/Pick/Basic.lean) (a `Prop`, not yet proved) |
+| Theorem 5 for a lattice triangle | [`Pick.pick_triangle`](../lean/Pick/TrianglePick.lean), proved for every triangle with non-zero determinant $d$, by another argument: the half-open parallelogram $\{a u + b v : 0 \le a, b < 1\}$ spanned by two edges holds exactly $\lvert d \rvert$ lattice points, one for each class modulo the sublattice $\mathbb{Z}u + \mathbb{Z}v$ of index $\lvert d \rvert$ ([`Pick.ncard_halfOpenCell`](../lean/Pick/Parallelogram.lean)); the reflection $x \mapsto u + v - x$ sends its part beyond the third edge onto the interior of the triangle, so $\lvert d \rvert = 2I + B - 2$ |
+| Gluing | [`Pick.pickHolds_union`](../lean/Pick/Glue.lean), proved: if the formula holds for $U$ and a triangle $T$ meets $U$ exactly in an edge $[a, b]$, with a triangle of $U$ on the other side of that edge, it holds for $U \cup T$. The open edge lies in the interior of the union and its ends do not, so with $k$ lattice points on the edge, $I = I_U + I_T + (k - 2)$ and $B = B_U + B_T - 2k + 2$, and the areas add up |
+| Theorem 5 for glued triangles | [`Pick.pick_of_gluedTriangles`](../lean/Pick/Theorem.lean), proved: for every `Pick.LatticePolygon` whose region satisfies `Pick.GluedTriangles`, by induction over the triangles |
+| Theorem 5, the statement | [`Pick.PickTheorem`](../lean/Pick/Basic.lean) (a `Prop`; proved below for polygons given by glued triangles) |
 
 How Definition 2 is written in Lean, since Mathlib has no simple polygons:
 - The vertices are `vertex : Fin n → ℤ × ℤ` with $n \ge 3$; edge $i$ is the segment from `vertex i` to the next vertex, `vertex (finRotate n i)`.
